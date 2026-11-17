@@ -38,8 +38,12 @@ COL_PID = "pid_pde"
 COL_STOP = "stop_time"
 COL_EVENT = "event"
 COL_AI = "tb_ratio_fwd_snr"
-COL_TJ = "pool_tb_ratio_mean_snr_fwd"
-COL_LOO = "pool_minus_mean_snr_fwd"
+# BDP panels 2–3 (legacy column picks — names COL_TJ/COL_LOO are misleading vs B1/B2/B3 taxonomy)
+COL_TJ = "pool_tb_ratio_mean_snr_fwd"  # panel 2 caption “T̂_j”; historically LOO mean (B2), not B1
+COL_LOO = "pool_minus_mean_snr_fwd"  # panel 3 “LOO” hist; actually minus-mean (B3)
+# Canonical B2/B3 on feather after Cell 5 (HERO + load gate accept either spelling)
+COL_B2_FWD = "pool_loo_snr_fwd"
+COL_B3_FWD = "pool_minus_loo_snr_fwd"
 COL_POOL_SIZE = "pool_size_snr_fwd"
 COL_SNAPSHOT = "snpsht_dt"
 COL_SNR = "snr_rater_bwd"  # Cell 6 pool key (matches pipeline_config base_time_varying_cols)
@@ -525,11 +529,29 @@ def _plot_ecdf(
     ax.step(v, ys, where="post", color=color, lw=lw, label=label, ls=ls, alpha=alpha)
 
 
+def _feather_has_col(raw: pd.DataFrame, primary: str, legacy: str | None = None) -> bool:
+    if primary in raw.columns:
+        return True
+    return bool(legacy and legacy in raw.columns)
+
+
 def load_officer_last_snapshot(feather_path: Path) -> tuple[pd.DataFrame, dict[str, Any]]:
     """One row per officer — last interval by stop_time (Cell 11 collapse rule)."""
     raw = pd.read_feather(feather_path)
-    need = [COL_PID, COL_STOP, COL_EVENT, COL_AI, COL_LOO, COL_TJ]
-    missing = [c for c in need if c not in raw.columns]
+    required = [
+        (COL_PID, None),
+        (COL_STOP, None),
+        (COL_EVENT, None),
+        (COL_AI, None),
+    ]
+    missing = [p for p, leg in required if not _feather_has_col(raw, p, leg)]
+    # Peer columns for HERO / BDP: canonical (Cell 5) or legacy aliases
+    for primary, legacy in (
+        (COL_B2_FWD, COL_TJ),
+        (COL_B3_FWD, COL_LOO),
+    ):
+        if not _feather_has_col(raw, primary, legacy):
+            missing.append(primary)
     if missing:
         raise SystemExit(f"Missing columns in feather: {missing}")
 
