@@ -63,8 +63,11 @@ from plot_provenance import (
     HeroProvenance,
     hero_bin_label,
     hero_bin_slug,
+    mbb_hero_title_line1,
     normalize_roster_x,
+    panel_rows_label,
     population_slug,
+    roster_b_axis_tag,
     roster_x_label,
     roster_x_mathtext,
     roster_x_slug,
@@ -664,17 +667,22 @@ def build_hero_single_panel(
     ax.set_xticks(x)
     if is_ew:
         ax.set_xticklabels([format_poolq_tick(v) for v in roster["x_center"]], fontsize=7, rotation=45, ha="right")
-        ax.set_xlabel(rf"poolq$_{{\mathrm{{LOO}}}}$ bin midpoint · {bin_badge}", labelpad=2)
+        ax.set_xlabel(rf"{xtex} bin midpoint · {bin_badge}", labelpad=2)
     else:
         ax.set_xlabel(rf"Bin ($1$ = lowest {xtex}) · {bin_badge}")
     ax.set_ylabel(r"Mean $Y_{\mathrm{draft}}$")
     set_wrapped_ax_title(
         ax,
         [
-            rf"Empirical hero — roster context · MBB {seasons}",
-            rf"{bin_badge} · {spec.plot_spec_line} · POST-QC panel{_y_label_note()}",
+            mbb_hero_title_line1(roster_x=spec.roster_x, dft=spec.dft),
+            (
+                f"{panel_rows_label(spec.panel_rows)} · {bin_badge} · "
+                f"{spec.plot_spec_line} · POST-QC panel{_y_label_note()}"
+            ),
         ],
         fontsize=10,
+        pad=10,
+        fontweight="bold",
     )
     ax.grid(axis="y", alpha=0.25, linewidth=0.5)
     note = _lpm_annotation(coef)
@@ -683,11 +691,12 @@ def build_hero_single_panel(
     seasons_short = seasons_label(_w().season_min, _w().season_max)
     pop = spec.population_label
     y_mode = str(spec.y_draft_mode).strip().lower()
+    rx = normalize_roster_x(spec.roster_x)
     finalize_bar_figure(
         fig,
         [
             (
-                f"HERO · poolq_LOO · {seasons_short} · {bin_badge} · "
+                f"MBB HERO · {roster_b_axis_tag(rx)} · {rx} · {seasons_short} · {bin_badge} · "
                 f"n={prov.n_rows:,} · drafts={prov.n_drafts:,}"
             ),
             (
@@ -696,6 +705,7 @@ def build_hero_single_panel(
             ),
         ],
         rotated_x=is_ew,
+        top=0.86,
     )
     png = out_dir / _hero_png_name()
     fig.savefig(png, dpi=PLOT_DPI, facecolor="white")

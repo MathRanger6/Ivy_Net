@@ -94,60 +94,299 @@ def check_sqlalchemy_connection(engine):
         raise TypeError(f"Expected SQLAlchemy Engine, got {type(engine)}.")
     print(" Valid SQLAlchemy Engine.")
     
-# def store_feather(df,file_name,store_dir='./big_dfs',log=None):
-#     import pandas as pd;import os
-#     # Stores a pandas DataFrame as a feather file.
-#     file_path = os.path.join(store_dir,file_name+'.feather')
-#     if hasattr(df, "_to_pandas"):
-#         df = df._to_pandas() # convert from Modin
-#     print(f"Number of nulls: {df.isnull().sum().sum():,}")
-#     # Write to feather which natively handles datetime
-#     df.reset_index(drop=True)
-#     df.to_feather(file_path)
-#     if log:
-#         log.info(f"Feather file saved {file_path}")
-        
+_LEGACY_FEATHER_DIRS = (
+    '~/repo/data-tmp/',
+    './big_dfs',
+    'big_dfs',
+    '~/repo/data-tmp',
+)
+ACTIVE_PIPELINE_SCRATCH = "/home/user/data/active_pipeline"
 
-# def load_feather(file_name,load_dir='./big_dfs',log=None):
-#     import pandas as pd, os
-#     file_path = os.path.join(load_dir,file_name+'.feather')
-#     df = pd.read_feather(file_path)
-#     if log:
-#         log.info(f"Feather file loaded {file_path}")
 
-#     return df
-def store_feather(df,file_name,store_dir='./big_dfs',show=True,log=None):
-    import pandas as pd;import os
-    import time; import datetime
+def resolve_feather_path(file_name, for_writing=False):
+    scratch_dir = ACTIVE_PIPELINE_SCRATCH
+    os.makedirs(scratch_dir, exist_ok=True)
+    base_name = os.path.basename(file_name)
+    if base_name.endswith(".feather"):
+        base_name = base_name[:-8]
+    return os.path.join(scratch_dir, f"{base_name}.feather")
+
+
+def store_feather(df, file_name, store_dir='~/repo/data-tmp/', show=True, log=None):
+    import pandas as pd
+    import os
+    import time
+    import datetime
     from time import gmtime, localtime, strftime, sleep, time
     starty = time()
-    # Stores a pandas DataFrame as a feather file.
-    file_path = os.path.join(store_dir,file_name+'.feather')
+    if store_dir in _LEGACY_FEATHER_DIRS:
+        file_path = resolve_feather_path(file_name, for_writing=True)
+    else:
+        expanded = os.path.expanduser(store_dir)
+        os.makedirs(expanded, exist_ok=True)
+        file_path = os.path.join(expanded, file_name + '.feather')
+    if show:
+        print(f" Saving Feather file to: {file_path} ...")
     if hasattr(df, "_to_pandas"):
-        df = df._to_pandas() # convert from Modin
-    # Write to feather which natively handles datetime
+        df = df._to_pandas()
     df.reset_index(drop=True)
     df.to_feather(file_path)
     mem_before = df.memory_usage().sum() / (1024**2)
     if show:
-        print(f" {file_name} Stored!!  - ({hms_string(time()-starty)} and {mem_before:,.3f} MB of memory)")
+        print(
+            f" {os.path.basename(file_path)} Stored!!  - "
+            f"({hms_string(time() - starty)} and {mem_before:,.3f} MB of memory)"
+        )
     if log:
         log.info(f"Feather file saved {file_path}")
-        
-def load_feather(file_name,load_dir='./big_dfs',show=True,log=None):
-    import pandas as pd, os
-    import time; import datetime
+
+
+def load_feather(file_name, load_dir='~/repo/data-tmp/', show=True, log=None):
+    import pandas as pd
+    import os
+    import shutil
+    import sys
+    import time
+    import datetime
     from time import gmtime, localtime, strftime, sleep, time
+    from foundry.transforms import Dataset
+    import yaml
     starty = time()
-    file_path = os.path.join(load_dir,file_name+'.feather')
+    base_name = os.path.basename(file_name)
+    if base_name.endswith(".feather"):
+        base_name = base_name[:-8]
+
+    scratch_dir = ACTIVE_PIPELINE_SCRATCH
+    os.makedirs(scratch_dir, exist_ok=True)
+
+    if load_dir in _LEGACY_FEATHER_DIRS:
+        file_path = os.path.join(scratch_dir, f"{base_name}.feather")
+    else:
+        file_path = os.path.join(os.path.expanduser(load_dir), file_name + '.feather')
+
+    main_mod = sys.modules.get('__main__')
+    retrieve_from_bkup = getattr(main_mod, 'RETRIEVE_MISSING_FEATHERS_FROM_BKUP', True)
+
+    if not os.path.exists(file_path) and (load_dir in _LEGACY_FEATHER_DIRS):
+        if not retrieve_from_bkup:
+            if show:
+                print(
+                    f" [load_feather] '{base_name}' not found in active scratch, and "
+                    "RETRIEVE_MISSING_FEATHERS_FROM_BKUP is set to False. Skipping backup retrieval."
+                )
+        else:
+            if show:
+                print(f" [load_feather] '{base_name}' not found in local active scratch: {file_path}")
+                print(" [load_feather] Searching .foundry/aliases.yml for read-only backup/original download...")
+
+            aliases_path = os.path.expanduser("~/repo/.foundry/aliases.yml")
+            registered_aliases = []
+            if os.path.exists(aliases_path):
+                try:
+                    with open(aliases_path, 'r') as f:
+                        data = yaml.safe_load(f)
+                        if isinstance(data, dict):
+                            registered_aliases = list(data.keys())
+                except Exception:
+                    pass
+
+            variations = [f"{base_name}_feather", f"{base_name}feather", base_name]
+            matched_alias = next((var for var in variations if var in registered_aliases), None)
+
+            if matched_alias:
+                try:
+                    if show:
+                        print(f" [load_feather] Found alias '{matched_alias}'. Downloading dataset files...")
+                    downloaded_files = Dataset.get(matched_alias).files().download()
+
+                    source_path = None
+                    for dataset_path, local_temp_path in downloaded_files.items():
+                        if (
+                            dataset_path.endswith(".feather")
+                            and os.path.basename(dataset_path) == f"{base_name}.feather"
+                        ):
+                            source_path = local_temp_path
+                            break
+
+                    if source_path is None:
+                        for dataset_path, local_temp_path in downloaded_files.items():
+                            if dataset_path.endswith(".feather"):
+                                source_path = local_temp_path
+                                break
+
+                    if source_path and os.path.exists(source_path):
+                        shutil.copy2(source_path, file_path)
+                        if show:
+                            print(
+                                f" [load_feather] Success! Downloaded read-only copy and cached at: {file_path}"
+                            )
+                    else:
+                        if show:
+                            print(
+                                f" [load_feather] Warning: Could not locate a .feather file in dataset "
+                                f"'{matched_alias}' files."
+                            )
+                except Exception as e:
+                    if show:
+                        print(
+                            f" [load_feather] Automatic download from alias '{matched_alias}' failed: "
+                            f"{type(e).__name__}: {str(e)}"
+                        )
+            else:
+                if show:
+                    print(f" [load_feather] No registered alias found for '{base_name}' in .foundry/aliases.yml")
+
+    if show:
+        print(f" Loading Feather file from: {file_path} ...")
+
     df = pd.read_feather(file_path)
     mem_before = df.memory_usage().sum() / (1024**2)
-    msg = f" {file_name} Loaded!!  - ({hms_string(time()-starty)} and {mem_before:,.3f} MB of memory)"
+    msg = f" {base_name} Loaded!!  - ({hms_string(time() - starty)} and {mem_before:,.3f} MB of memory)"
     if log:
         log.info(msg)
     if show:
         print(msg)
     return df
+
+
+def check_pipeline_files():
+    import os
+    import time
+    scratch_dir = ACTIVE_PIPELINE_SCRATCH
+    print("=" * 75)
+    print(" PERSISTENT SCRATCH SPACE STATUS")
+    print(f" Directory: {scratch_dir}")
+    print(" Available disk space: 6.8 TB")
+    print("=" * 75)
+    if not os.path.isdir(scratch_dir) or not os.listdir(scratch_dir):
+        print("No files stored yet.")
+        return
+    files = sorted(f for f in os.listdir(scratch_dir) if f.endswith(".feather"))
+    if not files:
+        print("No .feather pipeline files found.")
+        return
+    print(f"{'Feather File Name':<40} {'Size (MB)':<12} {'Last Modified':<20} {'Status':<15}")
+    print("-" * 75)
+    for f in files:
+        path = os.path.join(scratch_dir, f)
+        stat = os.stat(path)
+        size_mb = stat.st_size / (1024 * 1024)
+        mtime = time.strftime("%Y-%m-%d %H:%M", time.localtime(stat.st_mtime))
+        print(f"{f:<40} {size_mb:<12.2f} {mtime:<20} {'Active Scratch':<15}")
+    print("=" * 75)
+
+
+def clear_pipeline_files(files_to_delete=None, confirm=True):
+    import os
+    scratch_dir = ACTIVE_PIPELINE_SCRATCH
+    if not os.path.isdir(scratch_dir):
+        print(f"Scratch directory does not exist: {scratch_dir}")
+        return
+    files = sorted(f for f in os.listdir(scratch_dir) if f.endswith(".feather"))
+    if not files:
+        print("Scratch space is already empty.")
+        return
+
+    if files_to_delete is not None:
+        if not isinstance(files_to_delete, (list, tuple)):
+            files_to_delete = [files_to_delete]
+        selected_files = []
+        for item in files_to_delete:
+            if isinstance(item, int):
+                num_str = f"{item:02d}"
+                alt = str(item)
+                for f in files:
+                    if (
+                        f"_{num_str}_" in f
+                        or f"_{alt}_" in f
+                        or f.startswith(f"df_pipeline_{num_str}")
+                        or f.startswith(f"df_pipeline_{alt}")
+                    ):
+                        selected_files.append(f)
+            else:
+                needle = str(item).lower()
+                for f in files:
+                    if needle in f.lower():
+                        selected_files.append(f)
+        selected_files = sorted(set(selected_files))
+        if not selected_files:
+            print("No matching pipeline files for the given filter.")
+            return
+        print(f"\nMatched {len(selected_files)} file(s) for deletion:")
+        for f in selected_files:
+            print(f"  - {f}")
+        if confirm:
+            val = input("Type 'yes' to confirm deletion: ")
+            if val.lower() != 'yes':
+                print("Operation cancelled. No files were deleted.")
+                return
+        for f in selected_files:
+            os.remove(os.path.join(scratch_dir, f))
+        print(f"Successfully deleted {len(selected_files)} file(s). Scratch space updated!")
+        return
+
+    print("=== CLEAR PIPELINE FILES (INTERACTIVE MENU) ===")
+    print(f"Directory: {scratch_dir}\n")
+    for idx, f in enumerate(files, start=1):
+        path = os.path.join(scratch_dir, f)
+        size_mb = os.path.getsize(path) / (1024 * 1024)
+        print(f"  {idx:>3}. {f} ({size_mb:.2f} MB)")
+    print("-" * 75)
+    print("Options:")
+    print(" - Enter comma-separated numbers to delete (e.g., '2, 4')")
+    print(" - Enter a range of numbers (e.g., '3-5')")
+    print(" - Type 'one-by-one' to prompt for each file individually")
+    print(" - Type 'all' to delete everything")
+    print(" - Press Enter (or type 'none') to cancel")
+    print("-" * 75)
+
+    choice = input("Your choice: ").strip().lower()
+    if not choice or choice in ['none', 'cancel', 'no']:
+        print("Operation cancelled. No files were deleted.")
+        return
+
+    to_delete = []
+
+    if choice == 'all':
+        to_delete = files
+    elif choice == 'one-by-one':
+        for f in files:
+            val = input(f"Delete {f}? (y/N): ").strip().lower()
+            if val in ['y', 'yes']:
+                to_delete.append(f)
+    elif '-' in choice:
+        try:
+            start, end = map(int, choice.split('-'))
+            indices = list(range(start, end + 1))
+            to_delete = [files[idx - 1] for idx in indices if 0 < idx <= len(files)]
+        except Exception:
+            print("Invalid range format. No files were deleted.")
+            return
+    else:
+        try:
+            indices = [int(x.strip()) for x in choice.split(',') if x.strip().isdigit()]
+            to_delete = [files[idx - 1] for idx in indices if 0 < idx <= len(files)]
+        except Exception:
+            print("Invalid input format. No files were deleted.")
+            return
+
+    if not to_delete:
+        print("No files selected for deletion.")
+        return
+
+    print(f"\n⚠️ You are about to delete {len(to_delete)} file(s):")
+    for f in to_delete:
+        print(f"  - {f}")
+
+    if confirm:
+        val = input("Type 'yes' to confirm deletion: ")
+        if val.lower() != 'yes':
+            print("Operation cancelled. No files were deleted.")
+            return
+
+    for f in to_delete:
+        os.remove(os.path.join(scratch_dir, f))
+    print(f"Successfully deleted {len(to_delete)} file(s). Scratch space updated!")
     
 def run_pp():
     """Read the database password from the execution environment."""

@@ -1,0 +1,28 @@
+# Army code — one canonical tree, Vantage mirror workflow
+
+**Binding for CODA / agents editing Army (501–520, `talent/re_entry/`, Cox helpers).**
+
+## Single source of truth
+
+- **Canonical paths only for edits:**
+  - `talent/talent_pipeline/` (repo-root `talent_pipeline/` symlink is the same files)
+  - `talent/re_entry/` for HERO / plot campaign scripts
+- **There is no “upload version” or second truth.** Do not treat `talent/Army_AWS_upload/**/ship_shape/`, zips, or `provisional_next/` as places to edit unless Charles says `yes, skip rules for this` for a one-off export.
+
+## Mirror workflow (Charles + Vantage)
+
+1. **Charles** runs on Vantage, captures **screenshots** of output / errors.
+2. **Charles** pastes screenshots + context in Cursor Agent.
+3. **Agent** applies fixes **only in canonical paths** (reviewable diffs in repo).
+4. **Charles** **mirror-codes** the same changes on Vantage (hand transcript or re-copy), **accepting Cursor red/green clusters one at a time** as each hunk lands on VDI.
+
+Outbound: **repo → Vantage** (Charles carries diffs). Inbound after ad-hoc Vantage-only edits: **export snapshot → `talent/Army_AWS_download/…` → agent merges into canonical** (Charles assigns).
+
+## Agent must not
+
+- Maintain parallel copies “for upload” without folding into canonical.
+- Regenerate zip bundles or refresh `ship_shape/` unless Charles explicitly asks for a **delivery artifact**; zips are **exports of canonical**, not editors’ workspace.
+
+## Vantage layout reminder
+
+Live 520 workspace is a **flat root** on VDI; filenames match `talent/talent_pipeline/` basenames. Content should match canonical after Charles mirrors.

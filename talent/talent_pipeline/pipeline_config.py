@@ -67,6 +67,59 @@ CELL12_6 = True  # 12.6: Partial effects plots
 CELL12_7 = True  # 12.7: Interaction effects (3D plots)
 CELL12_8 = True  # 12.8: Model-based promotion curves for fixed X/Y values
 
+# ============================================================================
+# === 1b. PROFILE RELOAD CHAINS (520 reload_pipeline_config) ===
+# ============================================================================
+# Star-import profiles cache upstream modules until the full chain is reloaded.
+# Edit CELL* flags in pipeline_config.py; profiles only override campaign-specific keys.
+
+PIPELINE_CONFIG_PROFILE_CHAINS = {
+    "pipeline_config_div_name": [
+        "pipeline_config",
+        "pipeline_config_div_name",
+    ],
+    "pipeline_config_b13_plots": [
+        "pipeline_config",
+        "pipeline_config_div_name",
+        "pipeline_config_b13_plots",
+    ],
+    "pipeline_config_b13_cum_peer": [
+        "pipeline_config",
+        "pipeline_config_div_name",
+        "pipeline_config_b13_plots",
+        "pipeline_config_b13_cum_peer",
+    ],
+    "pipeline_config_17_1": ["pipeline_config", "pipeline_config_17_1"],
+    "pipeline_config_17_2": ["pipeline_config", "pipeline_config_17_2"],
+    "pipeline_config_17_3": ["pipeline_config", "pipeline_config_17_3"],
+    "pipeline_config_19_1": ["pipeline_config", "pipeline_config_19_1"],
+}
+
+
+def reload_pipeline_config_profile(module_name: str):
+    """
+    Reload pipeline_config and any star-import profile chain; return the active module.
+
+    Use from 520 Cell 0 and reload_pipeline_config() so edits to pipeline_config.py
+    propagate when pip_config_file is a profile (e.g. pipeline_config_b13_cum_peer).
+    """
+    import importlib
+
+    name = module_name[:-3] if module_name.endswith(".py") else module_name
+    if name == "pipeline_config":
+        chain = ["pipeline_config"]
+    else:
+        chain = PIPELINE_CONFIG_PROFILE_CHAINS.get(
+            name,
+            ["pipeline_config", name],
+        )
+    active = None
+    for mod_name in chain:
+        mod = importlib.import_module(mod_name)
+        importlib.reload(mod)
+        active = mod
+    return active
+
 
 # ============================================================================
 # === 2. GLOBAL SETTINGS ===
@@ -128,6 +181,16 @@ POOL_EVAL_THRU_COL = 'eval_thru_dt_bwd'
 # Sensitivity: exclude peers with tb_ratio == 0.0 from pool mean/size (not from cohort).
 # Ratee keeps own tb_ratio (including 0); LOO uses only non-zero peers.
 POOL_EXCLUDE_PEER_TB_ZERO = False
+
+# Restrict peer set to officers at the same grade as the focal row (rank_pde on panel).
+#   none                 — all ranks with overlapping OER windows / same legacy group
+#   same_snapshot_rank   — peer rank_pde must equal focal rank_pde (v1 same-grade pool)
+POOL_PEER_RANK_COL = 'rank_pde'
+POOL_PEER_RANK_MODE = 'same_snapshot_rank'
+POOL_PEER_RANK_MODES = (
+    'none',
+    'same_snapshot_rank',
+)
 
 # CELL 6 LOGGING CONFIGURATION
 CELL6_ENABLE_LOGGING = True          # Set False to disable file logging
@@ -282,6 +345,36 @@ POOL_PEER_INFLUENCE_SNR_COLS = [
     POOL_MINUS_LOO_FWD_SNR_COL,
     POOL_MINUS_LOO_BWD_SNR_COL,
 ]
+
+# Eval-weighted path cumulative peer (v1 — see army_cumulative_peer.py)
+CUM_POOL_MEAN_FWD_SNR_COL = "cum_pool_mean_snr_fwd"
+CUM_POOL_LOO_FWD_SNR_COL = "cum_pool_loo_snr_fwd"
+CUM_POOL_MINUS_LOO_FWD_SNR_COL = "cum_pool_minus_loo_snr_fwd"
+CUM_POOL_MINUS_INST_FWD_SNR_COL = "cum_pool_minus_inst_snr_fwd"
+CUM_PEER_N_EVAL_WT_COL = "cum_peer_n_eval_wt"
+CUMULATIVE_PEER_SNR_COLS = [
+    CUM_POOL_MEAN_FWD_SNR_COL,
+    CUM_POOL_LOO_FWD_SNR_COL,
+    CUM_POOL_MINUS_LOO_FWD_SNR_COL,
+    CUM_POOL_MINUS_INST_FWD_SNR_COL,
+    CUM_PEER_N_EVAL_WT_COL,
+]
+Z_CUM_POOL_MEAN_FWD_SNR_COL = f"{Z_PREFIX}{CUM_POOL_MEAN_FWD_SNR_COL}"
+Z_CUM_POOL_LOO_FWD_SNR_COL = f"{Z_PREFIX}{CUM_POOL_LOO_FWD_SNR_COL}"
+Z_CUM_POOL_MINUS_LOO_FWD_SNR_COL = f"{Z_PREFIX}{CUM_POOL_MINUS_LOO_FWD_SNR_COL}"
+Z_CUM_POOL_MINUS_INST_FWD_SNR_COL = f"{Z_PREFIX}{CUM_POOL_MINUS_INST_FWD_SNR_COL}"
+CUMULATIVE_PEER_CONFIG = {
+    "enabled": False,  # True in pipeline_config_b13_cum_peer (Cell 5 hook)
+    "b3_mode": "both",  # b3b (recommended), b3a, or both columns
+    "first_row_weight": "full_cum_eval",  # SYN001 worked example
+    "pid_col": "pid_pde",
+    "date_col": "snpsht_dt",
+    "cum_eval_col": EVALS_CUM_FWD_SNR_COL,
+    "col_mean": POOL_MEAN_FWD_SNR_COL,
+    "col_loo": POOL_LOO_FWD_SNR_COL,
+    "col_minus_inst": POOL_MINUS_LOO_FWD_SNR_COL,
+    "col_own": TB_RATIO_FWD_SNR_COL,
+}
 Z_POOL_MEAN_FWD_SNR_COL = f"{Z_PREFIX}{POOL_MEAN_FWD_SNR_COL}"
 Z_POOL_MEAN_BWD_SNR_COL = f"{Z_PREFIX}{POOL_MEAN_BWD_SNR_COL}"
 Z_POOL_LOO_FWD_SNR_COL = f"{Z_PREFIX}{POOL_LOO_FWD_SNR_COL}"
@@ -531,6 +624,9 @@ COLUMN_CONFIG = {
         POOL_SIZE_FWD_SNR_COL,
         POOL_SIZE_BWD_RTR_COL,
         POOL_SIZE_BWD_SNR_COL,
+
+        # Cumulative peer path (forward SNR; Cell 5 + army_cumulative_peer.py)
+        *CUMULATIVE_PEER_SNR_COLS,
 
         # Pool ranks / percentiles / z-scores (forward + backward)
         POOL_TB_RATIO_RANK_FWD_RTR_COL,

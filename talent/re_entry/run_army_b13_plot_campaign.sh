@@ -4,9 +4,9 @@
 #
 # Prerequisites:
 #   - Feathers built with pipeline_config_b13_plots (or div_name + include_z_cols True on 11).
-#   - Default HERO input: big_dfs/df_pipeline_11_cox_analysis.feather
+#   - Default HERO input: /home/user/data/active_pipeline/df_pipeline_11_cox_analysis.feather
 #     (must include z_pool_mean_*, z_pool_loo_*, z_pool_minus_loo_* — re-run Cell 11 after b13 config).
-#   - Fallback if 11 is narrow: pass --input big_dfs/df_pipeline_10_5_cox_zscored.feather
+#   - Fallback if 11 is narrow: active_pipeline/df_pipeline_10_5_cox_zscored.feather
 #
 # Usage:
 #   bash talent/re_entry/run_army_b13_plot_campaign.sh
@@ -57,8 +57,9 @@ while [[ $# -gt 0 ]]; do
   esac
 done
 
-DEFAULT_11="$REPO/big_dfs/df_pipeline_11_cox_analysis.feather"
-DEFAULT_105="$REPO/big_dfs/df_pipeline_10_5_cox_zscored.feather"
+SCRATCH="/home/user/data/active_pipeline"
+DEFAULT_11="$SCRATCH/df_pipeline_11_cox_analysis.feather"
+DEFAULT_105="$SCRATCH/df_pipeline_10_5_cox_zscored.feather"
 
 if [[ ${#INPUT_ARGS[@]} -eq 0 ]]; then
   if [[ -f "$DEFAULT_11" ]]; then
@@ -68,7 +69,7 @@ if [[ ${#INPUT_ARGS[@]} -eq 0 ]]; then
     INPUT_ARGS=(--input "$DEFAULT_105")
     echo "HERO input (fallback 10.5): $DEFAULT_105"
   else
-    echo "ERROR: No default feather found. Pass --input big_dfs/....feather" >&2
+    echo "ERROR: No default feather in $SCRATCH. Pass --input /path/to.feather" >&2
     exit 1
   fi
 fi

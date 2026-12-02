@@ -1,0 +1,23 @@
+{
+  "generated_utc": "2026-11-17T18:15:55.723870+00:00",
+  "theta_selected_quantile": 0.9,
+  "gamma": 2.0,
+  "n_bins": 10,
+  "bin_method_b2": "equal_width",
+  "bin_method_b4": "quantile",
+  "thresholds": {
+    "all": 1.3035708825794183,
+    "dft": 1.2978502956839857
+  },
+  "outputs": {
+    "theta_probe_png": "/Users/charleslevine/Library/CloudStorage/Dropbox/1-Documents/00- Dissertation/0-Next_Chapter/Code_and_Data/New SQL and PY Code/Cursor Workspace PDE/3-Master_Plan/re_entry/HEROs_and_PASSes/sports_sandbox/b13_b4_canonical_probe/sensitivity_grid/t90_b2ew_b4q10/B4_theta_probe_perf_ppm_z.png",
+    "rp_shared_png": "/Users/charleslevine/Library/CloudStorage/Dropbox/1-Documents/00- Dissertation/0-Next_Chapter/Code_and_Data/New SQL and PY Code/Cursor Workspace PDE/3-Master_Plan/re_entry/HEROs_and_PASSes/sports_sandbox/b13_b4_canonical_probe/sensitivity_grid/t90_b2ew_b4q10/HERO_rp_shared_q10_last_ps_ever_t90_b2ew_b4q10.png",
+    "rp_shared_provenance": "/Users/charleslevine/Library/CloudStorage/Dropbox/1-Documents/00- Dissertation/0-Next_Chapter/Code_and_Data/New SQL and PY Code/Cursor Workspace PDE/3-Master_Plan/re_entry/HEROs_and_PASSes/sports_sandbox/b13_b4_canonical_probe/sensitivity_grid/t90_b2ew_b4q10/HERO_rp_shared_q10_last_ps_ever_t90_b2ew_b4q10_provenance.json",
+    "rp_loo_png": "/Users/charleslevine/Library/CloudStorage/Dropbox/1-Documents/00- Dissertation/0-Next_Chapter/Code_and_Data/New SQL and PY Code/Cursor Workspace PDE/3-Master_Plan/re_entry/HEROs_and_PASSes/sports_sandbox/b13_b4_canonical_probe/sensitivity_grid/t90_b2ew_b4q10/HERO_rp_loo_q10_last_ps_ever_t90_b2ew_b4q10.png",
+    "rp_loo_provenance": "/Users/charleslevine/Library/CloudStorage/Dropbox/1-Documents/00- Dissertation/0-Next_Chapter/Code_and_Data/New SQL and PY Code/Cursor Workspace PDE/3-Master_Plan/re_entry/HEROs_and_PASSes/sports_sandbox/b13_b4_canonical_probe/sensitivity_grid/t90_b2ew_b4q10/HERO_rp_loo_q10_last_ps_ever_t90_b2ew_b4q10_provenance.json",
+    "loo_performance_png": "/Users/charleslevine/Library/CloudStorage/Dropbox/1-Documents/00- Dissertation/0-Next_Chapter/Code_and_Data/New SQL and PY Code/Cursor Workspace PDE/3-Master_Plan/re_entry/HEROs_and_PASSes/sports_sandbox/b13_b4_canonical_probe/sensitivity_grid/t90_b2ew_b4q10/HERO_loo_performance_ew10_last_ps_ever_t90_b2ew_b4q10.png",
+    "loo_performance_provenance": "/Users/charleslevine/Library/CloudStorage/Dropbox/1-Documents/00- Dissertation/0-Next_Chapter/Code_and_Data/New SQL and PY Code/Cursor Workspace PDE/3-Master_Plan/re_entry/HEROs_and_PASSes/sports_sandbox/b13_b4_canonical_probe/sensitivity_grid/t90_b2ew_b4q10/HERO_loo_performance_ew10_last_ps_ever_t90_b2ew_b4q10_provenance.json"
+  },
+  "trial_theta_csv": "/Users/charleslevine/Library/CloudStorage/Dropbox/1-Documents/00- Dissertation/0-Next_Chapter/Code_and_Data/New SQL and PY Code/Cursor Workspace PDE/3-Master_Plan/re_entry/HEROs_and_PASSes/sports_sandbox/b13_b4_canonical_probe/sensitivity_grid/t90_b2ew_b4q10/trial_theta_quantiles.csv",
+  "axis_trend_csv": "/Users/charleslevine/Library/CloudStorage/Dropbox/1-Documents/00- Dissertation/0-Next_Chapter/Code_and_Data/New SQL and PY Code/Cursor Workspace PDE/3-Master_Plan/re_entry/HEROs_and_PASSes/sports_sandbox/b13_b4_canonical_probe/sensitivity_grid/t90_b2ew_b4q10/axis_trend_summary.csv"
+}

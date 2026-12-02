@@ -678,7 +678,12 @@ def run_elite_pond(
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Army Act II conditional plots (Run 1)")
-    parser.add_argument("--input", type=Path, default=None, help="Cell 11 feather (default: big_dfs/)")
+    parser.add_argument(
+        "--input",
+        type=Path,
+        default=None,
+        help="Cell 11 feather (default: active_pipeline/df_pipeline_11_cox_analysis.feather)",
+    )
     parser.add_argument("--out-dir", type=Path, default=ACT2_DIR)
     parser.add_argument(
         "--plot",

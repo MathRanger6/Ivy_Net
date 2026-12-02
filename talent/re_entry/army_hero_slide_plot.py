@@ -373,7 +373,12 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Army HERO slide panel")
     parser.add_argument("--input", type=Path, default=None)
     parser.add_argument("--n-bins", type=int, default=n_bins_default)
-    parser.add_argument("--axis", choices=("b1", "b2", "b3"), default=None)
+    parser.add_argument(
+        "--axis",
+        choices=("ai", "b1", "b2", "b3"),
+        default=None,
+        help="ai = own A_i (tb_ratio_*_snr); b1/b2/b3 = peer axes",
+    )
     parser.add_argument("--direction", choices=("fwd", "bwd"), default="fwd")
     parser.add_argument("--scale", choices=("z", "raw"), default="z")
     parser.add_argument("--band", choices=("full", "boe"), default="full")

@@ -1,6 +1,6 @@
 # Chapter 3 — Academic tenure (section draft)
 
-FOUNDY | 13 November 2026 | DRAFT for Charles
+FOUNDY | 13 November 2026 | DRAFT for Charles | **Canonical HERO pass:** 17 November 2026
 
 **Built from:** PEER's answers (`notes/20261113_PEER_Response_Ch3_tenure.md`) and a read of the saved run record, the binned table, and the figure. The pipeline was not rerun, and the tenure scripts were not re-opened line by line. Where a footnote says **PEER, verified**, that is PEER's tag from 13 November, with the file PEER named. Where it says **Verified**, the run record or the binned table was read again for this draft.
 
@@ -62,7 +62,7 @@ The first two rows are all assistants, not only high and medium matches. The 389
 
 **Group.** The decision year is the last year the person is recorded as an assistant, which can be the year before a promoted title appears. The group is whoever was parsed that year, any rank, including emeritus, lecturers, visitors, postdocs, and unknown titles when the parser returned them. Joint appointments are not identified.[^c-group]
 
-**Peer quality.** This is the leave-one-out mean of career rates, the measure labeled B2. The person is excluded. Roster members with no rate are excluded. It is not the department mean including the person, and it is not the person's own rate minus the peer mean. An older column averages papers published that year among assistant professors only. That column is not this figure.[^c-peer]
+**Peer quality.** This is **B2**: leave-one-out mean of career publication rates for the whole department at the decision year (`decision_loo` / `loo_mean`). The person is excluded; roster members with no rate are excluded. It is not **B1** (department mean including self) and not **B3** (own minus LOO). The chapter's **canonical** cross-domain display uses **ten equal-width bins** on this axis (Army and MBB use the same bin count and EW recipe). Tenure leaves the axis on the **raw career-rate scale** (not z-scored like Army SNR or basketball PPM). **B4** is not computed. An older column averages papers published that year among assistant professors only; that column is not this figure.[^c-peer]
 
 **Advancement.** Tenure is an associate, full, endowed, or distinguished rank in the same department. Attrition, which stays in the denominator as not tenured, is either absence from a department page that exists the next year, or a title that is not a promotion. A move to another school as an assistant is neither outcome: those 17 episodes are removed. A person still an assistant when the archive stops, or whose department has no page the next year, is censored and is also removed. The figure's count of censored people is zero because they were dropped, not because the panel had none.[^c-adv]
 
@@ -72,17 +72,24 @@ There is no published quota and no list of openings, so limited places and selec
 
 ## X.7 The descriptive result
 
-**Placeholder figure:** `3-Master_Plan/re_entry/HEROs_and_PASSes/tenure_sandbox/hero/HERO_tenure_q16_decision_dept_loo_infHM.png`
+**Canonical figure (cross-domain contract):** `5-Manuscript/Ship_Shape/b13_Plots_Canonical/Slide4_tenure.png`  
+**Run of record:** `3-Master_Plan/re_entry/HEROs_and_PASSes/tenure_sandbox/hero/HERO_tenure_ew10_decision_dept_loo_infHM_canonical_slide.png`
 
-The figure splits 389 people into 16 groups of 24 or 25 by the leave-one-out career rate of the department, and plots the share tenured. Overall, 191 of 389 are tenured (49%). Across bins the share runs from 8% to 79%. Two bins reach 79% (bins 6 and 11). Bin 14, among the higher peer groups, is 8% (2 of 24). With about 25 people in a bin, a true rate of 49% has a sampling error near 10 percentage points, and the intervals drawn on the figure cover the overall rate in most bins.[^res-bins] The curve is jagged. It should not be described as a clean rise and fall, and it should not be described as flat.
+The display matches the Army and basketball canonical HERO pair: **B2** peer axis, **HERO** bar chart, **10 equal-width bins**, **n** on bars, one **exit row per person** (here: decision year, 389 resolved assistants). Outcome is **tenure rate** on that row (not promotion-on-last-event or ever-drafted).
 
-The words along the bottom of the saved picture say the average is of co-hired assistants and that the person is included. The run record says the average is the whole department, career rate, person excluded. The picture can be a placeholder only with a corrected caption.[^res-caption]
+On the EW10 panel, tenure share runs from about **33% to 67%** across bins, with a peak near **67%** in the middle of the peer scale; the lowest EW bin has only **2** people and must not be over-read. Overall, 191 of 389 are tenured (49%). The path is **jagged**, not monotone like Army B2 and not flat like basketball B2. A quadratic fit on the resolved panel is mildly concave ($\beta_2 < 0$ in the saved LPM readout).[^res-ew10]
+
+**Sensitivity (equal-sized groups):** `HERO_tenure_q10_decision_dept_loo_infHM.png` splits the same 389 people into ten **quantile** bins (~39 each). Tenure share there runs from about **26% to 69%**; bins 4 and 7 hit **69%**; bin 14 in the older sixteen-bin file was 8%. Use Q10 when discussing bin-level noise; cite EW10 for **visual parity** with Army/MBB.[^res-bins]
+
+The words along the bottom of some older PNGs say the average is of co-hired assistants and that the person is included. The run record says the whole department, career rate, person excluded — **do not paste the old footer into the chapter**. Regenerate or use the canonical slide export.[^res-caption]
 
 ---
 
 ## Flags for Charles
 
-The printable list is `notes/20261113_Ch3_Charles_decisions_SCOUT_and_PEER.md`. The tenure items that this draft does not decide are: the figure caption (item 10), all 389 versus years 5–6 (item 11), whether to inspect the short spells (item 12), censored people (item 13), who sits in the peer roster (item 14), and medium author matches (item 15).
+The printable list is `notes/20261113_Ch3_Charles_decisions_SCOUT_and_PEER.md`. Still open: years 5–6 band (item 11), short spells (12), peer roster composition (14), MEDIUM matches (15). **Item 10 (caption):** use canonical slide / provenance text, not legacy PNG footer.
+
+**Canonical (17 Nov):** EW10 B2 is locked for cross-domain slides; thin EW tails are a **limitation sentence**, not a reason to revert to Q16 for the headline if Charles wants one recipe. Z-scoring tenure LOO for parity with Army/MBB is **future**, not tonight.
 
 ## Executive summary
 
@@ -105,7 +112,8 @@ The tenure paragraph was corrected where it was simply false: peer quality is th
 [^flow-counts]: **Verified** for the 391, the histogram, the 389, 191 tenure, and 198 attrition: `HERO_tenure_q16_decision_dept_loo_infHM_provenance.json`. **PEER, verified** for the panel-level counts in `panel_rebuild_meta.json`. The two dropped people account for 200 − 198 attrition only if both were attrition cases; the person file was not opened.
 [^c-perf]: **PEER, verified.** Formula in `build_author_year_career_master.py`. Provenance `z_score` false.
 [^c-group]: **PEER, verified.** `build_dept_year_rosters`. Joint appointments **never checked**.
-[^c-peer]: **Verified.** Provenance `spec.x_metric` = `decision_loo` and `spec.peer_pool` = whole department, career-rate leave-one-out. **PEER, verified** that B1, B3, and B4 are not computed for this figure.
+[^c-peer]: **Verified.** Canonical EW10: `HERO_tenure_ew10_decision_dept_loo_infHM_canonical_provenance.json`. **PEER, verified** B1/B3/B4 not on this figure. Cross-domain lock: `5-Manuscript/Ship_Shape/CANONICAL_HERO_LOCK.md`.
 [^c-adv]: **PEER, verified.** `_PROMOTED_RANKS` and `derive_dept_episode_outcome` in `panel_builder.py`. Provenance `n_censored` = 0 on the figure; 1,225 censored episodes in the panel build.
-[^res-bins]: **Verified.** `HERO_tenure_q16_decision_dept_loo_infHM_binned.csv`. Bin 6 and bin 11 are each 19/24 = 79%. Bin 14 is 2/24 = 8%. Binomial standard error at p = 0.49 and n = 25 is about 0.10. Provenance `shape.peak_vent` = 5 names only the first of the two 79% bins.
+[^res-ew10]: **Verified (17 Nov).** `HERO_tenure_ew10_decision_dept_loo_infHM_canonical_binned.csv`; provenance `bin_method` = `equal_width`, `n_bins` = 10; `shape.peak_rate_pct` ≈ 67.2% (vent 5); bin 1 *n* = 2.
+[^res-bins]: **Verified (sensitivity).** `HERO_tenure_q10_decision_dept_loo_infHM_binned.csv`: bins ~39; peak tenure rate 69.2% (bins 4 and 7). Legacy Q16: `HERO_tenure_q16_decision_dept_loo_infHM_binned.csv` — bins 6 and 11 at 79%; bin 14 at 8%.
 [^res-caption]: **Verified** by reading the figure. The footer says "mean pubs/yr of all OA-matched co-hired assistants in same dept-year (includes self when matched)." That is not the provenance sentence.

@@ -175,7 +175,7 @@ Done: _______________________________________________
 
 **21. The executive summary’s results sentence.**
 
-It is still in brackets. Basketball’s full-sample peer figure is flat. Tenure’s peer figure is jagged, with wide intervals. The Army bars are the inverted-U case, and those bars are still the March placeholders. Do not write “the same shape in all four systems” until you have chosen which figure represents each system (items 1, 11, and 18) and the Army rerun exists.
+**Update 17 Nov:** Canonical **MBB + Army** pair is locked (`5-Manuscript/Ship_Shape/b13_Plots_Canonical/`, `CANONICAL_HERO_LOCK.md`). Army = B2 monotone promotion gradient; MBB = B2 flat/not concave — **same construction, not same shape**. Do not write “the same shape in all four systems.” Tenure/Romania still on items 11 and 18. **B4** parked.
 
 No action today beyond not filling that sentence in.
 
@@ -183,6 +183,6 @@ No action today beyond not filling that sentence in.
 
 ## Already settled, so they are not on the list above
 
-- Basketball performance is points per minute, standardized within season. Peer quality for the cited figure is the leave-one-out teammate mean. The unit is the player’s last season, 2009–2021. Sample: 22,795 players, 615 drafted.
+- Basketball performance is points per minute, standardized within season. **Canonical** peer figure: **B2** LOO (`poolq_loo`), **EW10**, last season only, ever-draft Y. Sample: 22,795 players, 615 drafted. Q16 quantile figure is sensitivity only.
 - Tenure performance is publications per year of career, not papers in the decision year. The cited axis is other faculty’s career rates, not the person’s own rate. Transfers are excluded. Censored people are out of this figure. No quota is published.
 - Neither section gets a model, a causal peer claim, or the homophily material. Those stay in later chapters.

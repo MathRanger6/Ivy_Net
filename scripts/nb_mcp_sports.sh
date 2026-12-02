@@ -5,7 +5,7 @@
 #   ./scripts/nb_mcp_sports.sh
 #
 # Optional env:
-#   CONDA_ENV              default: sports_net  (e.g. talent_net on an older Mac checkout)
+#   CONDA_ENV              default: sports_net  (conda-forge stack; legacy mixed env is sports_net_old)
 #   NOTEBOOK_MCP_ALLOW_ROOT  repo root allowed by the server; default: parent of scripts/
 #   NOTEBOOK_MCP_PORT      default: 8080 (match ~/.cursor/mcp.json url)
 #   NOTEBOOK_MCP_BACKGROUND  default: 1  (set 0 to run in foreground for logs)
@@ -17,10 +17,9 @@
 # On Rivanna you may need:  module load miniforge
 # Ensure:  conda activate $CONDA_ENV && which cursor-notebook-mcp
 #
-# If the server crashes with Pydantic "default and default_factory", run:
+# First-time / import errors (No module named typing_inspection / pydantic_settings):
 #   conda activate "$CONDA_ENV" && pip install -r scripts/requirements-notebook-mcp.txt
-# or: pip install "pydantic>=2.7,<2.12"
-# (Pydantic 2.12+ currently breaks fastmcp / cursor-notebook-mcp at import.)
+# Pydantic 2.12+ breaks fastmcp; mcp 2.x wants pydantic>=2.12 — use the requirements file pins.
 
 set -euo pipefail
 
@@ -68,7 +67,13 @@ if [[ "${_pyver}" == 2.* ]] && [[ "${_py_minor:-0}" -ge 12 ]]; then
 fi
 
 if ! command -v cursor-notebook-mcp >/dev/null 2>&1; then
-  echo "ERROR: cursor-notebook-mcp not on PATH in env ${CONDA_ENV}. Try: pip install cursor-notebook-mcp" >&2
+  echo "ERROR: cursor-notebook-mcp not on PATH in env ${CONDA_ENV}. Try: pip install -r scripts/requirements-notebook-mcp.txt" >&2
+  exit 1
+fi
+
+if ! python -c "import typing_inspection, pydantic_settings" >/dev/null 2>&1; then
+  echo "ERROR: MCP Python deps broken in ${CONDA_ENV}. Run:" >&2
+  echo "  pip install -r \"${REPO_ROOT}/scripts/requirements-notebook-mcp.txt\"" >&2
   exit 1
 fi
 

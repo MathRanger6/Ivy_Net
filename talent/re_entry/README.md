@@ -12,8 +12,7 @@
 Network_1P_shell/                 ← Jupyter cwd (520 notebook here)
 ├── 520_pipeline_cox_working.ipynb
 ├── pipeline_config.py
-├── big_dfs/
-│   └── df_pipeline_11_cox_analysis.feather   ← Cell 11 input
+├── (feathers in /home/user/data/active_pipeline/ via load_feather / store_feather)
 ├── talent/
 │   └── re_entry/                   ← this folder
 └── sports/
@@ -72,7 +71,7 @@ bash talent/re_entry/run_army_bdp_pipeline.sh
 ## Prerequisites
 
 1. **520** through **Cell 11** (`pipeline_config_17_1` or your Run 1 config).
-2. Feather at **`./big_dfs/df_pipeline_11_cox_analysis.feather`** (via `load_feather` / `store_feather`).
+2. Cell 11 feather in **`/home/user/data/active_pipeline/df_pipeline_11_cox_analysis.feather`** (via `load_feather` / `store_feather`).
 3. **Panel 5:** `pipeline_config.py` must include **`snr_rater_bwd`** in `base_time_varying_cols` so Cell 11 exports the senior-rater pool key (see `AWS_UPLOAD_CHECKLIST.md`).
 
 ---
@@ -109,4 +108,4 @@ Compositor: `sports/scripts/build_data_story_mosaic.py` (shared with MBB/tenure)
 
 ---
 
-*Updated 2026-09-18 — path bootstrap, big_dfs, CR-aligned HERO.*
+*Updated 2026-11-20 — active_pipeline scratch defaults (no big_dfs).*

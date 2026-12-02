@@ -13,6 +13,9 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+import army_gallery_paths  # noqa: F401 — path bootstrap
+from army_gallery_paths import pipeline_scratch_feather, resolve_feather
+
 OFFICIAL = "snr_rater_rates_this_grd"  # rates not pools
 COMPUTED = "pool_size_snr_fwd"
 
@@ -31,13 +34,6 @@ def _pool_config_labels() -> tuple[str, bool]:
         return str(POOL_GROUPING_MODE), bool(POOL_EXCLUDE_PEER_TB_ZERO)
     except Exception:
         return "unknown", False
-
-
-def resolve_feather() -> Path:
-    p = Path.cwd() / "big_dfs" / "df_pipeline_11_cox_analysis.feather"
-    if not p.is_file():
-        raise FileNotFoundError(f"Missing {p} — run 520 Cell 11 first.")
-    return p
 
 
 def summarize(label: str, series: pd.Series) -> None:
@@ -144,7 +140,7 @@ def main() -> None:
     mode, exclude_zero = _pool_config_labels()
     print(f"pipeline POOL_GROUPING_MODE={mode}", flush=True)
     print(f"pipeline POOL_EXCLUDE_PEER_TB_ZERO={exclude_zero}", flush=True)
-    feather = resolve_feather()
+    feather = resolve_feather(None)
     print(f"Reading {feather}", flush=True)
     df = pd.read_feather(feather)
     print(f"Cell 11: rows={len(df):,}", flush=True)
@@ -153,7 +149,7 @@ def main() -> None:
     if COMPUTED in last.columns:
         summarize(f"computed {COMPUTED} (last snapshot)", last[COMPUTED])
 
-    oer_path = Path.cwd() / "big_dfs" / "df_oer_enriched.feather"
+    oer_path = pipeline_scratch_feather("df_oer_enriched")
     try:
         summarize(
             f"official {OFFICIAL} (OER rows)",
@@ -162,7 +158,7 @@ def main() -> None:
     except Exception as exc:
         print(f"official {OFFICIAL}: skipped ({exc})", flush=True)
 
-    p05 = Path.cwd() / "big_dfs" / "df_pipeline_05_pool_means.feather"
+    p05 = pipeline_scratch_feather("df_pipeline_05_pool_means")
     try:
         p05_cols = [
             "pid_pde",

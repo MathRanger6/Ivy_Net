@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Literal
 
-Axis = Literal["b1", "b2", "b3"]
+Axis = Literal["b1", "b2", "b3", "cum_b1", "cum_b2", "cum_b3"]
 Direction = Literal["fwd", "bwd"]
 Scale = Literal["z", "raw"]
 Band = Literal["full", "boe"]
@@ -16,6 +16,10 @@ _AXIS_RAW_BASE: dict[Axis, tuple[str, ...]] = {
     "b2": ("pool_loo_snr", "pool_tb_ratio_mean_snr"),
     # B3 own minus LOO peer mean
     "b3": ("pool_minus_loo_snr", "pool_minus_mean_snr"),
+    # Cumulative peer (eval-weighted path; v1 forward SNR)
+    "cum_b1": ("cum_pool_mean_snr",),
+    "cum_b2": ("cum_pool_loo_snr",),
+    "cum_b3": ("cum_pool_minus_loo_snr", "cum_pool_minus_inst_snr"),
 }
 
 

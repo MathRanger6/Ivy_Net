@@ -3,11 +3,11 @@
 
 Mirrors tenure/scripts/tenure_basic_plots.py panel semantics for cross-domain comparison.
 
-Run (AWS 520 root, e.g. Network_1P_shell — no PYTHONPATH needed):
+Run (Vantage 520 root — no PYTHONPATH needed):
   ./talent/re_entry/army_basic_plots.py --all
-  ./talent/re_entry/army_basic_plots.py --input ./big_dfs/df_pipeline_11_cox_analysis.feather
+  ./talent/re_entry/army_basic_plots.py
 
-Prerequisite: 520 through Cell 11 → big_dfs/df_pipeline_11_cox_analysis.feather
+Prerequisite: 520 through Cell 11 → load_feather('df_pipeline_11_cox_analysis') in active scratch
 """
 
 from __future__ import annotations

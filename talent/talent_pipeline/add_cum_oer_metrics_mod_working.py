@@ -365,19 +365,40 @@ def _add_pool_mean_size(
     return df
 
 
+def _peer_rank_mode(peer_rank_mode):
+    return (peer_rank_mode or 'none').strip().lower()
+
+
+def _append_peer_rank_group(group_cols, peer_rank_mode, rank_col):
+    if _peer_rank_mode(peer_rank_mode) == 'same_snapshot_rank':
+        cols = list(group_cols)
+        if rank_col not in cols:
+            cols.append(rank_col)
+        return cols
+    return group_cols
+
+
 def resolve_pool_group_cols(
     pool_grouping_mode,
     snapshot_date_col,
     rater_col,
     eval_strt_col='eval_strt_dt_bwd',
     eval_thru_col='eval_thru_dt_bwd',
+    peer_rank_mode='none',
+    rank_col='rank_pde',
 ):
     """Return groupby columns for pool metrics, or None for active-at-anchor modes."""
     mode = (pool_grouping_mode or 'legacy').strip().lower()
     if mode == 'legacy':
-        return [snapshot_date_col, rater_col]
+        return _append_peer_rank_group(
+            [snapshot_date_col, rater_col], peer_rank_mode, rank_col
+        )
     if mode == 'rating_window':
-        return [snapshot_date_col, rater_col, eval_strt_col, eval_thru_col]
+        return _append_peer_rank_group(
+            [snapshot_date_col, rater_col, eval_strt_col, eval_thru_col],
+            peer_rank_mode,
+            rank_col,
+        )
     if mode in ('active_at_eval_thru', 'active_at_snapshot'):
         return None
     raise ValueError(
@@ -399,6 +420,8 @@ def _add_pool_mean_size_active_at_anchor(
     pool_min_size,
     exclude_self,
     exclude_peer_tb_zero=False,
+    peer_rank_mode='none',
+    rank_col='rank_pde',
 ):
     """
     Pool mean + LOO where peers = officers under the same rater whose OER window
@@ -412,10 +435,13 @@ def _add_pool_mean_size_active_at_anchor(
     loo_arr = np.full(n, np.nan, dtype=float)
     size_arr = np.full(n, np.nan, dtype=float)
 
+    same_rank = _peer_rank_mode(peer_rank_mode) == 'same_snapshot_rank'
     use_cols = []
     for col in (pid_col, rater_col, anchor_col, eval_strt_col, eval_thru_col, value_col):
         if col not in use_cols:
             use_cols.append(col)
+    if same_rank and rank_col in out.columns and rank_col not in use_cols:
+        use_cols.append(rank_col)
     work = out[use_cols].copy()
     for col in dict.fromkeys((anchor_col, eval_strt_col, eval_thru_col)):
         work[col] = pd.to_datetime(work[col], errors='coerce')
@@ -435,7 +461,10 @@ def _add_pool_mean_size_active_at_anchor(
     )
     work['_ix'] = np.arange(n)
 
-    left = work.loc[valid_self, ['_ix', pid_col, rater_col, anchor_col, value_col]]
+    left_cols = ['_ix', pid_col, rater_col, anchor_col, value_col]
+    if same_rank and rank_col in work.columns:
+        left_cols.append(rank_col)
+    left = work.loc[valid_self, left_cols]
     if not left.empty and not peers.empty:
         peer_rename = {
             pid_col: '_peer_pid',
@@ -447,12 +476,16 @@ def _add_pool_mean_size_active_at_anchor(
         # Merge on rater alone would suffix snpsht_dt → KeyError on anchor_col.
         if anchor_col not in (eval_strt_col, eval_thru_col):
             peer_rename[anchor_col] = '_peer_anchor'
+        if same_rank and rank_col in peers.columns:
+            peer_rename[rank_col] = '_peer_rank'
         peer_g = peers.rename(columns=peer_rename)
         cross = left.merge(peer_g, on=rater_col, how='inner')
         cross = cross[
             (cross[anchor_col] >= cross['_peer_strt'])
             & (cross[anchor_col] <= cross['_peer_thru'])
         ]
+        if same_rank and '_peer_rank' in cross.columns and rank_col in cross.columns:
+            cross = cross[cross[rank_col] == cross['_peer_rank']]
         if not cross.empty:
             agg = cross.groupby('_ix', sort=False).agg(
                 pool_sum=('_peer_val', 'sum'),
@@ -505,6 +538,8 @@ def _add_pool_mean_size_for_rater(
     pool_min_size,
     exclude_self,
     exclude_peer_tb_zero=False,
+    peer_rank_mode='none',
+    rank_col='rank_pde',
 ):
     group_cols = resolve_pool_group_cols(
         pool_grouping_mode,
@@ -512,6 +547,8 @@ def _add_pool_mean_size_for_rater(
         rater_col,
         eval_strt_col=eval_strt_col,
         eval_thru_col=eval_thru_col,
+        peer_rank_mode=peer_rank_mode,
+        rank_col=rank_col,
     )
     mode = (pool_grouping_mode or 'legacy').strip().lower()
     if group_cols is not None:
@@ -541,6 +578,8 @@ def _add_pool_mean_size_for_rater(
         pool_min_size=pool_min_size,
         exclude_self=exclude_self,
         exclude_peer_tb_zero=exclude_peer_tb_zero,
+        peer_rank_mode=peer_rank_mode,
+        rank_col=rank_col,
     )
 
 
@@ -561,6 +600,8 @@ def add_pool_means_and_sizes(
     eval_thru_col='eval_thru_dt_bwd',
     pool_anchor_col='eval_thru_dt_bwd',
     exclude_peer_tb_zero=None,
+    peer_rank_mode=None,
+    rank_col=None,
 ):
     if exclude_peer_tb_zero is None:
         try:
@@ -569,8 +610,25 @@ def add_pool_means_and_sizes(
             exclude_peer_tb_zero = bool(POOL_EXCLUDE_PEER_TB_ZERO)
         except Exception:
             exclude_peer_tb_zero = False
+    if peer_rank_mode is None or rank_col is None:
+        try:
+            from pipeline_config import (  # noqa: WPS433
+                POOL_PEER_RANK_COL,
+                POOL_PEER_RANK_MODE,
+            )
+
+            if peer_rank_mode is None:
+                peer_rank_mode = POOL_PEER_RANK_MODE
+            if rank_col is None:
+                rank_col = POOL_PEER_RANK_COL
+        except Exception:
+            if peer_rank_mode is None:
+                peer_rank_mode = 'none'
+            if rank_col is None:
+                rank_col = 'rank_pde'
     mode = (pool_grouping_mode or 'legacy').strip().lower()
     print(f"   • add_pool_means_and_sizes: POOL_GROUPING_MODE={mode}")
+    print(f"   • add_pool_means_and_sizes: POOL_PEER_RANK_MODE={_peer_rank_mode(peer_rank_mode)}")
     if exclude_peer_tb_zero:
         print("   • add_pool_means_and_sizes: POOL_EXCLUDE_PEER_TB_ZERO=True (peers with tb_ratio==0 dropped from pools)")
     print(
@@ -588,6 +646,8 @@ def add_pool_means_and_sizes(
         pool_min_size=pool_min_size,
         exclude_self=exclude_self,
         exclude_peer_tb_zero=exclude_peer_tb_zero,
+        peer_rank_mode=peer_rank_mode,
+        rank_col=rank_col,
     )
     df = _add_pool_mean_size_for_rater(
         df=df,

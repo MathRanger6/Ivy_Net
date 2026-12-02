@@ -282,6 +282,36 @@ POOL_PEER_INFLUENCE_SNR_COLS = [
     POOL_MINUS_LOO_FWD_SNR_COL,
     POOL_MINUS_LOO_BWD_SNR_COL,
 ]
+
+# Eval-weighted path cumulative peer (v1 — see army_cumulative_peer.py)
+CUM_POOL_MEAN_FWD_SNR_COL = "cum_pool_mean_snr_fwd"
+CUM_POOL_LOO_FWD_SNR_COL = "cum_pool_loo_snr_fwd"
+CUM_POOL_MINUS_LOO_FWD_SNR_COL = "cum_pool_minus_loo_snr_fwd"
+CUM_POOL_MINUS_INST_FWD_SNR_COL = "cum_pool_minus_inst_snr_fwd"
+CUM_PEER_N_EVAL_WT_COL = "cum_peer_n_eval_wt"
+CUMULATIVE_PEER_SNR_COLS = [
+    CUM_POOL_MEAN_FWD_SNR_COL,
+    CUM_POOL_LOO_FWD_SNR_COL,
+    CUM_POOL_MINUS_LOO_FWD_SNR_COL,
+    CUM_POOL_MINUS_INST_FWD_SNR_COL,
+    CUM_PEER_N_EVAL_WT_COL,
+]
+Z_CUM_POOL_MEAN_FWD_SNR_COL = f"{Z_PREFIX}{CUM_POOL_MEAN_FWD_SNR_COL}"
+Z_CUM_POOL_LOO_FWD_SNR_COL = f"{Z_PREFIX}{CUM_POOL_LOO_FWD_SNR_COL}"
+Z_CUM_POOL_MINUS_LOO_FWD_SNR_COL = f"{Z_PREFIX}{CUM_POOL_MINUS_LOO_FWD_SNR_COL}"
+Z_CUM_POOL_MINUS_INST_FWD_SNR_COL = f"{Z_PREFIX}{CUM_POOL_MINUS_INST_FWD_SNR_COL}"
+CUMULATIVE_PEER_CONFIG = {
+    "enabled": False,  # True in pipeline_config_b13_cum_peer (Cell 5 hook)
+    "b3_mode": "both",  # b3b (recommended), b3a, or both columns
+    "first_row_weight": "full_cum_eval",  # SYN001 worked example
+    "pid_col": "pid_pde",
+    "date_col": "snpsht_dt",
+    "cum_eval_col": EVALS_CUM_FWD_SNR_COL,
+    "col_mean": POOL_MEAN_FWD_SNR_COL,
+    "col_loo": POOL_LOO_FWD_SNR_COL,
+    "col_minus_inst": POOL_MINUS_LOO_FWD_SNR_COL,
+    "col_own": TB_RATIO_FWD_SNR_COL,
+}
 Z_POOL_MEAN_FWD_SNR_COL = f"{Z_PREFIX}{POOL_MEAN_FWD_SNR_COL}"
 Z_POOL_MEAN_BWD_SNR_COL = f"{Z_PREFIX}{POOL_MEAN_BWD_SNR_COL}"
 Z_POOL_LOO_FWD_SNR_COL = f"{Z_PREFIX}{POOL_LOO_FWD_SNR_COL}"
@@ -531,6 +561,9 @@ COLUMN_CONFIG = {
         POOL_SIZE_FWD_SNR_COL,
         POOL_SIZE_BWD_RTR_COL,
         POOL_SIZE_BWD_SNR_COL,
+
+        # Cumulative peer path (forward SNR; Cell 5 + army_cumulative_peer.py)
+        *CUMULATIVE_PEER_SNR_COLS,
 
         # Pool ranks / percentiles / z-scores (forward + backward)
         POOL_TB_RATIO_RANK_FWD_RTR_COL,

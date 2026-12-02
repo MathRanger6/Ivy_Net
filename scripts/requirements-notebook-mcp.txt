@@ -1,4 +1,17 @@
-# Pin for cursor-notebook-mcp + fastmcp (avoid pydantic 2.12+ Settings bug).
-# Install in the same conda env as cursor-notebook-mcp, e.g.:
-#   conda activate sports_net && pip install -r scripts/requirements-notebook-mcp.txt
+# Notebook MCP stack for cursor-notebook-mcp + FastMCP in conda env sports_net (or tenure_net).
+#
+# Install (from repo root):
+#   conda activate sports_net
+#   pip install -r scripts/requirements-notebook-mcp.txt
+#
+# Pydantic 2.12+ breaks fastmcp Settings at import; mcp 2.x wants pydantic>=2.12 — pin both.
+# After the Oct 2026 sports_net conda-forge rename, some pip wheels were metadata-only
+# (e.g. typing_inspection). If import fails, run this file again or:
+#   pip install --force-reinstall --no-cache-dir typing-inspection pydantic-settings
+
 pydantic>=2.7,<2.12
+pydantic-settings>=2.0,<3
+typing-inspection>=0.4.0
+mcp>=1.10,<2
+fastmcp>=2.10,<3
+cursor-notebook-mcp>=0.3.1

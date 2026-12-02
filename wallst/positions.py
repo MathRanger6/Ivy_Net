@@ -169,6 +169,7 @@ def append_history(rows: list[dict]) -> pd.DataFrame:
 def run_quotes(holdings: Holdings) -> None:
     quote_datetime = quote_datetime_now()
     run_net_total = 0.0
+    run_cost_basis = 0.0
     history_rows: list[dict] = []
     prices: dict[str, float] = {}
 
@@ -178,9 +179,10 @@ def run_quotes(holdings: Holdings) -> None:
     for ticker in sorted(holdings):
         lots = holdings[ticker]["lots"]
         current_price = prices[ticker]
-        total_shares, avg_cost, _ = ticker_totals(lots)
+        total_shares, avg_cost, cost_basis = ticker_totals(lots)
         ticker_net = sum((current_price - lot["price"]) * lot["shares"] for lot in lots)
         run_net_total += ticker_net
+        run_cost_basis += cost_basis
 
         print(
             f"{ticker}: ${current_price:g} (avg cost ${avg_cost:.4f}, {total_shares:g} shares)"
@@ -206,10 +208,19 @@ def run_quotes(holdings: Holdings) -> None:
             )
 
         ticker_side = "gain" if ticker_net >= 0 else "loss"
-        print(f"       Total {ticker}: ${ticker_net:,.2f} {ticker_side}\n")
+        pct_change = (current_price-avg_cost)/avg_cost*100
+        print(f"       Total {ticker}: ${ticker_net:,.2f} {ticker_side}  ({pct_change:,.2f} %)\n")
+
+    portfolio_value = run_cost_basis + run_net_total
+    print(f"Portfolio cost basis: ${run_cost_basis:,.2f}")
+    print(f" Portfolio net value: ${portfolio_value:,.2f}")
 
     total_side = "gain" if run_net_total >= 0 else "loss"
-    print(f"Portfolio net {total_side}: ${run_net_total:,.2f}\n")
+    if run_cost_basis:
+        pct_change = run_net_total / run_cost_basis * 100
+        print(f"Portfolio net {total_side}: ${run_net_total:,.2f} ({pct_change:,.2f} %)\n")
+    else:
+        print(f"Portfolio net {total_side}: ${run_net_total:,.2f}\n")
 
     for row in history_rows:
         row["run_net_total"] = run_net_total

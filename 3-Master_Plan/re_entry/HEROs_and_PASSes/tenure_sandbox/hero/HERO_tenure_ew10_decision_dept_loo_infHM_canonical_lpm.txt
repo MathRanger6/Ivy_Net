@@ -1,0 +1,13 @@
+# Tenure hero Layer A — quadratic LPM (2026-11-17)
+n=389 resolved persons
+tenure events: 191
+x_metric=decision_loo
+n_bins=10 bin_method=equal_width
+
+Model: tenure ~ const + loo_mean + loo_mean_sq (resolved only)
+
+const          0.180502
+loo_mean       0.155905
+loo_mean_sq   -0.017339
+
+Interpretation: beta_loo_mean_sq = -0.0173391 (concave / inverted-U consistent)

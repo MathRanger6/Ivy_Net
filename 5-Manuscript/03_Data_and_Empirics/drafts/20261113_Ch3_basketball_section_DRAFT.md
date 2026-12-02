@@ -24,7 +24,7 @@ Draft outcomes came from a consolidated register of NBA draft picks.[^story-draf
 
 Advanced statistics from Sports-Reference were scraped later and attached to the same ESPN player records, to allow other measures of performance to be compared. An attempt to treat Sports-Reference as a separate set of players, without matching to ESPN, was dropped. Those statistics are not used in this chapter's figure.[^story-sr]
 
-The design settled when the panel rules were fixed for the figure used here: seasons 2009 through 2021, points per minute as the performance measure, each player's final season as the unit, and teammates' leave-one-out average as peer quality.[^story-lock]
+The design settled when the panel rules were fixed for the **canonical** cross-domain figure: seasons 2009 through 2021, points per minute as the performance measure, each player's **final season** as the unit (`last-ps`), teammates' **leave-one-out** average as peer quality (**B2**), **ten equal-width bins**, and ever-draft labeling on that row. Older runs used sixteen quantile bins; the chapter's headline figure matches the Army slide pair (see `5-Manuscript/Ship_Shape/CANONICAL_HERO_LOCK.md`).[^story-lock]
 
 ## X.3 Sources and how they were linked
 
@@ -82,7 +82,7 @@ $$
 C_{\mathrm{LOO},i} = \frac{1}{n_g - 1} \sum_{h \in g,\ h \neq i} z_h ,
 $$
 
-where $g$ is the player's team-season and $n_g$ is the number of players in it. This is the measure labeled B2 in the chapter's comparison of peer measures. It is not the full-team average including the player, and it is not the player's own performance minus that average.[^c-peer-label] Every teammate counts equally, whether he played 25 minutes or 900.[^c-peer-unweighted] Values below the 1st percentile or above the 99th are set to those percentiles.[^c-peer-winsor] A player with no qualifying teammates has no peer quality and drops out.
+where $g$ is the player's team-season and $n_g$ is the number of players in it. This is **B2**, the cross-domain canonical peer measure. It is not **B1** (full-team average including the player) and not **B3** (own performance minus LOO average); those appear only in sensitivity decks, not the headline pair. A future **B4** (smooth peer transform) is not in this chapter.[^c-peer-label] Every teammate counts equally, whether he played 25 minutes or 900.[^c-peer-unweighted] Values below the 1st percentile or above the 99th are set to those percentiles.[^c-peer-winsor] A player with no qualifying teammates has no peer quality and drops out.
 
 **Advancement.** A player counts as advanced if he appears on the matched draft list, whatever the year of the draft. The outcome is attached to his final season in the window. Every other player in the sample counts as not drafted and stays in the denominator.[^c-adv]
 
@@ -94,13 +94,16 @@ The edges of the window also matter. A player whose career continued after 2021 
 
 ## X.7 The descriptive result
 
-**Placeholder figure:** `3-Master_Plan/re_entry/HEROs_and_PASSes/pass_a/HERO_q16_allt_min20_mg10_9_21_last_ps.png`
+**Canonical figure (cross-domain pair):** `5-Manuscript/Ship_Shape/b13_Plots_Canonical/Slide3.png`  
+**Run of record:** `3-Master_Plan/re_entry/HEROs_and_PASSes/sports_sandbox/b13_sports_heroes/HERO_ew10_allt_min20_mg10_9_21_last_ps_b13_parity_ew10_loo_lastps_ever.png`
 
-The figure divides the 22,795 players into sixteen groups of nearly equal size, about 1,425 each, by the quality of their teammates, and shows the share drafted in each group. The share drafted ranges from 1.9 percent to 3.5 percent. It drifts upward from the weakest-peer groups to the strongest, with no peak and no decline at the top. With about 1,425 players per group and an average draft rate near 2.7 percent, the share in any single group has a sampling error of roughly half a percentage point, so most of the variation between neighboring groups is noise.[^res-hero]
+The figure divides the 22,795 players into **ten equal-width bins** on standardized leave-one-out teammate quality (`poolq_loo`, **B2**). Sample sizes vary by bin (from about 680 to about 4,200 in the canonical run). The share drafted ranges from about **1.3 percent** in the lowest peer-quality bin to about **4.0 percent** in the highest, with a mild upward drift and a modest drop in the top bin. The saved panel's quadratic fit is **flat / not concave** ($\beta_2 > 0$ on this sample): there is no clear inverted-U draft penalty from playing with stronger teammates on this construction.[^res-hero]
 
-Own performance, by contrast, sorts players sharply. Grouped the same way by their own points per minute, no player in the bottom five groups was drafted, and the share rises to 16 percent in the top group.[^res-own]
+**Sensitivity (not the headline figure):** Sixteen quantile bins on the same panel gave draft rates from 1.9 percent to 3.5 percent with a similar flat read (`pass_a/HERO_q16_allt_min20_mg10_9_21_last_ps.png`). Player-season-row and season-Y labeling sweeps live under `5-Manuscript/Ship_Shape/b13_Plots_MBB/`.
 
-On the full sample, then, stronger teammates are not associated with a lower draft rate. Whether the pattern differs for players of similar own performance, near the level at which players are drafted, is a separate display.[^res-boe]
+Own performance, by contrast, sorts players sharply. Grouped by own points per minute on the same people, no player in the bottom five quantile groups was drafted, and the share rises to 16 percent in the top group.[^res-own]
+
+On the full sample, then, stronger teammates are not associated with a **lower** draft rate under the canonical display. Whether the pattern differs for players of similar own performance, near the level at which players are drafted, is a separate display.[^res-boe]
 
 ---
 
@@ -108,7 +111,7 @@ On the full sample, then, stronger teammates are not associated with a lower dra
 
 1. **SCOUT's note has the filter order backward for this run.** SCOUT wrote that the 20-minute and 10-game floors are applied after peer quality is computed. In the run of record they are applied before (`panel_rebuild.build_from_box`, called through `pass_a_empirical_bundle._prepare_hero_panel` with `y_draft_mode = ever`). The "floors after peer quality" order exists only in the other labeling mode (`season`), which this figure does not use. The prose follows the code. Worth asking SCOUT to correct A5 and B6.
 2. **"min20" is 20 minutes in the whole season, not per game.** That is a very low floor. Your settled list said "minute floor ≥ 20"; the prose says "in the whole season" so no reader takes it as per game.
-3. **The canonical basketball figure is flat.** It shows no inverted U, and the plot itself prints "flat / not concave on this panel." This does not conflict with SCOUT, but it does conflict with the executive summary's plan to state "the same shape" across systems. The result sentence there must not claim the basketball shape until you decide whether Chapter 3 shows only this full-sample figure or also the Band of Excellence view for players near the draft level. X.7 is written to leave that open.
+3. **Canonical basketball (B2 · EW10 · last-ps · ever) is flat / not concave**, not an inverted U. The **paired Army canonical** shows a strong monotone promotion gradient on B2 — same *construction*, different *shape*. The executive summary must not say "the same shape in all four systems." Headline Ch3 = canonical pair only unless Charles adds BoE in an appendix sentence.
 4. **The 2021 edge.** Players still in college after 2021 have 2021 treated as their final season, and anyone drafted in 2022 or later counts as undrafted. The box-score file runs through 2025, so the number affected can be counted from data already on disk. That is a small new count, not a rerun, but I did not do it. Your call whether to count, restrict the window, or state it as a limitation (as drafted).
 5. **615 is not a match rate.** 615 drafted players in the sample against 780 picks mixes three things: non-college draftees, college draftees who failed to match, and drafted players who fall outside the sample (for example under the minutes floor). The prose does not divide one by the other.
 6. **Criterion 2 is weak here.** Basketball teams are not formed at random, but measured sorting by scoring rate is near zero. The prose claims only that rosters are institutionally formed and that peer quality varies across teams. It points to the assignment chapter for the rest.
@@ -133,7 +136,7 @@ In `20261109_Ch3_executive_summary_DRAFT.md`, the basketball paragraph now says 
 [^story-match]: **Verified.** `SPORTS_DATA_GAMEPLAN.md`, Stage 2a–2c; `datasets/mbb/DO_NOT_ERASE/college_aliases.csv`; `draft_match_manual_feedback_template.csv`.
 [^story-dedupe]: **Verified.** `SPORTS_DATA_GAMEPLAN.md`, working agreement, point 2.
 [^story-sr]: **Verified** that the figure uses points per minute only (`perf_metric: ppm` in the provenance file). **Recalled** for the dropped Sports-Reference spine (SCOUT A2).
-[^story-lock]: **Verified.** `3-Master_Plan/re_entry/HEROs_and_PASSes/pass_a/HERO_q16_allt_min20_mg10_9_21_last_ps_provenance.json`. **TK:** the date the lock was set, and whether Alex chose points per minute in a specific meeting (SCOUT tags this recalled).
+[^story-lock]: **Verified.** Canonical: `b13_sports_heroes/HERO_ew10_*_last_ps_*_lastps_ever_provenance.json` and `5-Manuscript/Ship_Shape/CANONICAL_HERO_LOCK.md` (17 November 2026). Prior lock: `pass_a/HERO_q16_allt_min20_mg10_9_21_last_ps_provenance.json` (sensitivity only).
 [^src-box]: **Verified.** Columns read in `build_from_box`: game, athlete, season, team, names, minutes, points.
 [^src-box-years]: **Verified.** SCOUT register row 1, checked 13 November.
 [^src-draft]: **Verified.** SCOUT B1 and register row 3. SCOUT gives both 1,921 and 1,922 rows in different places; confirm which before print.
@@ -151,6 +154,6 @@ In `20261109_Ch3_executive_summary_DRAFT.md`, the basketball paragraph now says 
 [^c-peer-winsor]: **Verified.** `poolq_winsor_quantiles = (0.01, 0.99)`, applied to peer quality over all player-seasons before the final-season restriction.
 [^c-adv]: **Verified.** `Y_draft` is membership in `athlete_id_draft_lookup.csv`, set in `build_from_box`; provenance `y_draft_mode: ever`, `panel_rows: last-ps`.
 [^edge]: **Verified** from code that the window is applied before the final-season restriction, and that the register ends with 2021. **Not counted** how many players are affected. See flag 4.
-[^res-hero]: **Verified.** `pass_a/PASS_A_binned_draft_rate_poolq_loo_q16_allt_min20_mg10_9_21_last_ps.csv`: lowest bin 1.90 percent, highest 3.51 percent. The figure's own annotation reports a quadratic coefficient of +0.0017, "flat / not concave on this panel." The sampling error is the binomial standard error, $\sqrt{0.027 \times 0.973 / 1425} \approx 0.004$.
+[^res-hero]: **Verified (canonical EW10).** `b13_sports_heroes/PASS_A_binned_draft_rate_poolq_loo_ew10_allt_min20_mg10_9_21_last_ps_b13_parity_ew10_loo_lastps_ever.csv`: bin 0 draft rate 1.31 percent ($n=763$), bin 8 peak 4.05 percent ($n=988$), bin 9 2.93 percent ($n=682$). LPM annotation on PNG: $\beta_2 = +0.00172$, flat / not concave. **Sensitivity (Q16):** `pass_a/..._q16_...csv` lowest 1.90 percent, highest 3.51 percent.
 [^res-own]: **Verified.** `pass_a/PASS_A_binned_draft_rate_ability_q16_allt_min20_mg10_9_21_last_ps.csv`: 0 percent in bins 1–5, 16.0 percent in bin 16.
 [^res-boe]: **Recalled.** SCOUT A12 lists a Band of Excellence figure that fixes own performance in a band and varies peer quality (`basic_data_plots/CCT_draft_rate_ai_band_poolq_loo_min20_ppm_z2_3_dft.png`). The `dft` tag in its filename indicates a different sample (teams with at least one drafted player). Not reviewed for this draft.

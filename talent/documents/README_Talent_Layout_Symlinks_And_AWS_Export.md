@@ -29,6 +29,15 @@
 - **Ground truth (Charles, April 2026):** Everything **outside** `Army_AWS_download/` is authoritative for local work; upload **from** `talent/talent_pipeline/` **to** Army AWS live when ready.
 - **After** merging: note in your commit or lab notebook which export folder you aligned to (avoids “which 520 is truth?” later). Pre-overlay backup example: `obsolete_files/talent_pre_bar_stratify/talent/`.
 
+## 2b. No “upload version” (Charles, Nov 2026)
+
+- **One canonical Army tree:** `talent/talent_pipeline/` + `talent/re_entry/`. Vantage should match **after** Charles mirror-codes from repo.
+- **`talent/Army_AWS_upload/`** (e.g. `ship_shape/`, zips) = **delivery snapshots only**, not a second place to edit. Agents edit canonical; Charles copies to VDI.
+- **Mirror loop:** screenshot/issue on Vantage → agent fixes **locally** → Charles applies on Vantage, accepting each diff cluster in Cursor as he transcribes.
+- **Inbound:** Vantage-only hotfixes → dated folder under `Army_AWS_download/` → merge into canonical in a dedicated pass (Charles assigns).
+
+Binding agent rule: `.cursor/rules/army-canonical-mirror.mdc`.
+
 ---
 
 ## 3. Agent conversations, SpecStory, and COMPASS

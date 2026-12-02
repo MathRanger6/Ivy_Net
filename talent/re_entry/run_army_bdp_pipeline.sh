@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Army BDP + HERO + 3×3 mosaic — run from AWS 520 root (e.g. Network_1P_shell).
-# No PYTHONPATH needed. Feather: ./big_dfs/df_pipeline_11_cox_analysis.feather
+# No PYTHONPATH needed. Feather default: /home/user/data/active_pipeline/df_pipeline_11_cox_analysis.feather
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"

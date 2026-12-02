@@ -114,6 +114,31 @@ def roster_x_mathtext(mode: str) -> str:
     return r"$\mathrm{poolq\_loo}$"
 
 
+def roster_b_axis_tag(mode: str) -> str:
+    """Army B1/B2 naming on MBB roster-pressure axis."""
+    return "B2" if normalize_roster_x(mode) == ROSTER_X_LOO else "B1"
+
+
+def hero_axis_var_label(mode: str) -> str:
+    """Army-style z-scored variable slug for HERO title line 1."""
+    if normalize_roster_x(mode) == ROSTER_X_LOO:
+        return "z-scored poolq_loo"
+    return "z-scored poolq (team mean, incl. self)"
+
+
+def hero_population_band_label(*, dft: bool) -> str:
+    """Parallel to Army ``full sample`` / BoE band note."""
+    return "DFT cohort" if dft else "full sample"
+
+
+def mbb_hero_title_line1(*, roster_x: str, dft: bool, domain: str = "MBB") -> str:
+    """First title line — matches Army ``{PREFIX} HERO · B* · band · var`` pattern."""
+    return (
+        f"{domain} HERO · {roster_b_axis_tag(roster_x)} · "
+        f"{hero_population_band_label(dft=dft)} · {hero_axis_var_label(roster_x)}"
+    )
+
+
 def panel_rows_label(panel_rows: str) -> str:
     from sports_pipeline.y_draft_mode import normalize_panel_rows, PANEL_ROWS_LAST
 
