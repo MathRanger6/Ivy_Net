@@ -1,0 +1,36 @@
+{
+  "checked_on": "2026-12-02",
+  "local_file": "/Users/charleslevine/Library/CloudStorage/Dropbox/1-Documents/00- Dissertation/0-Next_Chapter/Code_and_Data/New SQL and PY Code/Cursor Workspace PDE/datasets/mbb/DO_NOT_ERASE/nbaplayersdraft.csv",
+  "bytes": 212404,
+  "sha256": "9cedeccc384220f3464e1fea535a046b1124004077fe4ca2cfa9ed437e2ce018",
+  "rows": 1922,
+  "columns": 24,
+  "draft_years": [
+    1989,
+    2021
+  ],
+  "kaggle_dataset_url": "https://www.kaggle.com/datasets/mattop/nba-draft-basketball-player-data-19892021",
+  "download_url": "https://www.kaggle.com/api/v1/datasets/download/mattop/nba-draft-basketball-player-data-19892021",
+  "publisher_metadata": {
+    "ref": "mattop/nba-draft-basketball-player-data-19892021",
+    "title": "NBA Draft Basketball Player Data 1989-2021",
+    "subtitle": "NBA Draft Data with Player Performance 1989-2021",
+    "creatorName": "Matt OP",
+    "lastUpdated": "2022-05-26T14:02:11.377Z",
+    "currentVersionNumber": 1,
+    "description": "The dataset contains all NBA Draft picks from 1989-2021. Dataset consists of year, overall pick and player data.\n\nNotable players: LeBron James, Kobe Bryant, Derrick Rose, Dirk Nowitzki, Carmelo Anthony, Stephen Curry, Paul Pierce, Kevin Durant, Shaq, Vince Carter,  Allen Iverson\n\nData from: https://www.basketball-reference.com/draft/"
+  },
+  "downloaded_member": "nbaplayersdraft.csv",
+  "byte_identical_to_local": true,
+  "mirror_url": "https://huggingface.co/datasets/Yoav-omer/yoav-nba-draft-analysis/resolve/main/nbaplayersdraft.csv",
+  "mirror_byte_identical_to_local": true,
+  "local_timestamp_note": "Creation and modification timestamps show 2026-03-26 14:38:08 local time. Filesystem timestamps do not establish the original download date.",
+  "historical_acquisition_route": "Not established. No original download command or URL found in reviewed history. Identity with publisher file establishes content lineage, not historical transport route.",
+  "cleaning_note": "Current raw register is byte-identical to publisher CSV. Legacy notebooks load it and create separate college/name match tables and athlete-ID lookup; this does not establish which matching outputs were produced by every historical version.",
+  "references": [
+    "obsolete_files/sports_gameplan_old/sdv_first_bkup.ipynb, code cell index 4",
+    "obsolete_files/sports_gameplan_old/sdv_second_bkup.ipynb, code cell indexes 2,3,6,11,18",
+    "3-Master_Plan/re_entry/SCOUT_and_COMPASS/SCOUT_and_COMPASS_Q_and_A.md:162",
+    "5-Manuscript/03_Data_and_Empirics/notes/20261113_MBB_DATA_SOURCES_register.md:59"
+  ]
+}

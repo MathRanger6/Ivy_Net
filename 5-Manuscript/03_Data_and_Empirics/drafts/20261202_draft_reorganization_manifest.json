@@ -1,0 +1,184 @@
+{
+  "date": "2026-12-02",
+  "purpose": "Current dated copies and domain archives; no manuscript content changed.",
+  "current_copies": [
+    {
+      "from": "20261120_Ch3_army_section_DRAFT.docx",
+      "to": "20261202_Ch3_army_section_DRAFT.docx",
+      "sha256": "bc0bfac40cdf4cf9ca8d45fc5f1578b5fd411a981549ec53e31eaaa8e648c61a"
+    },
+    {
+      "from": "20261113_Ch3_basketball_section_DRAFT.docx",
+      "to": "20261202_Ch3_basketball_section_DRAFT.docx",
+      "sha256": "575089ce4a4ae4708d131e0226bdddf085b8307cef167c361f5aed1ffaa8d8aa"
+    },
+    {
+      "from": "20261113_Ch3_tenure_section_DRAFT.docx",
+      "to": "20261202_Ch3_tenure_section_DRAFT.docx",
+      "sha256": "0a3b45321b74e2904ba861d319a4c9c0a8c7aa7b98d1a280b93b6628f55ab39d"
+    },
+    {
+      "from": "20261113_Ch3_romania_section_DRAFT.docx",
+      "to": "20261202_Ch3_romania_section_DRAFT.docx",
+      "sha256": "6f732ec40b6c3ed5a088b88a25bd49f7d241d7d730d4d707f56aac790b5c380c"
+    }
+  ],
+  "moved_files": [
+    {
+      "from": "20261109_Ch3_executive_summary_DRAFT.md",
+      "to": "chapter_synopsis_older_drafts/20261109_Ch3_executive_summary_DRAFT.md",
+      "sha256": "7e72a17f2bcc78c20dd4847254fbca22843588c4d936a1afbaebe36aaea28be8"
+    },
+    {
+      "from": "20261113_Ch3_basketball_section_DRAFT.docx",
+      "to": "basketball_older_drafts/20261113_Ch3_basketball_section_DRAFT.docx",
+      "sha256": "575089ce4a4ae4708d131e0226bdddf085b8307cef167c361f5aed1ffaa8d8aa"
+    },
+    {
+      "from": "20261113_Ch3_basketball_section_DRAFT.md",
+      "to": "basketball_older_drafts/20261113_Ch3_basketball_section_DRAFT.md",
+      "sha256": "09965939b86e5b4c77bdf6a335bc78d445a90ab7b90dc15db10c074e8ac67df7"
+    },
+    {
+      "from": "20261113_Ch3_basketball_section_DRAFT.pdf",
+      "to": "basketball_older_drafts/20261113_Ch3_basketball_section_DRAFT.pdf",
+      "sha256": "b24bd379b51b74733af454691267483dbb3820695f063ddb4528039728c328be"
+    },
+    {
+      "from": "20261113_Ch3_romania_section_DRAFT.docx",
+      "to": "romania_older_drafts/20261113_Ch3_romania_section_DRAFT.docx",
+      "sha256": "6f732ec40b6c3ed5a088b88a25bd49f7d241d7d730d4d707f56aac790b5c380c"
+    },
+    {
+      "from": "20261113_Ch3_romania_section_DRAFT.md",
+      "to": "romania_older_drafts/20261113_Ch3_romania_section_DRAFT.md",
+      "sha256": "00c0e9dfa87ffa5ed83c47e87fcc7541a02586783ca8d4d50b1e5bc5ba7aa8c2"
+    },
+    {
+      "from": "20261113_Ch3_tenure_section_DRAFT.docx",
+      "to": "tenure_older_drafts/20261113_Ch3_tenure_section_DRAFT.docx",
+      "sha256": "0a3b45321b74e2904ba861d319a4c9c0a8c7aa7b98d1a280b93b6628f55ab39d"
+    },
+    {
+      "from": "20261113_Ch3_tenure_section_DRAFT.md",
+      "to": "tenure_older_drafts/20261113_Ch3_tenure_section_DRAFT.md",
+      "sha256": "b6aabf73f4d4fbde1b1e0a701849b5e46073ecaf9bdb4a4b7c412f1a8e33d89b"
+    },
+    {
+      "from": "20261115_Ch3_army_section_DRAFT.md",
+      "to": "army_older_drafts/20261115_Ch3_army_section_DRAFT.md",
+      "sha256": "236ea4856900a62ab8b845d68ebd403575e0fc650c91b87948fa53646460a698"
+    },
+    {
+      "from": "20261120_Ch3_army_section_DRAFT.docx",
+      "to": "army_older_drafts/20261120_Ch3_army_section_DRAFT.docx",
+      "sha256": "bc0bfac40cdf4cf9ca8d45fc5f1578b5fd411a981549ec53e31eaaa8e648c61a"
+    },
+    {
+      "from": "backups/20261113_Ch3_basketball_section_DRAFT_docx_backup_20261118.docx",
+      "to": "basketball_older_drafts/backups/20261113_Ch3_basketball_section_DRAFT_docx_backup_20261118.docx",
+      "sha256": "967af8bfac90bf8eb6cd5eff5dbe448c5a39a7c1ff822233009122eb330e37db"
+    },
+    {
+      "from": "backups/20261113_Ch3_tenure_section_DRAFT_docx_backup_20261118.docx",
+      "to": "tenure_older_drafts/backups/20261113_Ch3_tenure_section_DRAFT_docx_backup_20261118.docx",
+      "sha256": "59384c703cc46d96dc8b36ce427b3784a3bbf89e8ab08cde9b3e824e201e5f35"
+    },
+    {
+      "from": "backups/20261115_Ch3_army_section_DRAFT.docx",
+      "to": "army_older_drafts/backups/20261115_Ch3_army_section_DRAFT.docx",
+      "sha256": "a8828fcd7298338979d1054ed287dcbc0912aaa34b7c2761bab330432dd6231e"
+    },
+    {
+      "from": "backups/20261115_Ch3_army_section_DRAFT_recovered.docx",
+      "to": "army_older_drafts/backups/20261115_Ch3_army_section_DRAFT_recovered.docx",
+      "sha256": "7c4e8953d28a3d13016bda4305c9bab211a73fbbdf3a9073de01e15ff54f19a8"
+    },
+    {
+      "from": "backups/20261115_Ch3_army_section_before_NEU_verification_20261119_134255.docx",
+      "to": "army_older_drafts/backups/20261115_Ch3_army_section_before_NEU_verification_20261119_134255.docx",
+      "sha256": "7d1617ae13beb86a6fe6d8a6d4b7500d7d135309b0a33a31336f75db1ce2c3b1"
+    },
+    {
+      "from": "backups/20261115_Ch3_army_section_before_Nov20_update_20261120_120619.docx",
+      "to": "army_older_drafts/backups/20261115_Ch3_army_section_before_Nov20_update_20261120_120619.docx",
+      "sha256": "04701229b4f6a92726d007ce0a6c103f78dba8649baebed0393b3053298890a0"
+    },
+    {
+      "from": "backups/20261115_Ch3_army_section_before_OER_eligibility_20261119_142552.docx",
+      "to": "army_older_drafts/backups/20261115_Ch3_army_section_before_OER_eligibility_20261119_142552.docx",
+      "sha256": "2497d3f1e0b93930764d477e86045de91dd35b807fc32d6f538e399954ed77ab"
+    },
+    {
+      "from": "backups/20261115_Ch3_army_section_before_hierarchy_clarification_20261119_141316.docx",
+      "to": "army_older_drafts/backups/20261115_Ch3_army_section_before_hierarchy_clarification_20261119_141316.docx",
+      "sha256": "e0c1b6845081bff03300e0f9a052315ac4067e940b417d66b07471d0dc7c3621"
+    },
+    {
+      "from": "backups/20261115_Ch3_army_section_before_interview_integration_20261119_131817.docx",
+      "to": "army_older_drafts/backups/20261115_Ch3_army_section_before_interview_integration_20261119_131817.docx",
+      "sha256": "8ff7389d770c410b1e36d435a27f6e38b0f3e2375931e1ca68830bca32667588"
+    },
+    {
+      "from": "backups/20261117_army_recovered_pre_canonical.docx",
+      "to": "army_older_drafts/backups/20261117_army_recovered_pre_canonical.docx",
+      "sha256": "51fdd468dccf1a921e215c3366d02ad4e0586a0a1e05211df3d6424d225ea93c"
+    },
+    {
+      "from": "backups/20261120_Ch3_army_section_before_dissertation_streamlining_173249.docx",
+      "to": "army_older_drafts/backups/20261120_Ch3_army_section_before_dissertation_streamlining_173249.docx",
+      "sha256": "0359e492109b188e22335b93270c50da43371b3ef54aa7a829891ae410891782"
+    },
+    {
+      "from": "backups/20261121_Ch3_basketball_before_dissertation_streamlining.docx",
+      "to": "basketball_older_drafts/backups/20261121_Ch3_basketball_before_dissertation_streamlining.docx",
+      "sha256": "3fd240514ac2c41ca9b77da164e4e0814c9fedd3b72f304ecd63cca608802170"
+    },
+    {
+      "from": "backups/20261122_Ch3_romania_before_dissertation_streamlining.docx",
+      "to": "romania_older_drafts/backups/20261122_Ch3_romania_before_dissertation_streamlining.docx",
+      "sha256": "cc956788021860937159a4b7a57f9719847bb48a76b52f7d09e935c6652706a2"
+    },
+    {
+      "from": "backups/20261122_Ch3_tenure_before_dissertation_streamlining.docx",
+      "to": "tenure_older_drafts/backups/20261122_Ch3_tenure_before_dissertation_streamlining.docx",
+      "sha256": "bae288e52aeba256c6458bf7322b30409193a9e9150b9a4f27ef76e6023ee662"
+    },
+    {
+      "from": "backups/20261202_Ch3_army_before_five_restorations.docx",
+      "to": "army_older_drafts/backups/20261202_Ch3_army_before_five_restorations.docx",
+      "sha256": "55b8e74929f66b7238c5924bd5b665c24c9c6fad2cbabd67a7a4a7f5a5e3c0e9"
+    },
+    {
+      "from": "backups/20261202_Ch3_basketball_before_four_restorations.docx",
+      "to": "basketball_older_drafts/backups/20261202_Ch3_basketball_before_four_restorations.docx",
+      "sha256": "e6f526a4e3062506de9aec447c5499df0e943c80bbe053010d1854fc6e6bb81a"
+    },
+    {
+      "from": "backups/20261202_Ch3_romania_before_three_restorations.docx",
+      "to": "romania_older_drafts/backups/20261202_Ch3_romania_before_three_restorations.docx",
+      "sha256": "91f1857c15cf9d327d0e1cda7848f8d165cc47b5d581f8921f89eabf263ec275"
+    },
+    {
+      "from": "backups/20261202_Ch3_tenure_before_four_restorations.docx",
+      "to": "tenure_older_drafts/backups/20261202_Ch3_tenure_before_four_restorations.docx",
+      "sha256": "df4bee691d47084d0f37db5fb84adbc1a9f0396c884a224d0ded85e5dde46f51"
+    },
+    {
+      "from": "backups/ARMY_recovered_WORD_patch_packet.md",
+      "to": "army_older_drafts/backups/ARMY_recovered_WORD_patch_packet.md",
+      "sha256": "60723b0816db444aad2a3c187189e4d0ac50514b8a3c6828bd3a1cfccbf8c929"
+    },
+    {
+      "from": "backups/_patch_army_x7_delete.txt",
+      "to": "army_older_drafts/backups/_patch_army_x7_delete.txt",
+      "sha256": "ba4f1d3572faec328a154fb7a86df9decefa157f8651b7bc84996bb924e929dc"
+    },
+    {
+      "from": "backups/_patch_army_x7_insert.txt",
+      "to": "army_older_drafts/backups/_patch_army_x7_insert.txt",
+      "sha256": "419dd460b26b6fb51dc04b4b226df74d787ccb2a38bd8630778e8f5aff7dd003"
+    }
+  ],
+  "future_paper": "Unchanged, retained separately."
+}
