@@ -1,0 +1,8 @@
+Army pool inflation diagnostics — 2026-11-19T22:17:10
+cwd: /home/user/repo/Network_1P_shell
+report: /home/user/repo/Network_1P_shell/army_pool_inflation_diagnostics_20261119_221710.txt
+POOL_GROUPING_MODE: active_at_eval_thru
+POOL_ANCHOR_COL: eval_thru_dt_bwd
+feather rows: 4,516,027
+
+=== srater × eval_thru anchor fan-out (top 500 CPT focal anchors) ===

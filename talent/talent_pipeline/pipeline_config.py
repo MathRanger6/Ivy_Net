@@ -34,13 +34,13 @@ RUN_503 = False  # Set True to (re)build prestige UIC lists via py_503_hierarchi
 # PHASE 1: Data Loading & Basic Preparation
 CELL0 = False   # Load lookup table dictionary (lu_table_dict)
 CELL1 = False   # Load raw snapshot data
-CELL2 = False   # Basic filtering (commissioned officers, remove irregular MOS)
-CELL3 = False   # Calculate year group (yg) with multiple appointment handling
+CELL2 = True   # Basic filtering (commissioned officers, remove irregular MOS)
+CELL3 = True   # Calculate year group (yg) with multiple appointment handling
 
 # PHASE 2: OER Integration
-CELL4 = False   # Merge OER to snapshots + compute individual fwd/bwd metrics
-CELL5_POOL_MEANS = False  # Pool means/minus-means/size (fwd+bwd)
-CELL6_POOL_RANKS = False  # Pool ranks/percentiles/z-scores (fwd+bwd)
+CELL4 = True   # Merge OER to snapshots + compute individual fwd/bwd metrics
+CELL5_POOL_MEANS = True  # Pool means/minus-means/size (fwd+bwd)
+CELL6_POOL_RANKS = True  # Pool ranks/percentiles/z-scores (fwd+bwd)
 
 # PHASE 3: Variable Creation
 CELL7 = True   # Create time-varying variables
@@ -54,18 +54,18 @@ CELL10 = True   # Cox data preparation
 CELL10_5 = True   # Cox standardize + interactions
 CELL10_5S = False   # Cox standardize + splines + interactions (future; guarded execution)
 CELL11 = True   # Cox analysis and plotting
-CELL12 = True   # Cox regression models (static, full, competing risks)
+CELL12 = False   # Cox regression models (static, full, competing risks)
 
 # CELL 12 SUB-SECTION FLAGS (for modular troubleshooting)
 # These allow running specific sections of CELL 12 independently
-CELL12_1 = True  # 12.1: Prepare data for Cox regression
-CELL12_2 = True  # 12.2: Fit static model (demographics only)
-CELL12_3 = True  # 12.3: Fit full model (static + time-varying)
-CELL12_4 = True  # 12.4: Model comparison and signal ratios
-CELL12_5 = True  # 12.5: Competing risks analysis
-CELL12_6 = True  # 12.6: Partial effects plots
-CELL12_7 = True  # 12.7: Interaction effects (3D plots)
-CELL12_8 = True  # 12.8: Model-based promotion curves for fixed X/Y values
+CELL12_1 = False  # 12.1: Prepare data for Cox regression
+CELL12_2 = False  # 12.2: Fit static model (demographics only)
+CELL12_3 = False  # 12.3: Fit full model (static + time-varying)
+CELL12_4 = False  # 12.4: Model comparison and signal ratios
+CELL12_5 = False  # 12.5: Competing risks analysis
+CELL12_6 = False  # 12.6: Partial effects plots
+CELL12_7 = False  # 12.7: Interaction effects (3D plots)
+CELL12_8 = False  # 12.8: Model-based promotion curves for fixed X/Y values
 
 # ============================================================================
 # === 1b. PROFILE RELOAD CHAINS (520 reload_pipeline_config) ===

@@ -192,3 +192,6 @@ hierarchy_data/**/*.zip
 .env.*
 !.env.example
 !.env.template
+
+# OpenAlex author JSON downloaded for the medium-match hand check.
+tenure/OpenAlexData/

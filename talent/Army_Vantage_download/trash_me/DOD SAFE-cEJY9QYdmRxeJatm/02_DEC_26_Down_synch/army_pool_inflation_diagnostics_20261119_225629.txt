@@ -1,0 +1,42 @@
+Army pool inflation diagnostics — 2026-11-19T22:56:29
+cwd: /home/user/repo/Network_1P_shell
+report: /home/user/repo/Network_1P_shell/army_pool_inflation_diagnostics_20261119_225629.txt
+POOL_GROUPING_MODE: active_at_eval_thru
+POOL_ANCHOR_COL: eval_thru_dt_bwd
+feather rows: 4,516,027
+
+=== merge div_name from df_pipeline_07_time_varying ===
+div_name non-null after merge: 7.97%
+
+=== building peer index (one-time) ===
+distinct senior raters in dedup: 36,613
+legacy snpsht×srater CPT groups: 249,386
+
+=== row-level decomposition (n_sample=15000, seed=42) ===
+eligible rows (all ranks): 2,718,785
+eligible CPT/O03 rows: 978,550
+  sample progress: 3,000 / 15,000
+  sample progress: 6,000 / 15,000
+  sample progress: 9,000 / 15,000
+  sample progress: 12,000 / 15,000
+  sample progress: 15,000 / 15,000
+-- LOO counts (production stored vs recomputed) --
+stored_loo: p50=22 p90=61 p99=95 max=271 n=15000
+thru_all_loo (rebuilt): p50=22 p90=61 p99=95 max=268 n=15000
+stored vs thru_all_loo |diff|<=0.5: 96.01%
+
+-- Decomposition medians (LOO counts) --
+thru_cpt_loo: p50=10 p90=40 p99=66 max=85 n=15000
+snap_cpt_loo: p50=11 p90=44 p99=68 max=82 n=15000
+legacy_cpt_n (not LOO): p50=13 p90=45 p99=69 max=83 n=15000
+median delta_rank (thru all − thru CPT): 9
+median delta_anchor_cpt (thru CPT − snap CPT): 0
+median delta_snap_vs_legacy (snap CPT LOO − legacy CPT n): -1
+thru_cpt_same_div_loo: p50=10 p90=39 p99=64 max=82 n=15000
+median share same-div among thru CPT LOO (approx): 100.00%
+
+share CPT rows with thru_cpt_loo >= 3× legacy_cpt_n: 4.08% (n=612)
+share with thru_cpt_loo >= 10× legacy: 0.45%
+Read: large delta_rank → all-ranks rule; large delta_anchor_cpt → eval_thru anchor; large delta_snap_vs_legacy → overlap windows vs same-quarter slice; low same-div share → srater-ID pooling across units (Davis vignette).
+
+=== done ===

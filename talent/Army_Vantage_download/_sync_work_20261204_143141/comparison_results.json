@@ -1,0 +1,384 @@
+[
+  {
+    "file": "501_working.ipynb",
+    "vantage": "talent/Army_Vantage_download/_sync_work_20261204_143141/extracted/501_working.ipynb",
+    "local": "talent/talent_pipeline/501_working.ipynb",
+    "vantage_hash": "a54eb0a1e7d63d0d",
+    "local_hash": "fef155a2f15fe424",
+    "marker_score_vantage": 0,
+    "marker_score_local": 0,
+    "action": "needs_discussion",
+    "reason": "markers tied/ambiguous (0 vs 0) \u2014 no overwrite"
+  },
+  {
+    "file": "502_working.ipynb",
+    "vantage": "talent/Army_Vantage_download/_sync_work_20261204_143141/extracted/502_working.ipynb",
+    "local": "talent/talent_pipeline/502_working.ipynb",
+    "vantage_hash": "60caefbb1c2469d6",
+    "local_hash": "36ec9674b1f23366",
+    "marker_score_vantage": 0,
+    "marker_score_local": 0,
+    "action": "needs_discussion",
+    "reason": "markers tied/ambiguous (0 vs 0) \u2014 no overwrite"
+  },
+  {
+    "file": "503_hierarchies.ipynb",
+    "vantage": "talent/Army_Vantage_download/_sync_work_20261204_143141/extracted/503_hierarchies.ipynb",
+    "local": "talent/talent_pipeline/503_hierarchies.ipynb",
+    "vantage_hash": "bebc12812eec3f0d",
+    "local_hash": "ca2a432cbce581a4",
+    "marker_score_vantage": 0,
+    "marker_score_local": 0,
+    "action": "needs_discussion",
+    "reason": "markers tied/ambiguous (0 vs 0) \u2014 no overwrite"
+  },
+  {
+    "file": "509_uic_tools.ipynb",
+    "vantage": "talent/Army_Vantage_download/_sync_work_20261204_143141/extracted/509_uic_tools.ipynb",
+    "local": null,
+    "action": "added_from_vantage",
+    "reason": "no local counterpart"
+  },
+  {
+    "file": "512_oer_int_working.ipynb",
+    "vantage": "talent/Army_Vantage_download/_sync_work_20261204_143141/extracted/512_oer_int_working.ipynb",
+    "local": "talent/talent_pipeline/512_oer_int_working.ipynb",
+    "vantage_hash": "5e323f215fe891da",
+    "local_hash": "1136a2759e157837",
+    "marker_score_vantage": 0,
+    "marker_score_local": 0,
+    "action": "needs_discussion",
+    "reason": "markers tied/ambiguous (0 vs 0) \u2014 no overwrite"
+  },
+  {
+    "file": "520_pipeline_cox_working.ipynb",
+    "vantage": "talent/Army_Vantage_download/_sync_work_20261204_143141/extracted/520_pipeline_cox_working.ipynb",
+    "local": "talent/talent_pipeline/520_pipeline_cox_working.ipynb",
+    "vantage_hash": "212cac66c124e64b",
+    "local_hash": "9616a26d99f87e42",
+    "marker_score_vantage": 61,
+    "marker_score_local": 19,
+    "action": "replaced_with_vantage",
+    "reason": "content markers favor Vantage (61 vs 19)"
+  },
+  {
+    "file": "NATO_lvl.py",
+    "vantage": "talent/Army_Vantage_download/_sync_work_20261204_143141/extracted/NATO_lvl.py",
+    "local": "talent/talent_pipeline/NATO_lvl.py",
+    "action": "unchanged",
+    "reason": "identical content (hash)"
+  },
+  {
+    "file": "add_cum_oer_metrics_mod_working.py",
+    "vantage": "talent/Army_Vantage_download/_sync_work_20261204_143141/extracted/add_cum_oer_metrics_mod_working.py",
+    "local": "talent/talent_pipeline/add_cum_oer_metrics_mod_working.py",
+    "action": "unchanged",
+    "reason": "identical content (hash)"
+  },
+  {
+    "file": "army_cumulative_peer.py",
+    "vantage": "talent/Army_Vantage_download/_sync_work_20261204_143141/extracted/army_cumulative_peer.py",
+    "local": "talent/talent_pipeline/army_cumulative_peer.py",
+    "action": "unchanged",
+    "reason": "identical content (hash)"
+  },
+  {
+    "file": "army_pool_inflation_diagnostics.py",
+    "vantage": "talent/Army_Vantage_download/_sync_work_20261204_143141/extracted/army_pool_inflation_diagnostics.py",
+    "local": "talent/talent_pipeline/army_pool_inflation_diagnostics.py",
+    "vantage_hash": "c2cb9c19234925a0",
+    "local_hash": "251672c06f931db2",
+    "marker_score_vantage": 0,
+    "marker_score_local": 0,
+    "action": "needs_discussion",
+    "reason": "markers tied/ambiguous (0 vs 0) \u2014 no overwrite"
+  },
+  {
+    "file": "army_pool_inflation_diagnostics_20261119_221710.txt",
+    "vantage": "talent/Army_Vantage_download/_sync_work_20261204_143141/extracted/army_pool_inflation_diagnostics_20261119_221710.txt",
+    "local": null,
+    "action": "skip_log",
+    "reason": "diagnostic/audit log \u2014 kept in sync work extracted only"
+  },
+  {
+    "file": "army_pool_inflation_diagnostics_20261119_225308.txt",
+    "vantage": "talent/Army_Vantage_download/_sync_work_20261204_143141/extracted/army_pool_inflation_diagnostics_20261119_225308.txt",
+    "local": null,
+    "action": "skip_log",
+    "reason": "diagnostic/audit log \u2014 kept in sync work extracted only"
+  },
+  {
+    "file": "army_pool_inflation_diagnostics_20261119_225629.txt",
+    "vantage": "talent/Army_Vantage_download/_sync_work_20261204_143141/extracted/army_pool_inflation_diagnostics_20261119_225629.txt",
+    "local": null,
+    "action": "skip_log",
+    "reason": "diagnostic/audit log \u2014 kept in sync work extracted only"
+  },
+  {
+    "file": "army_pool_membership_audit.py",
+    "vantage": "talent/Army_Vantage_download/_sync_work_20261204_143141/extracted/army_pool_membership_audit.py",
+    "local": "talent/talent_pipeline/army_pool_membership_audit.py",
+    "action": "unchanged",
+    "reason": "identical content (hash)"
+  },
+  {
+    "file": "army_pool_membership_audit_20261119_220119.txt",
+    "vantage": "talent/Army_Vantage_download/_sync_work_20261204_143141/extracted/army_pool_membership_audit_20261119_220119.txt",
+    "local": null,
+    "action": "skip_log",
+    "reason": "diagnostic/audit log \u2014 kept in sync work extracted only"
+  },
+  {
+    "file": "army_prom_mid_oer_vignette.py",
+    "vantage": "talent/Army_Vantage_download/_sync_work_20261204_143141/extracted/army_prom_mid_oer_vignette.py",
+    "local": "talent/talent_pipeline/army_prom_mid_oer_vignette.py",
+    "action": "unchanged",
+    "reason": "identical content (hash)"
+  },
+  {
+    "file": "b13_cum_peer.py",
+    "vantage": "talent/Army_Vantage_download/_sync_work_20261204_143141/extracted/b13_cum_peer.py",
+    "local": null,
+    "action": "added_from_vantage",
+    "reason": "no local counterpart"
+  },
+  {
+    "file": "build_df_masters.py",
+    "vantage": "talent/Army_Vantage_download/_sync_work_20261204_143141/extracted/build_df_masters.py",
+    "local": "talent/talent_pipeline/build_df_masters.py",
+    "vantage_hash": "b59751c51486655a",
+    "local_hash": "a2cdbd5481760e49",
+    "marker_score_vantage": 0,
+    "marker_score_local": 0,
+    "action": "needs_discussion",
+    "reason": "markers tied/ambiguous (0 vs 0) \u2014 no overwrite"
+  },
+  {
+    "file": "build_yg_dict_501.py",
+    "vantage": "talent/Army_Vantage_download/_sync_work_20261204_143141/extracted/build_yg_dict_501.py",
+    "local": "talent/talent_pipeline/build_yg_dict_501.py",
+    "action": "unchanged",
+    "reason": "identical content (hash)"
+  },
+  {
+    "file": "check_table_catalog_status.ipynb",
+    "vantage": "talent/Army_Vantage_download/_sync_work_20261204_143141/extracted/check_table_catalog_status.ipynb",
+    "local": null,
+    "action": "added_from_vantage",
+    "reason": "no local counterpart"
+  },
+  {
+    "file": "composite_cif_curve_snippet.py",
+    "vantage": "talent/Army_Vantage_download/_sync_work_20261204_143141/extracted/composite_cif_curve_snippet.py",
+    "local": "talent/talent_pipeline/composite_cif_curve_snippet.py",
+    "action": "unchanged",
+    "reason": "identical content (hash)"
+  },
+  {
+    "file": "cox_lifelines_significance.py",
+    "vantage": "talent/Army_Vantage_download/_sync_work_20261204_143141/extracted/cox_lifelines_significance.py",
+    "local": "talent/talent_pipeline/cox_lifelines_significance.py",
+    "action": "unchanged",
+    "reason": "identical content (hash)"
+  },
+  {
+    "file": "cox_plot_helpers.py",
+    "vantage": "talent/Army_Vantage_download/_sync_work_20261204_143141/extracted/cox_plot_helpers.py",
+    "local": "talent/talent_pipeline/cox_plot_helpers.py",
+    "action": "unchanged",
+    "reason": "identical content (hash)"
+  },
+  {
+    "file": "cox_plt_chnge.py",
+    "vantage": "talent/Army_Vantage_download/_sync_work_20261204_143141/extracted/cox_plt_chnge.py",
+    "local": "talent/talent_pipeline/cox_plt_chnge.py",
+    "action": "unchanged",
+    "reason": "identical content (hash)"
+  },
+  {
+    "file": "cr_tb_stratify.py",
+    "vantage": "talent/Army_Vantage_download/_sync_work_20261204_143141/extracted/cr_tb_stratify.py",
+    "local": "talent/talent_pipeline/cr_tb_stratify.py",
+    "action": "unchanged",
+    "reason": "identical content (hash)"
+  },
+  {
+    "file": "cum_peer_loo_path_plot.py",
+    "vantage": "talent/Army_Vantage_download/_sync_work_20261204_143141/extracted/cum_peer_loo_path_plot.py",
+    "local": "talent/talent_pipeline/cum_peer_loo_path_plot.py",
+    "action": "unchanged",
+    "reason": "identical content (hash)"
+  },
+  {
+    "file": "cum_peer_sanity_check.py",
+    "vantage": "talent/Army_Vantage_download/_sync_work_20261204_143141/extracted/cum_peer_sanity_check.py",
+    "local": "talent/talent_pipeline/cum_peer_sanity_check.py",
+    "action": "unchanged",
+    "reason": "identical content (hash)"
+  },
+  {
+    "file": "feather_move.ipynb",
+    "vantage": "talent/Army_Vantage_download/_sync_work_20261204_143141/extracted/feather_move.ipynb",
+    "local": null,
+    "action": "added_from_vantage",
+    "reason": "no local counterpart"
+  },
+  {
+    "file": "functionsG.py",
+    "vantage": "talent/Army_Vantage_download/_sync_work_20261204_143141/extracted/functionsG.py",
+    "local": "talent/talent_pipeline/functionsG.py",
+    "action": "unchanged",
+    "reason": "identical content (hash)"
+  },
+  {
+    "file": "functionsG_pre_dfs.py",
+    "vantage": "talent/Army_Vantage_download/_sync_work_20261204_143141/extracted/functionsG_pre_dfs.py",
+    "local": null,
+    "action": "archive_only",
+    "reason": "Vantage archive snapshot \u2014 not promoted to talent_pipeline"
+  },
+  {
+    "file": "init_ray_cluster_working.py",
+    "vantage": "talent/Army_Vantage_download/_sync_work_20261204_143141/extracted/init_ray_cluster_working.py",
+    "local": "talent/talent_pipeline/init_ray_cluster_working.py",
+    "action": "unchanged",
+    "reason": "identical content (hash)"
+  },
+  {
+    "file": "join_oer_to_snapshots_working.py",
+    "vantage": "talent/Army_Vantage_download/_sync_work_20261204_143141/extracted/join_oer_to_snapshots_working.py",
+    "local": "talent/talent_pipeline/join_oer_to_snapshots_working.py",
+    "action": "unchanged",
+    "reason": "identical content (hash)"
+  },
+  {
+    "file": "more_functions.py",
+    "vantage": "talent/Army_Vantage_download/_sync_work_20261204_143141/extracted/more_functions.py",
+    "local": "talent/talent_pipeline/more_functions.py",
+    "action": "unchanged",
+    "reason": "identical content (hash)"
+  },
+  {
+    "file": "naive_plots_CLI.py",
+    "vantage": "talent/Army_Vantage_download/_sync_work_20261204_143141/extracted/naive_plots_CLI.py",
+    "local": null,
+    "action": "added_from_vantage",
+    "reason": "no local counterpart"
+  },
+  {
+    "file": "pdf_styles.css",
+    "vantage": "talent/Army_Vantage_download/_sync_work_20261204_143141/extracted/pdf_styles.css",
+    "local": null,
+    "action": "added_from_vantage",
+    "reason": "no local counterpart"
+  },
+  {
+    "file": "pdf_styles_briefing.css",
+    "vantage": "talent/Army_Vantage_download/_sync_work_20261204_143141/extracted/pdf_styles_briefing.css",
+    "local": null,
+    "action": "added_from_vantage",
+    "reason": "no local counterpart"
+  },
+  {
+    "file": "pdf_styles_manuscript.css",
+    "vantage": "talent/Army_Vantage_download/_sync_work_20261204_143141/extracted/pdf_styles_manuscript.css",
+    "local": null,
+    "action": "added_from_vantage",
+    "reason": "no local counterpart"
+  },
+  {
+    "file": "pdf_styles_narrow.css",
+    "vantage": "talent/Army_Vantage_download/_sync_work_20261204_143141/extracted/pdf_styles_narrow.css",
+    "local": null,
+    "action": "added_from_vantage",
+    "reason": "no local counterpart"
+  },
+  {
+    "file": "pdf_styles_notebook.css",
+    "vantage": "talent/Army_Vantage_download/_sync_work_20261204_143141/extracted/pdf_styles_notebook.css",
+    "local": null,
+    "action": "added_from_vantage",
+    "reason": "no local counterpart"
+  },
+  {
+    "file": "pdf_styles_one_page.css",
+    "vantage": "talent/Army_Vantage_download/_sync_work_20261204_143141/extracted/pdf_styles_one_page.css",
+    "local": null,
+    "action": "added_from_vantage",
+    "reason": "no local counterpart"
+  },
+  {
+    "file": "pipeline_config.py",
+    "vantage": "talent/Army_Vantage_download/_sync_work_20261204_143141/extracted/pipeline_config.py",
+    "local": "talent/talent_pipeline/pipeline_config.py",
+    "vantage_hash": "c063c8fc1be6e384",
+    "local_hash": "e62b284c91dd1acd",
+    "marker_score_vantage": 13,
+    "marker_score_local": 13,
+    "action": "needs_discussion",
+    "reason": "markers tied/ambiguous (13 vs 13) \u2014 no overwrite"
+  },
+  {
+    "file": "pipeline_config_17_1.py",
+    "vantage": "talent/Army_Vantage_download/_sync_work_20261204_143141/extracted/pipeline_config_17_1.py",
+    "local": "talent/talent_pipeline/pipeline_config_17_1.py",
+    "action": "unchanged",
+    "reason": "identical content (hash)"
+  },
+  {
+    "file": "pipeline_config_19_1.py",
+    "vantage": "talent/Army_Vantage_download/_sync_work_20261204_143141/extracted/pipeline_config_19_1.py",
+    "local": "talent/talent_pipeline/pipeline_config_19_1.py",
+    "action": "unchanged",
+    "reason": "identical content (hash)"
+  },
+  {
+    "file": "pipeline_config_b13_cum_peer.py",
+    "vantage": "talent/Army_Vantage_download/_sync_work_20261204_143141/extracted/pipeline_config_b13_cum_peer.py",
+    "local": "talent/talent_pipeline/pipeline_config_b13_cum_peer.py",
+    "action": "unchanged",
+    "reason": "identical content (hash)"
+  },
+  {
+    "file": "pipeline_config_b13_plots.py",
+    "vantage": "talent/Army_Vantage_download/_sync_work_20261204_143141/extracted/pipeline_config_b13_plots.py",
+    "local": "talent/talent_pipeline/pipeline_config_b13_plots.py",
+    "action": "unchanged",
+    "reason": "identical content (hash)"
+  },
+  {
+    "file": "pipeline_config_div_name.py",
+    "vantage": "talent/Army_Vantage_download/_sync_work_20261204_143141/extracted/pipeline_config_div_name.py",
+    "local": "talent/talent_pipeline/pipeline_config_div_name.py",
+    "action": "unchanged",
+    "reason": "identical content (hash)"
+  },
+  {
+    "file": "py_503_hierarchies.py",
+    "vantage": "talent/Army_Vantage_download/_sync_work_20261204_143141/extracted/py_503_hierarchies.py",
+    "local": "talent/talent_pipeline/py_503_hierarchies.py",
+    "action": "unchanged",
+    "reason": "identical content (hash)"
+  },
+  {
+    "file": "ray_tmp_clean_working.sh",
+    "vantage": "talent/Army_Vantage_download/_sync_work_20261204_143141/extracted/ray_tmp_clean_working.sh",
+    "local": "talent/talent_pipeline/ray_tmp_clean_working.sh",
+    "action": "unchanged",
+    "reason": "identical content (hash)"
+  },
+  {
+    "file": "reassemble_legacy_tables.ipynb",
+    "vantage": "talent/Army_Vantage_download/_sync_work_20261204_143141/extracted/reassemble_legacy_tables.ipynb",
+    "local": null,
+    "action": "added_from_vantage",
+    "reason": "no local counterpart"
+  },
+  {
+    "file": "second.ipynb",
+    "vantage": "talent/Army_Vantage_download/_sync_work_20261204_143141/extracted/second.ipynb",
+    "local": null,
+    "action": "added_from_vantage",
+    "reason": "no local counterpart"
+  }
+]

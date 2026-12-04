@@ -1,0 +1,68 @@
+Army pool membership audit — 2026-11-19T22:01:19
+cwd: /home/user/repo/Network_1P_shell
+report: /home/user/repo/Network_1P_shell/army_pool_membership_audit_20261119_220119.txt
+=== add_cum_oer_metrics_mod_working.py ===
+path: /home/user/repo/Network_1P_shell/add_cum_oer_metrics_mod_working.py
+line_count: 724
+canonical_loo_denom: True
+legacy_scrub_cnt_ok: False
+
+=== pipeline_config ===
+POOL_GROUPING_MODE: active_at_eval_thru
+POOL_ANCHOR_COL: eval_thru_dt_bwd
+POOL_EVAL_STRT_COL: eval_strt_dt_bwd
+POOL_EVAL_THRU_COL: eval_thru_dt_bwd
+POOL_EXCLUDE_PEER_TB_ZERO: False
+
+=== feather: df_pipeline_05_pool_means ===
+rows: 4,516,027  columns: 91
+
+=== data quality ===
+rows with pool_size_snr_fwd but missing srater/snpsht/eval_thru: 0
+pool_size_snr_fwd among CPT/O03 with non-null srater (p50/p90/p99/max): 22 / 60 / 94 / 271 (n=978550)
+
+=== CPT/O03 groups: snpsht_dt × snr_rater_bwd (top 10) ===
+-- top by n_rows --
+  snpsht=2022-06-30 00:00:00 srater=NaN n_rows=8875 n_officers=8875 max_pool=nan rpo=1.00
+  snpsht=2013-09-30 00:00:00 srater=NaN n_rows=5109 n_officers=5109 max_pool=nan rpo=1.00
+  snpsht=2013-12-31 00:00:00 srater=NaN n_rows=5103 n_officers=5103 max_pool=nan rpo=1.00
+  snpsht=2013-06-30 00:00:00 srater=NaN n_rows=4571 n_officers=4571 max_pool=nan rpo=1.00
+  snpsht=2022-03-31 00:00:00 srater=NaN n_rows=4079 n_officers=4079 max_pool=nan rpo=1.00
+  snpsht=2021-06-30 00:00:00 srater=NaN n_rows=3630 n_officers=3630 max_pool=nan rpo=1.00
+  snpsht=2021-09-30 00:00:00 srater=NaN n_rows=3361 n_officers=3361 max_pool=nan rpo=1.00
+  snpsht=2021-12-31 00:00:00 srater=NaN n_rows=3335 n_officers=3335 max_pool=nan rpo=1.00
+  snpsht=2002-06-30 00:00:00 srater=NaN n_rows=3068 n_officers=3068 max_pool=nan rpo=1.00
+  snpsht=2001-06-30 00:00:00 srater=NaN n_rows=2955 n_officers=2955 max_pool=nan rpo=1.00
+-- top by max_pool --
+  snpsht=2012-09-30 00:00:00 n_rows=3 n_officers=3 max_pool=271.0
+  snpsht=2012-12-31 00:00:00 n_rows=2 n_officers=2 max_pool=271.0
+  snpsht=2012-06-30 00:00:00 n_rows=3 n_officers=3 max_pool=271.0
+  snpsht=2013-03-31 00:00:00 n_rows=2 n_officers=2 max_pool=271.0
+  snpsht=2012-03-31 00:00:00 n_rows=1 n_officers=1 max_pool=263.0
+  snpsht=2011-12-31 00:00:00 n_rows=1 n_officers=1 max_pool=263.0
+  snpsht=2018-09-30 00:00:00 n_rows=2 n_officers=2 max_pool=262.0
+  snpsht=2014-03-31 00:00:00 n_rows=2 n_officers=2 max_pool=262.0
+  snpsht=2018-06-30 00:00:00 n_rows=3 n_officers=3 max_pool=262.0
+  snpsht=2019-03-31 00:00:00 n_rows=1 n_officers=1 max_pool=262.0
+
+=== focal row (max pool among date-complete rows) ===
+stored pool_size_snr_fwd: 282.0
+focal rank_pde: OOO  snpsht_dt: 2012-03-31  anchor: 2012-06-01
+LEGACY snpsht×srater CPT/O03: rows=1 distinct pid_pde=1
+active_at_eval_thru deduped: rows=283 distinct pid_pde=283 LOO_minus_1=282
+active_at_eval_thru raw panel rows in window: rows=1057 distinct pid_pde=283
+CPT/O03 distinct in deduped peer set: 2
+rank_pde counts (deduped peers):
+  OOO: 263
+  MAJ: 18
+  CPT: 2
+MATCH stored vs LOO_minus_1: True
+
+=== interpretation (for Ch3 / advisor) ===
+- active_at_eval_thru: pool_size_snr_fwd = LOO peer count at eval_thru_dt_bwd (OER windows covering anchor), all ranks on panel — not legacy CPT-at-snpsht_dt count.
+- legacy snapshot CPT slice on focal row is the 'Alex slide' cohort size; compare to LEGACY line above.
+- MATCH False with canonical add_cum on disk → re-run Cell 5 or fix module path.
+- rows_per_officer > 1.0 in CPT groups → duplicate panel grain, not oversized peer math.
+- NaN snr_rater_bwd mega-groups in 'top by n_rows' → join/senior-rater id gaps, separate from pool mode.
+
+=== done ===
