@@ -1,0 +1,26 @@
+{
+  "date": "2026-11-21",
+  "panel": 9,
+  "axis": "ai",
+  "direction": "fwd",
+  "scale": "z",
+  "band": "full",
+  "n_bins": 10,
+  "bin_method": "equal_width",
+  "x_column": "z_tb_ratio_fwd_snr",
+  "n_officers_raw": 39517,
+  "n_officers_filtered": 11062,
+  "filter_counts": {
+    "n_start": 39517,
+    "n_after_zero_oer": 37169,
+    "n_after_min_pool": 11062,
+    "n_after_nan_x": 11062,
+    "n_dropped_boe_own_tb_zero": 0
+  },
+  "min_pool_size": 3,
+  "min_group_size": 3,
+  "filter_zero_oer": true,
+  "filter_nan_variable": true,
+  "outcome_mode": "last_event",
+  "csv": "ARMY_HERO_ai_fwd_z_ew10_full_run1_naive_ai.csv"
+}

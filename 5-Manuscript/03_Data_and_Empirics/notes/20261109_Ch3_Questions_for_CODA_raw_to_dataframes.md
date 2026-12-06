@@ -1,5 +1,7 @@
 # Questions for CODA: from raw Army data to the analysis dataframes
 
+> **Current checklist (4 December 2026):** [20261204_CODA_Army_Open_Questions_Checklist.md](</Users/charleslevine/Library/CloudStorage/Dropbox/1-Documents/00- Dissertation/0-Next_Chapter/Code_and_Data/New SQL and PY Code/Cursor Workspace PDE/5-Manuscript/03_Data_and_Empirics/notes/20261204_CODA_Army_Open_Questions_Checklist.md>). Use that consolidated list for remaining CODA questions, including the December 3 additions. This document is retained as the historical interview and question record.
+
 Charles | DRAFT for Charles to approve before sending | 9 November 2026
 
 Chapter 3 of the dissertation (data and empirics) needs an Army data section that starts at the raw data and ends at the columns used in the promotion and attrition histograms. You built most of that chain. The code shows what each step does. It does not always show why, and some of it may have changed on the move from AWS to Palantir Army Vantage.
