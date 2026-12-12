@@ -69,6 +69,7 @@ datasets/mbb/**
 # Big Fish panels — unzipped CSVs exceed GitHub 100MB cap; track .zip only (unzip locally)
 datasets/football/football_big_fish_player_season_panel/football_big_fish_player_season_panel.csv
 datasets/legends/lol_big_fish_player_split_panel.csv
+datasets/MBB
 
 # Education public-source archives and extracted microdata — preserve locally / sync by rsync,
 # but keep large or regenerable source files out of Git.  Track provenance READMEs one level up.
