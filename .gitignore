@@ -64,6 +64,7 @@ backups/
 datasets/tenure/dblp.xml
 datasets/tenure/*.xml
 # Men's basketball bulk data (multi-GB CSV/SQLite under datasets/mbb/)
+# Includes DO_NOT_ERASE/new_kaggle/ (Kaggle dumps; ~6.7GB NBA_Data_1946-2026). Do not un-ignore.
 datasets/mbb/**
 
 # Big Fish panels — unzipped CSVs exceed GitHub 100MB cap; track .zip only (unzip locally)
