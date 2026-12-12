@@ -1,0 +1,28 @@
+scope,status_group,status_label,position,scale,n,median,q25,q75,mean
+final_season_per_game,all,All retained players,guard,per_game_ppm,289244,0.3,0.125,0.4722222222222222,0.31949832366606334
+final_season_per_game,all,All retained players,guard,per_game_points,289244,7.0,2.0,13.0,8.258093512743566
+final_season_per_game,all,All retained players,guard,per_game_minutes,289244,24.0,13.0,32.0,22.711976739361923
+final_season_per_game,all,All retained players,forward,per_game_ppm,200334,0.3,0.125,0.47368421052631576,0.3196063835906455
+final_season_per_game,all,All retained players,forward,per_game_points,200334,6.0,2.0,11.0,7.2935298052252735
+final_season_per_game,all,All retained players,forward,per_game_minutes,200334,20.0,11.0,29.0,19.99884193397027
+final_season_per_game,all,All retained players,center,per_game_ppm,38982,0.26666666666666666,0.05263157894736842,0.4444444444444444,0.29337255412269303
+final_season_per_game,all,All retained players,center,per_game_points,38982,4.0,1.0,9.0,5.817531168231492
+final_season_per_game,all,All retained players,center,per_game_minutes,38982,16.0,8.0,25.0,16.852624288132983
+final_season_per_game,drafted,Recorded draft match (Y_draft=1),guard,per_game_ppm,9469,0.4857142857142857,0.35294117647058826,0.6296296296296297,0.49945048391310576
+final_season_per_game,drafted,Recorded draft match (Y_draft=1),guard,per_game_points,9469,16.0,11.0,21.0,16.379131904108142
+final_season_per_game,drafted,Recorded draft match (Y_draft=1),guard,per_game_minutes,9469,34.0,29.0,37.0,32.7042982363502
+final_season_per_game,drafted,Recorded draft match (Y_draft=1),forward,per_game_ppm,8516,0.47368421052631576,0.3448275862068966,0.6176470588235294,0.48863433819417496
+final_season_per_game,drafted,Recorded draft match (Y_draft=1),forward,per_game_points,8516,14.0,10.0,19.0,14.612728980742132
+final_season_per_game,drafted,Recorded draft match (Y_draft=1),forward,per_game_minutes,8516,31.0,25.0,35.0,29.8731798966651
+final_season_per_game,drafted,Recorded draft match (Y_draft=1),center,per_game_ppm,1359,0.4642857142857143,0.3333333333333333,0.6,0.48019531362738493
+final_season_per_game,drafted,Recorded draft match (Y_draft=1),center,per_game_points,1359,12.0,9.0,17.0,13.247240618101545
+final_season_per_game,drafted,Recorded draft match (Y_draft=1),center,per_game_minutes,1359,28.0,23.0,33.0,27.515084621044885
+final_season_per_game,no_draft_match,No recorded draft match (Y_draft=0),guard,per_game_ppm,279775,0.2903225806451613,0.11764705882352941,0.4642857142857143,0.3134078330740545
+final_season_per_game,no_draft_match,No recorded draft match (Y_draft=0),guard,per_game_points,279775,6.0,2.0,12.0,7.983236529353945
+final_season_per_game,no_draft_match,No recorded draft match (Y_draft=0),guard,per_game_minutes,279775,24.0,13.0,32.0,22.373786078098473
+final_season_per_game,no_draft_match,No recorded draft match (Y_draft=0),forward,per_game_ppm,191818,0.2894736842105263,0.11764705882352941,0.4642857142857143,0.3121021761575388
+final_season_per_game,no_draft_match,No recorded draft match (Y_draft=0),forward,per_game_points,191818,6.0,2.0,11.0,6.968584804345786
+final_season_per_game,no_draft_match,No recorded draft match (Y_draft=0),forward,per_game_minutes,191818,20.0,11.0,28.0,19.560458351145357
+final_season_per_game,no_draft_match,No recorded draft match (Y_draft=0),center,per_game_ppm,37623,0.25,0.0,0.4375,0.2866242318154109
+final_season_per_game,no_draft_match,No recorded draft match (Y_draft=0),center,per_game_points,37623,4.0,0.0,9.0,5.549158759269596
+final_season_per_game,no_draft_match,No recorded draft match (Y_draft=0),center,per_game_minutes,37623,16.0,8.0,24.0,16.46747999893682

@@ -154,10 +154,14 @@ For Alex quotes or one-line claims:
 | Preset name | When Charles uses it |
 |-------------|----------------------|
 | **narrow** (default) | COMPASS notebooks, re_entry memos, dense notes |
+| **figures** (`pdf_styles_figures.css`) | Same density as narrow but **full-width embedded PNGs** (exploration memos, plot galleries) |
+| **manuscript** | Dissertation chapters only — `./scripts/convert_manuscript_md_to_pdf.sh` (not `convert_single`) |
 | standard | Wider margins |
 | briefing | Short Alex-facing briefs |
 | one_page | Extreme one-pager — say at top of your draft if needed |
 | notebook | Jupyter exports only |
+
+**Figures:** Use standard markdown `![caption](relative/path.png)`; paths relative to the `.md` file. For memos with matplotlib exports (~2:1 width), pass `pdf_styles_figures.css` as the third argument to `convert_single_md_to_pdf.sh`.
 
 If the doc must fit **one printed page**, say so under the title: `**Print target:** one page (briefing CSS)`.
 

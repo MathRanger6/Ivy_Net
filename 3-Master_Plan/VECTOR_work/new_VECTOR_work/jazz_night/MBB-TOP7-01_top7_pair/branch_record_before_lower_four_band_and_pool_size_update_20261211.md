@@ -1,0 +1,683 @@
+                                                                                                                              # MBB-TOP7-01: recover the high-performance naive/HERO pair
+
+**Started and updated:** 10 December 2026. **Owner:** NVECTOR with Charles. **Priority:** One bounded check, B1 in the [desk guide](../VECTOR_work/new_VECTOR_work/Dissertation_Desk_Guide.md). **Status:** Matched top-7% naive/HERO pair created and checked; ready for Charles to review, not locked. The missing naive companion now exists. No manuscript changed.
+
+### The question and why we are asking it
+
+Before dividing players into proposed excellence and exceptional-performance bands, Charles wants to see own-performance and peer-environment relationships within a meaningful high-performance window. The top 7% is the historical exploratory window, not an estimated selection threshold or a claim that every player in it has the same ability. The goal is to make the high-performance population legible, not to select settings for a desired downturn.
+
+### Starting point and scope
+
+The canonical Chapter 3 cohort contains 22,795 players and 615 recorded draftees: PPM, seasons 2009-2021, all eligible colleges, more than ten captured team games, at least 20 total player-team-season minutes, and one final eligible observed record per player. The first task was to find saved plots and check their compatibility. Charles then authorized the missing naive companion on the same 1,596 players. No metric/filter sweep was conducted.
+
+For the intended pair, retain the same 1,596 top-7% focal players and 246 draft labels on both plots. Own performance remains the standardized PPM already computed using the eligible full season population. Peer means use full eligible teammate rosters, excluding the focal player, before the focal performance band is selected. The two horizontal axes require separate bins; identical players do not imply identical bin membership.
+
+### What we found: full-population naive reference
+
+![Existing full-population naive reference, NOT a top-7% plot](../VECTOR_work/new_VECTOR_work/jazz_night/04_canonical_naive/canonical_naive_PPM_Q16_2009_2021.png)
+
+**Existing reference only:** This is the locked JN-01 own-performance plot for all 22,795 players, with 16 quantile bins and 615 draftees. It establishes the overall relationship but is not the top-7% companion. Cropping to its final bar would not create the requested within-top-7% comparison: that bar contains 1,424 players and 228 draftees, and it does not resolve variation inside the high-performance window.
+
+### What we found: existing top-7% peer-environment plot
+
+![Existing top-7% HERO-style peer comparison](../re_entry/HEROs_and_PASSes/sports_sandbox/_DISPOSABLE_elite_pond_loo_twin/ELITE_pond_loo_pw4p7_allt_min20_mg10_top7_ppm_9_21_last_ps.png)
+
+**Recovered result:** 1,596 players, 246 draftees (15.41%). Horizontal axis: leave-one-out teammate mean standardized PPM. The historical display uses four lower and seven upper peer intervals and 1st-99th-percentile peer-axis winsorization. Orange denotes finer upper-region intervals, not a separate performance band. Its title's "fixed A" means restricted to top 7%, not identical own performance. The "Downturn visible: YES" annotation is not a significance test.
+
+The last three bins contain 15/71, 7/39, and 3/31 drafted players, respectively: 21.1%, 17.9%, and 9.7%. This records the plotted decline and small tail counts; no new inference test was performed.
+
+### Evidence checked in this recovery
+
+- Read the historical plot's [saved settings and bin counts](../re_entry/HEROs_and_PASSes/sports_sandbox/_DISPOSABLE_elite_pond_loo_twin/ELITE_pond_loo_pw4p7_allt_min20_mg10_top7_ppm_9_21_last_ps.json), companion CSV and README reproduction command, plus SCOUT's December 3 evidence check.
+- Loaded [canonical player membership](../VECTOR_work/new_VECTOR_work/jazz_night/04_canonical_naive/canonical_player_membership.csv.gz), confirmed 22,795 rows and 615 positive outcomes, and calculated its 93rd-percentile performance cutoff: **1.6467441698378598**. This exactly matches the historical top-7% JSON cutoff.
+- Selecting `perf >= cutoff` from that file yields **1,596 players and 246 draftees**, matching the historical summary. Selected observed scores range from approximately **1.647 to 6.114**, illustrating the breadth of the window.
+- This establishes matching cutoff and aggregate counts on the canonical data; it is not a fresh reconstruction of every historical peer-bin membership or source box-score row.
+- Searched the saved basketball analysis/manuscript figure areas, the Jazz-night outputs, sensitivity figures, and relevant notes/scripts for naive/own-performance plots with top-7% or elite-band restrictions. No corresponding saved top-7% naive plot was located. This is a search finding, not proof one was never created elsewhere or in another conversation.
+
+### Initial inventory decision (before creating the companion)
+
+**Result at the inventory stage:** We have the top-7% peer plot and the full-population naive starting plot, but not a verified saved top-7% naive companion. They are not yet a matched two-plot pair. Neither has been relabeled or silently regenerated.
+
+**Action proposed at that stage (now completed below):** Recover that companion from SCOUT if a specific artifact is known; otherwise make the missing own-performance view from the verified 1,596-player subset, with declared within-band bins, counts, and uncertainty. Before claiming the final pair is fully matched at player level, verify the historical peer construction/bin totals against those records or document a consistent redraw. No new cohort, metric, band boundary, or model fit is needed for this gap.
+
+**Where we return:** Review the completed high-performance zoom before choosing narrower excellence/exceptional bands. PPM versus BPM remains parked. No cross-domain change follows automatically. The model-progression locks remain unchanged; this is Chapter 3 empirical recovery work.
+
+
+### 10 December 2026 — missing naive companion created
+
+**What we changed and why:** Added an own-performance plot inside the historical top-7% window. We chose eight quantile bins before examining their outcome rates, giving 199–200 players per bar. This resolves variation hidden inside the last bar of the full-population naive plot without relying on sparsely populated equal-width own-performance tails. It is a display choice, not an estimated band boundary.
+
+![Matched top-7% naive and HERO comparison](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/top7_naive_Q8_and_HERO.png)
+
+**What stayed the same:** PPM, eligibility filters, final observed season, top-7% cutoff, all 1,596 player identities, and all 246 positive draft labels. No own-performance clipping or winsorization was added. The peer measure remains leave-one-out teammate performance, not a fitted congestion term. Its historical 1st–99th percentile winsorization and 4+7 bin edges are retained. The new paired display redraws HERO with clearer labels and a common 0–40% vertical scale; all counts and rates reproduce the old figure. The original HERO PNG is untouched. Both plots include untruncated pointwise 95% Wilson intervals, using the historical z=1.96 convention; these are not adjusted for teammate clustering.
+
+**Verification:** Matched the canonical membership file to the frozen final-season cache on player, team, and season; all 22,795 records and their own scores, minutes, and outcomes agree. Selecting the historical cutoff yields 1,596 unique players. Using those players' saved peer scores reproduces every historical HERO bin's player count, drafted count, and mean peer score, as well as the saved intervals. Source fingerprints and exact bin boundaries are in the accompanying provenance file. This verifies the saved-data comparison; it does not constitute a new audit of the source game records.
+
+**Naive counts, lowest to highest own-performance bin:** 19/200, 19/199, 30/200, 21/199, 35/199, 37/200, 44/199, and 41/200. Corresponding draft rates: 9.5%, 9.5%, 15.0%, 10.6%, 17.6%, 18.5%, 22.1%, and 20.5%.
+
+### What we learned from the completed pair
+
+1. The high-performance zoom still contains a substantial own-performance gradient: draft rates are about 9.5% in the lowest two own-performance bins and 20–22% in the highest two. The rise is not monotonic, and the last-bin dip does not by itself establish a downturn. The new result should be shown as observed, without searching for bins that smooth it into the expected shape.
+2. The existing HERO pattern is recovered exactly. Its final three peer bins contain 15/71, 7/39, and 3/31 drafted players (21.1%, 17.9%, and 9.7%). The last bin's interval is approximately 3.3–24.9%, so the visible decline is uncertain. No formal inverted-U or difference test was performed.
+3. The two displays now describe the same players, but the top 7% remains a broad own-performance window (z approximately 1.647–6.114). Different own-performance mixtures across peer bins could contribute to the HERO pattern. This is the high-performance zoom in our story, not yet the same-performance/different-peers comparison and not causal evidence.
+4. The top 7% cutoff is not the draft rate, theta, or an established band of excellence. The group's 15.4% draft rate is distinct from the full cohort's approximately 2.7% rate.
+
+### Files and next step
+
+- [Paired PNG](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/top7_naive_Q8_and_HERO.png) and [scalable SVG](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/top7_naive_Q8_and_HERO.svg).
+- [Standalone naive PNG](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/top7_naive_Q8.png).
+- [Naive counts and intervals](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/naive_Q8_counts.csv), [verified HERO counts](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/HERO_verified_counts.csv), and [paired player membership](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/paired_player_membership.csv.gz).
+- [Settings, source fingerprints and validation](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/provenance.json); [reproduction script](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/build_pair.py).
+
+**Return point:** Charles reviews this pair. Then select a declared narrower own-performance band for the next same-performance/different-peers comparison, using the existing band work where compatible. Do not choose the band by maximizing a downturn. No band boundary, model parameter, cross-domain standard, or manuscript figure has been locked by this run. PPM versus BPM remains parked.
+
+
+### 10 December 2026 — narrower-band inventory and sample check
+
+**Question:** Which existing comparisons restrict own performance while varying peer environment, and can they follow the new top-7% pair without silently changing the study population?
+
+**Existing candidate: historical Panel 7, own PPM z from 2 to 3.** This is the familiar narrower-band comparison. It restricts measured performance to a range; it does not match players exactly or establish a fitted band of excellence. The horizontal axis in the original comparison is leave-one-out mean teammate performance, not roster pressure.
+
+![Existing Panel 7 comparisons in the two season windows](../VECTOR_work/new_VECTOR_work/manuscript_figures/section_4_5/pd46_statistics/window_comparison_figures/panel7_windows_side_by_side.png)
+
+The 2011–2021 version has 425 player-season records and 143 positive records. The 2009–2021 version has 534 records and 175 positives, representing **441 distinct players and 142 distinct drafted players**. Both retain repeated player-seasons and restrict colleges to those represented by a draftee in the source window. The old chart's highlighted peak and tail are historical comparison choices; their presence is not a new inference result from this audit.
+
+For the 2009–2021 LOO comparison, the previously labeled mid-peer bins 6–8 contain 35/100 positive records, versus 28/100 in the highest peer bins 14–16. The highest individual peer bin is 6/33 (18.2%). These describe historical player-season rates, not the current final-season players. The comparison is visibly irregular; we did not choose this artifact because it maximizes a decline or perform a new significance test.
+
+**Why it is not the same sample:** Our current pair uses all eligible colleges and one final eligible observed season per player, selected from 22,795 people. Historical Panel 7 uses all eligible seasons at draft-producing colleges, with scores standardized within that restricted population. Thus even the same numerical z limits are not on precisely the same reference scale. The raw, unclipped LOO version in the [printable mosaic](../VECTOR_work/new_VECTOR_work/manuscript_figures/section_4_5/pd46_statistics/printable_mosaics/panel7_quantile.png) also differs from the historical winsorized peer scores retained in our new top-7% pair. Matching the years alone does not solve these differences.
+
+**Other existing versions checked:**
+
+- An all-college 2011–2021 LOO z = 2–3 comparison exists with 1,134 player-season records and 151 positive records. This removes the draft-producing-college restriction but still uses repeated seasons and a different window. [Saved settings](../re_entry/HEROs_and_PASSes/basic_data_plots/CCT_draft_rate_ai_band_poolq_loo_min20_ppm_z2_3_allt.json).
+- The October 23 shared-versus-LOO roster-pressure figures use the same historical Panel 7 population (534 rows), while changing the peer metric to roster pressure with trial theta/gamma. They belong to a later metric comparison, not a direct continuation of the current LOO-mean plot. [Saved methods](../VECTOR_work/new_VECTOR_work/manuscript_figures/section_4_5/roster_pressure_comparison/runs/20261023_135229_519187/methods_and_provenance.json).
+- The old all-college final-season overlay has the same 1,596/246 top-7% aggregate and broader percentile bands, but its horizontal axis is a shared T_j mean, not LOO. Its code constructs that mean from the already selected final-season data. It is not an interchangeable full-roster LOO comparison. [Saved overlay](../re_entry/HEROs_and_PASSes/sports_sandbox/reigning_hero/fhero/FHERO_pw4p7_overlay_lines_sharetj_allt_min20_mg10_ppm_09_21_last_ps.json).
+
+**Current-cohort check (no new plot):** Applying 2 ≤ own PPM z ≤ 3 to the frozen canonical final-season file gives **733 unique players, including 135 draftees (18.4%)**. Every one is in our existing 1,596-player top-7% file. Only 311 historical Panel 7 records are also final-season records in the canonical cohort; 295 also fall in its z = 2–3 range. This directly demonstrates that the old 534-record curve cannot simply be relabeled as our narrower-band result. [Audit counts and source fingerprints](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/narrower_band_audit.json).
+
+**Decision and return point:** Preserve the old plots as exploratory evidence. No verified saved narrower-band LOO plot on the exact current final-season construction was located in the reviewed artifact families. The next bounded task is a new descriptive peer comparison for the 733-player z = 2–3 subset, retaining the current PPM standardization, eligibility filters, full-roster LOO construction, and historical peer winsorization. Choose the binning before reading its shape and show counts and uncertainty. Do not restandardize within the band or recalculate peers using only band members. Treat z = 2–3 as a historical candidate band, not a confirmed model-derived band of excellence. No new cohort standard or band boundary has been locked; no manuscript or existing figure was edited.
+
+
+### 10 December 2026 — 733-player narrower-band comparison built
+
+**Purpose and authorization:** Charles asked to plot the verified 733-player z = 2–3 subset across leave-one-out peer environments, retaining the current settings and showing counts and uncertainty. This moves from the broad top-7% overview to a narrower candidate performance band.
+
+![733-player narrower-band HERO comparison](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/narrow_z2_3_HERO.png)
+
+**The single analytic change:** Restricted the saved 1,596-player top-7% membership to 2 ≤ own standardized PPM ≤ 3. This retains 733 unique players and 135 draftees (18.4%). All-college coverage, 2009–2021, one final eligible observed record per player, >10 recorded team games, and ≥20 player-team-season minutes remain unchanged. Own scores retain their original full-season standardization; they were neither clipped nor rescaled within the band.
+
+**What stayed fixed on the peer axis:** Retained each player's saved full-roster LOO score and the historical 1st–99th percentile winsorization. Peers were not recomputed using only band members. We declared before viewing rates that we would retain the exact 11 peer intervals from the top-7% HERO (four wider lower intervals, seven finer upper intervals). Every retained player's peer-bin assignment was checked against the preceding plot. This is not a new quantile binning within the narrower band, and it is not the historical Panel 7 sample of 534 repeated player-season records.
+
+**Presentation:** Kept blue/orange meanings and included players/drafted counts. Hatched the two bins with fewer than 30 players. Pointwise 95% Wilson intervals use z=1.96, as before; they are not adjusted for teammate clustering. The y maximum increased from 40% to 50% solely to show the upper interval in bin 9 (42.1%) and its label without clipping. The dashed line now marks this subset's 18.4% draft rate. No bin was dropped or merged.
+
+**Exact counts from lower to higher peer environment:** 8/46, 10/68, 16/106, 23/129, 22/107, 18/99, 15/65, 12/48, 8/32, 1/13, and 2/20. Corresponding rates: 17.4%, 14.7%, 15.1%, 17.8%, 20.6%, 18.2%, 23.1%, 25.0%, 25.0%, 7.7%, and 10.0%.
+
+**What we learned:**
+
+- The observed shape rises irregularly from roughly 15–18% in the lower peer bins to 23–25% in bins 7–9, followed by lower rates in the last two peer bins. Narrowing own performance therefore retains a visible high-peer-tail decline on this fixed-bin display. It is not a smooth or strictly monotonic inverted U: the last bar rises slightly from the penultimate bar.
+- The tail is sparse: bin 10 has one drafted player out of 13 (95% interval approximately 1.4–33.3%), and bin 11 has two out of 20 (approximately 2.8–30.1%). The visible difference is suggestive descriptive evidence, not an established statistically reliable downturn. No significance test, fitted curve, or causal claim was added.
+- Own-performance bin means range approximately from z=2.313 to 2.420 across these peer intervals. That is useful context for comparability, but a common range and similar means do not guarantee matching score distributions or eliminate other differences between environments. These remain observed scoring rates, not identical latent talent.
+- This result follows the top-7% comparison on the same data construction. It does not establish that z = 2–3 is the uniquely relevant band of excellence, or locate an empirical/model-fitted theta. Its 18.4% selection rate is conditional on the band, not the full-population draft rate.
+
+**Validation and files:** Verified 733 unique players, 135 positive outcomes, complete coverage of all 11 bins, and unchanged peer-bin membership relative to the saved top-7% file. Inspected the rendered plot for legibility and full uncertainty intervals. [PNG](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/narrow_z2_3_HERO.png), [SVG](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/narrow_z2_3_HERO.svg), [counts/intervals/edges and own-score means](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/narrow_z2_3_HERO_counts.csv), [player membership](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/narrow_z2_3_player_membership.csv.gz), [provenance](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/narrow_z2_3_provenance.json), and [reproduction script](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/build_narrow_band.py).
+
+**Current return point:** Review this candidate-band comparison before changing any further settings. The completed progression is now: full population → top-7% naive/HERO pair → z = 2–3 peer comparison on a nested subset. The sparse upper bins and remaining within-band performance variation are recorded limitations, not reasons to search for a prettier curve. No manuscript edits, cross-domain changes, model fits, or figure locks were made.
+
+
+### 10 December 2026 — eight peer quantile bins, original retained
+
+**Question and change:** Charles requested eight quantile bins for the same 733 players to avoid the very small upper-tail cells, shown alongside the existing fixed-interval plot. Changed only the assignment of peer scores to bins. All player identities, own-performance limits (z = 2–3), draft outcomes, full-roster leave-one-out scores, historical winsorization, time window, and eligibility rules are unchanged. The original plot, SVG, counts, membership and provenance files were preserved in place and their SHA-256 fingerprints checked before and after creation of the new outputs.
+
+![Same 733 players: original fixed intervals versus eight quantile bins](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/narrow_z2_3_fixed_vs_Q8.png)
+
+**Binning and uncertainty:** Eight quantile intervals were computed from the saved peer scores within this 733-player band, without using outcomes to choose boundaries. Equal peer scores stay together; no ties were split. Each bin has 91 or 92 players. Both displays retain the same 0–50% vertical scale, the 18.4% reference line, and pointwise 95% Wilson intervals (z = 1.96; no teammate-cluster adjustment). The paired display redraws the original result from its saved counts; the original image file remains untouched.
+
+**Color and axis clarification requested by Charles:** In the fixed-bin display, four blue intervals each span approximately 0.136 peer-score z units; seven orange intervals each span approximately 0.102. The bars occupy equal widths on the page despite unequal score widths. This gives finer resolution and relatively more display space to the upper peer range. Colors identify interval widths, not ability bands, player types, or significance. Heights show draft rates, not histogram counts or probability density. The eight-quantile-bin version uses one color: bins have approximately equal numbers of players but varying widths in peer-score units. Its bin-number axis is likewise not a uniform numerical peer-score axis.
+
+**Quantile-bin counts from lowest to highest peer environment:** 16/92, 14/92, 12/91, 19/92, 18/91, 17/92, 21/91, 18/92. Rates are 17.4%, 15.2%, 13.2%, 20.7%, 19.8%, 18.5%, 23.1%, and 19.6%.
+
+**What changed in the picture:** The dramatic-looking extreme-tail drop in the fixed-interval display becomes a modest final-bin decline, from 23.1% (21/91) to 19.6% (18/92). The final quantile bin's 95% interval is approximately 12.7–28.8%; the preceding bin's is 15.6–32.7%. No formal difference or shape test was run. This display does not establish a clear inverted U.
+
+**Why the difference is informative:** The final quantile bin spans peer scores approximately 0.271–0.645 and contains 27 players/7 drafts from old bin 8, all 32/8 from old bin 9, all 13/1 from old bin 10, and all 20/2 from old bin 11. Thus the original two sparse extreme-tail bins (3 drafts among 33 players) are combined with 59 neighboring players containing 15 drafts, producing 18/92. The data were not removed or changed. Quantile binning provides more observations per bar at the cost of averaging over a broader upper-peer range. The original display isolates that extreme range but has much greater sampling uncertainty there. Neither view alone establishes whether the localized decline reflects a stable population relationship.
+
+**Files:** [Paired PNG](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/narrow_z2_3_fixed_vs_Q8.png), [paired SVG](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/narrow_z2_3_fixed_vs_Q8.svg), [standalone Q8 PNG](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/narrow_z2_3_Q8.png), [Q8 counts, boundaries, and intervals](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/narrow_z2_3_Q8_counts.csv), [player membership](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/narrow_z2_3_Q8_membership.csv.gz), [old-to-new bin counts](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/narrow_z2_3_fixed_to_Q8_counts.csv), [settings and preservation checks](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/narrow_z2_3_Q8_provenance.json), and [reproduction script](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/build_narrow_Q8.py).
+
+**Return point:** Both versions remain available as a documented binning sensitivity comparison. Review them together; do not replace the old plot or select a preferred binning solely because it yields the desired shape. No further sweep, model fit, manuscript edit, or figure lock was made.
+
+
+### 10 December 2026 — sixteen quantile and sixteen equal-width bins
+
+**Question and motivation:** Charles requested both Q16 and EW16 for the same 733 players, retaining the earlier plots. His concern was that quantile bins lose local detail where strong focal players face the strongest peer environments. We had tried Q8 in response to the earlier concern about very small tail counts, not because quantile binning had been established as the correct scientific standard. This run documents the tradeoff between resolution in peer-score units and observations per bin.
+
+![Four preserved binning views of the same 733 players](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/narrow_z2_3_four_binnings.png)
+
+**Only analytic change:** Added 16 quantile intervals and 16 equal-width intervals on the existing saved LOO peer scores. Q16 uses quantiles within the 733-player band, retains ties together, and has 45–46 players per bin. EW16 divides the same observed peer-score range, approximately -0.6140 to 0.6447, into 16 intervals of width 0.0786684. Both methods use right-closed intervals with the lowest endpoint included. All bins are populated; no players or bins were dropped. All 733 unique players and 135 outcomes remain accounted for in both versions.
+
+**Everything else held fixed:** Own PPM z = 2–3, original full-season score standardization, all eligible colleges, 2009–2021, one final eligible observed season, >10 recorded team games, ≥20 total player-team-season minutes, full-roster LOO means, historical 1st–99th percentile peer winsorization, and pointwise 95% Wilson intervals (z=1.96; no clustering adjustment). The new comparisons use the same 0–50% y scale. Own scores were not clipped or rescaled. Earlier plots, counts, memberships, and provenance files remain unchanged; fingerprints verify preservation. The upper plots in the four-view comparison reproduce the saved fixed-bin and Q8 counts.
+
+**Q16 counts (drafted/players, lower to higher peer environment):** 8/46, 8/46, 7/46, 7/46, 5/45, 7/46, 10/46, 9/46, 10/45, 8/46, 8/46, 9/46, 11/45, 10/46, 9/46, 9/46. The final four rates are 24.4%, 21.7%, 19.6%, and 19.6%. The last two bars therefore do not show a further decline.
+
+**EW16 counts:** 5/29, 4/20, 7/44, 7/52, 10/55, 14/87, 11/69, 17/83, 16/82, 14/68, 10/44, 8/32, 6/26, 4/17, 1/10, 1/15. The final five rates are 25.0%, 23.1%, 23.5%, 10.0%, and 6.7%. Bins below 30 players are hatched. The last two 95% intervals are approximately 1.8–40.4% and 1.2–29.8%; the visible tail decline remains imprecisely estimated.
+
+**What we learned:**
+
+1. Charles's concern about tail resolution is borne out by the boundaries. The last Q16 interval spans approximately 0.4002–0.6447 (width 0.2445), about 3.1 times the uniform EW16 width. Even Q16 groups much of the high-peer range together. Q8 was wider still. Equal-count binning improves the minimum count but does not preserve a constant local resolution along the peer-score axis.
+2. EW16 shows a localized drop in the extreme peer range. It does not by itself establish a reliable effect: its last two bins contain one draftee each, and changing a small number of outcomes would materially alter their rates. Q16 has more balanced counts but averages over that localized range. These are complementary descriptive views, not competing proofs that the phenomenon exists or does not exist.
+3. Bin numbers across methods are not equivalent environments. Saved numerical boundaries must accompany any direct tail comparison. The original and quantile plots use ordinal bin-number axes; EW16's uniform intervals preserve equal increments in the underlying peer-score scale.
+4. The horizontal variable remains mean teammate performance excluding the focal player. A high mean does not uniquely identify a superstar teammate or count players above theta. This comparison cannot yet identify which roster compositions cause a pattern, fit BOE borders, or establish a causal effect.
+
+**Outputs:** [Q16 versus EW16 PNG](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/narrow_z2_3_Q16_vs_EW16.png), [four-view PNG](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/narrow_z2_3_four_binnings.png), [Q16 versus EW16 SVG](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/narrow_z2_3_Q16_vs_EW16.svg), [Q16 counts/edges/intervals](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/narrow_z2_3_Q16_counts.csv), [EW16 counts/edges/intervals](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/narrow_z2_3_EW16_counts.csv), [joint player membership](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/narrow_z2_3_Q16_EW16_membership.csv.gz), [settings and preservation evidence](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/narrow_z2_3_Q16_EW16_provenance.json), and [reproduction script](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/build_narrow_16.py).
+
+**Return point:** Review these requested views together before selecting a presentation standard. No method has been selected because it produces a stronger downturn. The scientific question is local variation across peer environments; bins are representations of the observations, not the mechanism. No additional sweep, shape test, fitted model, manuscript edit, or figure lock was made.
+
+
+### 10 December 2026 — are we looking too high for the band of excellence?
+
+**Charles's question:** After learning that 454 of the 615 draftees (73.8%) lie below own-performance z = 2, Charles asked whether the z = 2–3 band was too high, where those draftees actually fall, and what this means for choosing the band. He explicitly asked that we continue recording the questions and line of reasoning as we go.
+
+**Why this is the next step:** Our previous checks changed peer-axis bins within a fixed 733-player group. This question instead checks whether that focal performance group covers the players relevant to the research question. Better peer binning cannot answer whether we started with the right own-performance range. We returned to the full canonical cohort rather than choosing a new band from whichever HERO curve looks strongest.
+
+![Location of draftees and draft rates across own performance](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/draftee_location.png)
+
+**What we did:** Used the same frozen 22,795-player final-season membership and 615 ever-drafted labels. Displayed fixed half-SD own-performance intervals from 0 to 3, plus below-zero and 3-plus categories. Boundaries were specified for an interpretable descriptive check, not optimized for a peer downturn. Scores retain their existing within-season standardization and are not clipped or rescaled. The full study window, filters, player identities and outcomes are unchanged. No new peer scores or HERO comparisons were computed. Prior plots and supporting files were verified unchanged.
+
+**Two different questions on the figure:** The upper plot divides each band's drafted count by all 615 draftees: where the observed draftees are concentrated. The lower plot divides that count by all players in the same band: the observed draft rate. A band can contain many draftees because it contains many players, even if each player's observed selection probability is lower. Lower-plot whiskers are pointwise 95% Wilson intervals, without teammate-cluster adjustment. The upper bars are observed sample shares, not a fitted population distribution.
+
+**Exact accounting (drafted / all players; share of all 615 draftees; within-band draft rate):**
+- Below 0: 10 / 11,673; 1.6%; 0.09%.
+- 0 to below 0.5: 50 / 3,867; 8.1%; 1.3%.
+- 0.5 to below 1: 103 / 3,075; 16.7%; 3.3%.
+- 1 to below 1.5: 162 / 2,114; 26.3%; 7.7%.
+- 1.5 to below 2: 129 / 1,228; 21.0%; 10.5%.
+- 2 to below 2.5: 94 / 524; 15.3%; 17.9%.
+- 2.5 to below 3: 41 / 209; 6.7%; 19.6%.
+- 3 and above: 26 / 105; 4.2%; 24.8%.
+
+Intervals are left-closed and right-open. There are no scores exactly equal to 3, so this accounting matches our earlier inclusive 2–3 subset exactly.
+
+**What this tells us:**
+1. The 1–2 SD range contains 3,342 players and 291 draftees: **47.3% of all draftees**, with an **8.7% draft rate**. It has more than twice as many observed draftees as the existing 2–3 SD band (733 players, 135 draftees, 22.0% of all draftees, 18.4% within-band rate).
+2. The median draftee's observed own-performance score is **1.447 SD**; the middle half lies approximately between **0.954 and 2.046 SD**. The fixed 1–1.5 interval contains the largest drafted count among these displayed intervals. This locates draft mass; it does not locate maximum peer sensitivity.
+3. Even the broad top-7% window contains only **246 of 615 draftees (40.0%)**. Thus 60.0% fall outside that high-performance zoom. We must not require every later candidate band to be nested inside that historical window. The zoom remains useful, but it is not representative of all observed draftees.
+4. The 2–3 band is not invalidated. It remains a documented high-scoring subgroup with an elevated draft rate. However, it is not established as *the* band of excellence, and using it alone misses much of the draft population. Similarly, 3+ SD does not identify nearly guaranteed selections: only 26 of 105 players there were drafted. Labels such as “exceptional” refer here to measured PPM, not verified all-around talent.
+5. These are final eligible observed season PPM scores and ever-drafted outcomes in the retained collegiate sample, not the entire NBA draft register, scores observed by the draft board on a common decision date, or a fitted selection threshold. PPM measures scoring rate; this analysis alone cannot determine whether it is the best overall performance measure. No metric switch follows from this check.
+
+**Working interpretation and next bounded check:** The evidence supports extending the candidate-band comparison downward. The natural next descriptive comparison is the 1–2 SD range alongside the preserved 2–3 SD result, with the 1–1.5 and 1.5–2 subdivisions available to check remaining own-performance variation. First assess peer-range overlap and counts; retain common numerical peer intervals for a direct comparison and report uncertainty and own-score composition. This is a proposed next step, not a new locked band or an analysis already performed. Do not select borders because they maximize a downturn. Because these candidate ranges were considered after examining outcomes, any later confirmatory/model-prediction claim requires a separate evaluation plan.
+
+**Decision status:** We have reopened the location of the candidate band, not discarded the previous exploration. A concentration of draftees is evidence about where to look; identifying a region where peer context is especially consequential still requires the within-performance peer comparisons and later model work. No theta was estimated, no causal effect established, no manuscript changed, and no cross-domain standard adopted.
+
+**Files and checks:** [PNG](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/draftee_location.png), [SVG](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/draftee_location.svg), [exact counts and intervals](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/draftee_location_counts.csv), [source fingerprint and preservation checks](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/draftee_location_provenance.json), and [reproduction script](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/build_draftee_location.py). Verified complete accounting of all players/draftees, reproduction of the 733/135 band and the 1,596/246 top-7% subset, and inspected the figure for readable labels and unclipped uncertainty intervals.
+
+
+### 10 December 2026 — compare 1–2 SD and 2–3 SD on the same 16 peer intervals
+
+**Question and motivation:** Charles asked to plot the 1–2 SD players alongside the existing 2–3 SD group, using the same 16 equal-width peer bins, counts, and uncertainty. This follows the full-sample discovery that 47.3% of observed draftees fall at 1–2 SD and 22.0% at 2–3 SD. The question is whether extending the own-performance range downward reveals a similar or different association with peer environment. It is not a search for the band producing the strongest inverted U.
+
+![Two own-performance bands on common EW16 peer intervals](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/bands_1_2_vs_2_3_EW16.png)
+
+**What changed:** Added the 3,342 players with 1 ≤ own PPM z < 2 (291 drafted; 8.7%) alongside the preserved 733 players with 2 ≤ z < 3 (135 drafted; 18.4%). There are no scores exactly 2 or 3, so the latter membership is identical to the earlier inclusive 2–3 group. The groups are disjoint subsets of the same canonical final-season cohort, not two alternative samples with changed eligibility rules.
+
+**What stayed fixed:** PPM and its existing within-season standardization; 2009–2021; all eligible colleges; one final eligible observed player-season per player; >10 recorded team-season games; ≥20 total player-team-season minutes; full-roster leave-one-out (LOO) teammate performance; historical 1st–99th-percentile peer winsorization; and the exact previously saved EW16 numerical boundaries. Peers were not reconstructed from focal band members. Own scores were not clipped or rescaled.
+
+**Common support and presentation:** All players in both bands have nonmissing peer scores inside the existing range, −0.6140188 to 0.6446750. Each interval has width 0.0786684. No boundaries were expanded, no new tail clipping was applied, and no out-of-range players were excluded. All 16 intervals are populated in both groups. Thus bin 14, for example, represents the same peer-score interval in both plots. The y scale remains 0–50%. Counts appear below every bar; labels above intervals give draft rates. The dashed lines mark each band's own overall rate. Blue and orange now distinguish own-performance bands; they do not indicate different peer-bin widths. Hatching marks n < 30. Whiskers remain pointwise 95% Wilson intervals without teammate-clustering adjustment.
+
+**1–2 SD counts, drafted/players from low to high peer environment:** 2/113, 6/105, 17/181, 16/227, 16/283, 32/369, 26/413, 27/371, 33/323, 34/268, 23/211, 17/172, 12/118, 18/102, 6/45, 6/41.
+
+**1–2 SD rates in that order:** 1.8%, 5.7%, 9.4%, 7.0%, 5.7%, 8.7%, 6.3%, 7.3%, 10.2%, 12.7%, 10.9%, 9.9%, 10.2%, 17.6%, 13.3%, 14.6%.
+
+**2–3 SD counts reproduced without change:** 5/29, 4/20, 7/44, 7/52, 10/55, 14/87, 11/69, 17/83, 16/82, 14/68, 10/44, 8/32, 6/26, 4/17, 1/10, 1/15. Rates, intervals, mean peer scores, and every saved player's EW16 membership agree with the previous output.
+
+**What we learned:**
+1. In the 1–2 SD group, draft rates tend to be higher in stronger peer environments, with substantial irregularity. The highest displayed bar is bin 14 at 17.6% (18/102), followed by 13.3% (6/45) and 14.6% (6/41). This is a modest dip and rebound at the far right, not the same sharp terminal decline seen in the 2–3 SD display.
+2. The lower band's final three 95% intervals are approximately 11.5–26.2%, 6.3–26.2%, and 6.9–28.4%. In the upper band, the final two rates remain 10.0% (1/10; interval 1.8–40.4%) and 6.7% (1/15; 1.2–29.8%). The lower band has more tail observations, but uncertainty remains substantial. Neither overlapping intervals nor the visual difference establishes whether the bands' peer associations differ statistically. No difference, interaction, or shape test was performed.
+3. Restricting own performance to a band does not exactly hold it constant. In the 1–2 group, bin means range from about 1.348 to 1.472 SD; means in its last three peer bins are 1.472, 1.376, and 1.348. That changing own-score composition could contribute to the apparent tail decline. The exact means, medians, and observed ranges are saved with each bin. No causal interpretation or exact matching claim follows.
+4. The 1–2 range captures many more observed draftees, but this plot does not show that it is the uniquely peer-sensitive band of excellence. The 2–3 range remains a useful higher-scoring comparison. A difference in their overall draft rates is an own-performance contrast, not by itself a congestion effect.
+5. The horizontal variable is mean teammate performance excluding the focal player, not roster pressure or an estimated congestion term. Our score/selection distinction and the later model-fitting questions remain unchanged.
+
+**Validation:** Verified the canonical 22,795-player file against the frozen cache on player/team/season and own scores, minutes, and outcomes; checked the cache fingerprint; counted every focal player once; verified both band totals and complete shared-bin coverage; reproduced the prior 2–3 result and individual EW16 memberships; and checked that earlier artifacts remained byte-for-byte unchanged. Inspected the rendered figure for counts, labels, and full uncertainty intervals.
+
+**Files:** [PNG](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/bands_1_2_vs_2_3_EW16.png), [SVG](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/bands_1_2_vs_2_3_EW16.svg), [counts, intervals, boundaries, and own-score summaries](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/bands_1_2_vs_2_3_EW16_counts.csv), [player membership](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/bands_1_2_vs_2_3_EW16_membership.csv.gz), [provenance and preservation checks](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/bands_1_2_vs_2_3_EW16_provenance.json), and [reproduction script](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/build_band_comparison_EW16.py).
+
+**Return point:** The requested lower-versus-higher-band comparison is complete. Review these two observed patterns before choosing any further subdivision or specification. Both bands remain exploratory; neither is locked or discarded. Earlier plots are retained. No manuscript changes, fitted thresholds, causal claims, or automatic cross-domain changes were made.
+
+
+### 10 December 2026 — ten equal-width bins, sixteen-bin comparison retained
+
+**Question:** Charles asked to keep the previous comparison and try exactly the same analysis with ten bins. This checks how coarser peer intervals change the displayed pattern; it does not change the own-performance bands or choose a final presentation standard.
+
+![Same two performance bands with ten shared equal-width peer intervals](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/bands_1_2_vs_2_3_EW10.png)
+
+**Only analytic change:** Replaced 16 equal-width intervals with 10 equal-width intervals over the exact same peer-score endpoints (−0.6140188 to 0.6446750). Width is now 0.1258694, 1.6 times the prior width. Both groups use identical new boundaries; intervals remain right-closed with the lowest endpoint included. Ten intervals are not simple unions of the old sixteen: interior boundaries shift, so individual players are reassigned from their saved scores rather than averaging old bar heights.
+
+**Held fixed and verified:** The same 3,342 players/291 draftees at own PPM z = 1–2 and 733/135 at z = 2–3; identical player/team/season keys, own scores, peer scores, minutes and draft outcomes; final eligible observed season, 2009–2021; all eligible colleges; >10 recorded team-season games; ≥20 total player-team-season minutes; full-roster LOO peer construction; historical peer winsorization; unaltered own scores; pointwise 95% Wilson intervals without clustering adjustment; and the 0–50% vertical scale. Every player has a valid bin and all bins are populated. The 16-bin comparison and every earlier figure/supporting artifact remain unchanged, verified by fingerprints.
+
+**1–2 SD, drafted/players from lowest to highest peer interval:** 5/174, 22/267, 28/418, 47/570, 40/633, 54/480, 38/353, 26/247, 21/134, 10/66. Rates: 2.9%, 8.2%, 6.7%, 8.2%, 6.3%, 11.2%, 10.8%, 10.5%, 15.7%, 15.2%.
+
+**2–3 SD, drafted/players:** 5/39, 12/63, 14/88, 21/136, 23/113, 23/122, 18/77, 9/47, 8/26, 2/22. Rates: 12.8%, 19.0%, 15.9%, 15.4%, 20.4%, 18.9%, 23.4%, 19.1%, 30.8%, 9.1%.
+
+**What changed in the picture and why it matters:**
+- The lower band finishes nearly level, 15.7% to 15.2%, compared with the dip/rebound across the last three EW16 intervals. Its final two intervals contain 134 and 66 players; 95% intervals are approximately 10.5–22.8% and 8.4–25.7%.
+- The upper band retains a visible terminal decline, from 30.8% (8/26) to 9.1% (2/22). The corresponding 95% intervals are approximately 16.5–50.0% and 2.5–27.8%. These two bins are hatched because both have fewer than 30 players. Ten bins therefore do not eliminate sparse upper-band tail cells.
+- The higher penultimate peak compared with EW16 is produced by changed numerical boundaries on unchanged data. We must retain this as binning sensitivity, not treat a more dramatic peak as stronger evidence or independent replication. No shape/difference test was run, and interval overlap alone does not settle such a test.
+- Own-performance composition still varies within each band. In the lower group's last two bins, mean own score is approximately 1.455 and 1.365; in the higher group it is 2.357 and 2.398. Band restriction is not exact matching. This comparison does not estimate a causal peer effect, fit theta, or determine the band of excellence.
+
+**Files:** [EW10 PNG](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/bands_1_2_vs_2_3_EW10.png), [SVG](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/bands_1_2_vs_2_3_EW10.svg), [counts, uncertainty, boundaries and own-score summaries](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/bands_1_2_vs_2_3_EW10_counts.csv), [membership](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/bands_1_2_vs_2_3_EW10_membership.csv.gz), [provenance/preservation checks](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/bands_1_2_vs_2_3_EW10_provenance.json), [reproduction script](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/build_band_comparison_EW10.py), and [preserved EW16 comparison](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/bands_1_2_vs_2_3_EW16.png).
+
+**Return point:** Both 10-bin and 16-bin versions are preserved for review, with counts and uncertainty. No band or binning standard is locked. No manuscript, model, or cross-domain setting was changed.
+
+
+### 10 December 2026 — eight equal-width bins, both earlier comparisons retained
+
+**Question:** Immediately after requesting the ten-bin version, Charles asked to see eight bins. This is another explicitly requested display sensitivity check on the same two performance bands.
+
+![Same two bands with eight shared equal-width peer intervals](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/bands_1_2_vs_2_3_EW8.png)
+
+**Only change:** Eight equal-width intervals over the same saved peer range, −0.6140188 to 0.6446750; width 0.1573367. These boundaries coincide with every second EW16 boundary. Verified that each new bin's players and drafts equal the sums of its two adjacent EW16 bins in both performance groups. Rates are recomputed from those counts, not averaged without weights.
+
+**Unchanged:** All 3,342 players/291 outcomes at own z = 1–2 and 733/135 at z = 2–3; their identities, own scores, saved full-roster LOO peer scores and outcomes; eligibility and season window; historical peer winsorization; pointwise 95% Wilson uncertainty; and common 0–50% vertical scale. All players remain represented and every bin is populated. The complete 10-bin and 16-bin versions, as well as earlier outputs, were preserved and verified unchanged.
+
+**1–2 SD counts, drafted/players:** 8/218, 33/408, 48/652, 53/784, 67/591, 40/383, 30/220, 12/86. Rates: 3.7%, 8.1%, 7.4%, 6.8%, 11.3%, 10.4%, 13.6%, 14.0%.
+
+**2–3 SD counts, drafted/players:** 9/49, 14/96, 24/142, 28/152, 30/150, 18/76, 10/43, 2/25. Rates: 18.4%, 14.6%, 16.9%, 18.4%, 20.0%, 23.7%, 23.3%, 8.0%.
+
+**What we learned:** The lower band ends nearly level, with a small increase from 13.6% to 14.0%, rather than a terminal decline. The upper band ends 23.7%, 23.3%, then 8.0%; its last cell has just 2 draftees among 25 players and remains hatched as n < 30. Its final interval is approximately 2.2–25.0%, versus 13.2–37.7% in the preceding bin. Thus the upper-band terminal decline persists descriptively across EW8, EW10, and EW16, but its peak and magnitude depend on boundaries and its extreme-tail evidence remains sparse. These displays reuse the same observations; they are not independent replications or a formal robustness test establishing an effect.
+
+In the lower band's last two bins, mean own score decreases from about 1.442 to 1.363; in the higher band it changes from 2.385 to 2.407. Within-band own-performance differences and observational confounding remain. No significance/shape test, model fit, new threshold, or manuscript change was performed.
+
+**Files:** [EW8 PNG](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/bands_1_2_vs_2_3_EW8.png), [SVG](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/bands_1_2_vs_2_3_EW8.svg), [counts/intervals/score summaries](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/bands_1_2_vs_2_3_EW8_counts.csv), [membership](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/bands_1_2_vs_2_3_EW8_membership.csv.gz), [provenance](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/bands_1_2_vs_2_3_EW8_provenance.json), and [reproduction script](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/build_band_comparison_EW8.py). Earlier [EW10](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/bands_1_2_vs_2_3_EW10.png) and [EW16](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/bands_1_2_vs_2_3_EW16.png) remain available.
+
+**Return point:** The requested 8-, 10-, and 16-bin comparisons are complete and documented. No presentation standard or band of excellence has been locked.
+
+
+### 10 December 2026 — available years versus the analysis window
+
+**Charles's question:** Is 2009–2021 the maximum available extent, and were there thick and sparse years?
+
+**Verified directly from the current local files:** The ESPN player-box file has season labels 2003–2025, but 2003 contains only 26 player-game rows from one game and 2004 only 289 rows from 11 games. Substantial coverage begins in 2005 (112,140 rows, 4,171 games, 4,603 distinct athletes). Later ESPN seasons 2022–2025 are already present. The NBA register contains 1,922 records for draft years 1989–2021; the frozen 789-athlete linked lookup spans draft years 2005–2021. Therefore 2009–2021 is our chosen analysis window, not the full extent of the ESPN collection. Extending draft-outcome plots after 2021 requires extending and validating draft labels first; missing later labels must not be treated as observed nonselection.
+
+**Coverage varies:** Raw-source distinct athletes increase from 5,800 in 2013 to 10,593 in 2014. Restricting this diagnostic to records with positive numeric minutes gives 5,622 versus 8,159, so some of the larger all-record jump reflects zero-minute entries. Recorded games increase much less, from 5,735 to 5,932. Thus the noticeable coverage step is 2013→2014, not 2010→2011. These counts describe the source, before the study's team-game/minute filters; they do not establish complete rosters or a census in either era.
+
+**2021 is also thinner:** 4,285 games and 6,835 positive-minute athletes, compared with 5,766/8,738 in 2020 and 5,965/9,359 in 2022. This check establishes the counts, not how much of each year's difference comes from the actual schedule versus collection coverage.
+
+**Why we currently use 2009–2021:** The saved August 27 SCOUT note records Charles's adoption of that window. The comparable final-season samples were 16,836 players/424 draftees for 2013–2021, 19,803/520 for 2011–2021, and 22,795/615 for 2009–2021. The wider window increased sample/outcome support while retaining the draft-register endpoint. It does not mean every included season has equally rich data.
+
+**Implication for this branch:** Earlier years can change roster completeness, which matters for both own PPM and measured teammate environment. More players or years do not automatically yield a cleaner comparison. A later-era check would be a separate, explicitly documented coverage sensitivity, not an unannounced replacement of the current curves. No window, cohort, band, metric or figure was changed by this read-only check.
+
+**Evidence:** Current source files `datasets/mbb/mbb_df_player_box.csv`, `datasets/mbb/athlete_id_draft_lookup.csv`, and `datasets/mbb/DO_NOT_ERASE/nbaplayersdraft.csv`; [earlier SCOUT coverage discussion](../re_entry/SCOUT_and_COMPASS/SCOUT_and_COMPASS_Q_and_A.md), especially A2–A3; and [August 27 window decision](../re_entry/SCOUT_and_COMPASS/20260827_SCOUT_to_COMPASS_2009_21_aperture.md). Season counts above were recomputed on December 10, not copied from older approximate summaries.
+
+
+### 10 December 2026 — later-coverage window, 2014–2021, using the same eight bins
+
+**Question and motivation:** Charles requested the same eight-bin comparison restricted to 2014–2021 after learning that recorded player coverage rises substantially in 2014. The question is whether the observed peer patterns remain when the thinner earlier years are removed. The endpoint stays 2021 because the frozen draft labels still end there.
+
+![2014–2021 comparison in the original eight peer intervals](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/bands_1_2_vs_2_3_2014_2021_EW8.png)
+
+**Only analytic change:** Restricted final eligible observed season to 2014–2021. The full later-window cross-section contains 15,372 players and 380 recorded draftees. The 1–2 SD band falls from 3,342 players/291 draftees to **2,223/176 (7.9%)**, removing 1,119/115. The 2–3 SD band falls from 733/135 to **474/74 (15.6%)**, removing 259/61. These are nested subsets of the baseline, not replacement rows with different outcomes.
+
+**What stayed fixed:** Exact eight equal-width peer boundaries, range −0.6140188 to 0.6446750, and 0–50% y scale; own-performance bands and within-season PPM scores; original eligibility rules (>10 recorded team-season games, ≥20 total player-team-season minutes, all eligible colleges); saved full-roster LOO teammate scores; original peer winsorization limits; frozen ever-drafted labels; pointwise 95% Wilson uncertainty without clustering adjustment. No new clipping, outcome extension, or model fit was introduced.
+
+**Why the saved scores and final rows can be retained:** Own performance was standardized separately within each season. Removing 2009–2013 therefore does not remove anyone from the 2014–2021 season-specific standardization populations. Verified mean zero/sample SD one in each retained season, matched retained final records to the later-season all-player-season cache, and confirmed their chosen season is the latest available and their team has maximum minutes in that season. Each retained player's peer score, own score, outcome, and eight-bin membership matches the baseline. This is a fixed-measure window sensitivity. A fresh run that re-estimated pooled winsorization cutoffs could differ; we deliberately held those cutoffs fixed to isolate the window change.
+
+**Later 1–2 SD counts, drafted/players:** 6/139, 20/255, 32/435, 37/532, 41/413, 18/236, 16/156, 6/57. Rates: 4.3%, 7.8%, 7.4%, 7.0%, 9.9%, 7.6%, 10.3%, 10.5%.
+
+**Later 2–3 SD counts, drafted/players:** 7/32, 5/60, 12/94, 19/103, 17/102, 10/47, 3/20, 1/16. Rates: 21.9%, 8.3%, 12.8%, 18.4%, 16.7%, 21.3%, 15.0%, 6.25% (plotted as 6.2% by the standard rounding formatter).
+
+**What changed and what we learned:**
+- The lower band still ends nearly level: 10.3% and 10.5%, versus 13.6% and 14.0% in the original window. Its overall draft rate decreases from 8.7% to 7.9%.
+- The upper band still has a visible high-peer-tail decline: 21.3% → 15.0% → 6.25%, versus 23.7% → 23.3% → 8.0% previously. However, its final two cells shrink from 43 and 25 players to 20 and 16. Their later-window intervals are approximately 5.2–36.0% and 1.1–28.3%. The final rate rests on a single draftee.
+- The higher band's first bar is 21.9% (7/32), approximately as high as bin 6. Thus the complete curve is irregular, not a clean inverted U. The visible terminal decline should not be used to describe the entire relationship as a settled shape.
+- More complete source coverage per year does not mean more observations in a restricted sample. Removing five years costs observations and draft outcomes. It also changes the cohort/era mixture; changes in rates cannot be attributed solely to data quality.
+- Both own-band definitions remain exploratory. The run neither identifies the most peer-sensitive band nor establishes a causal effect. Neither wider nor later window is automatically promoted to the manuscript standard.
+
+**Verification and files:** All retained identities, scores, outcomes, and peer-bin assignments were checked; full counts and source/cache fingerprints were verified; the figure was inspected; earlier artifacts remain unchanged. [PNG](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/bands_1_2_vs_2_3_2014_2021_EW8.png), [SVG](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/bands_1_2_vs_2_3_2014_2021_EW8.svg), [counts/intervals](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/bands_1_2_vs_2_3_2014_2021_EW8_counts.csv), [membership](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/bands_1_2_vs_2_3_2014_2021_EW8_membership.csv.gz), [window comparison and exclusions by bin](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/bands_1_2_vs_2_3_2014_2021_EW8_window_comparison.csv), [provenance](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/bands_1_2_vs_2_3_2014_2021_EW8_provenance.json), [reproduction](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/build_band_comparison_2014_2021_EW8.py), and [preserved 2009–2021 EW8](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/bands_1_2_vs_2_3_EW8.png).
+
+**Return point:** The authorized later-window comparison is complete. Review it alongside the baseline; no manuscript, canonical setting, or draft lookup was changed.
+
+### 10 December 2026 — SCOUT extension memo received during the coverage check
+
+Charles supplied [SCOUT's draft-extension investigation](../re_entry/SCOUT_and_COMPASS/20261210_SCOUT_draft_register_extension_through_2025.md). NVECTOR read it while completing the separate 2014–2021 comparison. Its proposed separate extension files and preservation of the historical outputs are useful. No extension was ingested or independently verified in this turn.
+
+**Items that remain open before implementation:**
+- The memo's source-review table discusses other Kaggle publishers, but does not directly establish the update status of **Matt OP's NBA Draft Basketball Player Data 1989–2021**, our confirmed original source. That original-publisher check remains unanswered.
+- The year-by-year 2024/2025 selection counts are not settled consistently in the memo. They are planning claims, not verified ingestion targets here; official actual-selection counts must settle the row accounting.
+- The suggested manuscript sentence saying the 2009–2021 window “avoids that right edge” is too strong. If outcome labels also stop in 2021, retained players who were drafted later can still have incomplete follow-up. Expanding outcome observation through 2025 for a fixed earlier college cohort is distinct from also extending college seasons through 2025. Neither change is authorized or implemented by this comparison.
+- The roughly 9,800 players observed in 2025 are not automatically 9,800 unresolved cases; that requires separating known selections, remaining eligibility and follow-up status. Absence from a finite register establishes no recorded draft by its endpoint, not lifetime nonselection.
+
+**Consequence for our current figures:** Their outcomes remain the frozen recorded-draft labels through 2021. The new source investigation flags an outcome-coverage question to audit separately; it does not silently relabel or replace any figure. No message was sent to SCOUT and no manuscript wording was changed.
+
+
+### 10 December 2026 — intermediate own-performance band, 1.5–2.5 SD, with EW12
+
+**Question:** Charles asked what own PPM z = 1.5–2.5 might reveal in the original 2009–2021 window, requested a guess before running anything, and then authorized a plot with twelve equal-width peer bins.
+
+**Prediction recorded before seeing the result:** NVECTOR expected a generally rising peer relationship followed by a smaller/less abrupt tail decline than in z = 2–3; a roughly flat upper end was also considered plausible. This was a qualitative conjecture based on the earlier displays, not a fitted or independently evaluated model prediction. The already known expected band totals were 1,752 players and 223 draftees (12.7%).
+
+![Own PPM 1.5–2.5 SD across twelve equal-width peer intervals](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/band_1p5_2p5_2009_2021_EW12.png)
+
+**What changed:** Selected 1.5 ≤ own PPM z < 2.5 (there are no observations exactly at either endpoint) and used twelve equal-width intervals over the same peer-score range, −0.6140188 to 0.6446750. Each peer interval spans 0.1048912. Relative to the immediately preceding run, the season window returns to 2009–2021. Relative to the original broad-window comparisons, both the focal performance band and peer-bin count change. This is not a one-factor comparison isolating the effect of the band boundary.
+
+**Held fixed:** Canonical final eligible observed player-season construction; all eligible colleges; >10 recorded team-season games; ≥20 total player-team-season minutes; original within-season PPM standardization and unaltered own scores; saved full-roster leave-one-out peer scores; original peer winsorization and axis endpoints; frozen recorded-draft labels through 2021; pointwise 95% Wilson intervals without clustering adjustment; and the 0–50% y scale. Every selected player is inside the peer range; no missing/outside observations or empty bins. Earlier 8-, 10-, 16-bin and later-window artifacts were verified unchanged.
+
+**Exact counts, drafted/players, low to high peer environment:** 5/84, 9/88, 17/180, 18/211, 30/263, 34/249, 36/229, 25/161, 20/127, 16/88, 9/49, 4/23.
+
+**Rates:** 6.0%, 10.2%, 9.4%, 8.5%, 11.4%, 13.7%, 15.7%, 15.5%, 15.7%, 18.2%, 18.4%, 17.4%.
+
+**What we observed:** The plot rises broadly, with early fluctuations, and finishes nearly level. Its final three rates are 18.2%, 18.4%, and 17.4%, rather than a pronounced terminal drop. Their 95% intervals are approximately 11.5–27.5%, 10.0–31.4%, and 7.0–37.1%. The final bar still has only 23 players and four draftees, and is hatched. Having more players in the full band does not ensure a large extreme-peer cell.
+
+**Interpretation and comparison with the guess:** The observed broad rise and nearly flat upper end fit one of the stated qualitative expectations. That is descriptive agreement, not validation of a predictive model. This view does not display the sharp high-peer-tail decline seen in some 2–3 SD views, but it cannot establish that including players above 2.5 SD caused the earlier decline: peer-bin boundaries also differ, and both settings reuse overlapping data. Nor does a flat tail prove the absence of congestion or other peer mechanisms.
+
+**Remaining own-performance variation:** Mean own score ranges from about 1.843 to 1.975 across bins. The final three means are 1.843, 1.860, and 1.975. Thus the far-right cell contains somewhat higher own measured performance, even within this fixed-width band; it is not an exact same-performance comparison. The retained outcome-coverage limitation also remains: labels describe recorded selections through 2021, not fully observed lifetime selection for every player.
+
+**Validation and files:** Verified 1,752 unique players and 223 positive outcomes; matched every selected identity, own score, peer score, minutes, and outcome to the preserved earlier memberships; checked source/cache fingerprints and complete bin accounting; inspected the figure; and verified preservation of earlier outputs. [PNG](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/band_1p5_2p5_2009_2021_EW12.png), [SVG](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/band_1p5_2p5_2009_2021_EW12.svg), [counts, edges, intervals, and own-score summaries](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/band_1p5_2p5_2009_2021_EW12_counts.csv), [membership](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/band_1p5_2p5_2009_2021_EW12_membership.csv.gz), [provenance including prior guess](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/band_1p5_2p5_2009_2021_EW12_provenance.json), and [reproduction script](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/build_band_1p5_2p5_EW12.py).
+
+**Return point:** The requested EW12 intermediate-band check is complete and preserved as exploratory evidence. No band, bin count, or window was locked; no manuscript change, formal shape test, fitted threshold, or cross-domain change was made.
+
+
+### 10 December 2026 — review of delivered draft-extension products A and B
+
+**Trigger:** Charles supplied SCOUT's screenshot pointing to `5-Manuscript/03_Data_and_Empirics/notes/20261210_NVECTOR_epoch_9_25_exploratory.md`. NVECTOR read that note and its linked matching audit, then checked the saved memberships, addendum, proposed lookup and censor-flag implementation. No plots or outcome labels were changed.
+
+**Product A, count checks passed:** The frozen membership still has 22,795 unique players and 615 positive labels. The slim addendum has 73 unique IDs, all found in that membership and all previously labeled zero. Their retained season is 2021. Unioning those IDs with existing positives yields 688. This verifies membership and outcome accounting; it is not an independent person-by-person audit of all accepted links.
+
+**Product B, count checks passed:** The expanded membership has 28,355 unique players, 795 positive labels and 6,056 flagged records. The flag exactly equals `season >= 2024 AND Y_draft == 0`: 1,595 rows in 2024 and 4,461 in 2025. The code does not establish that these individuals are still eligible, nor that every earlier zero has complete lifetime follow-up.
+
+**Important interpretation correction:** Do not label that flag as verified “still eligible.” It is a recent-season/nonselection rule that marks possible incomplete follow-up. Dropping those rows while retaining the 43 and 46 observed positives in the same years makes sample inclusion depend on the outcome. Resulting draft rates would be inflated relative to the full retained cohort and would answer a different, selected-sample question. This is not a neutral repair for censoring. Defensible alternatives require an explicitly specified outcome horizon/cohort rule applied independently of observed selection, or a suitable time-to-event analysis; neither was implemented here.
+
+**Recommended next empirical step:** Product A permits the intended controlled outcome-coverage comparison: hold people, performance, peers and bins fixed, and compare recorded selections through 2021 versus through 2025. Product B remains a separate population expansion with a separate follow-up decision. The handoff's designation of B as the default does not itself change this branch's approved baseline or authorize a new outcome definition.
+
+**Small documentation discrepancy:** The matching memo lists Bub/Carlton Carrington as an example of a newly positive player in the frozen cohort. His ID 4845374 is in the proposed extended lookup but absent from both the actual frozen membership and the 73-row slim addendum. Thus that example is incorrect for Product A; it does not contradict the verified 73/688 accounting. The source memo was left unchanged.
+
+**Evidence:** [Operating handoff](../../5-Manuscript/03_Data_and_Empirics/notes/20261210_NVECTOR_epoch_9_25_exploratory.md), [matching audit](../../5-Manuscript/03_Data_and_Empirics/notes/20261210_SCOUT_draft_link_2022_2025.md), `datasets/mbb/draft_extension_2022_2025/cohort_2009_2021_new_positives_through_2025_slim.csv`, `datasets/mbb/draft_extension_2022_2025/PASS_A_membership_q16_allt_min20_mg10_9_25_last_ps.csv.gz`, and `sports/scripts/pass_a_empirical_bundle.py::_attach_censor_flag`. No messages were sent to SCOUT, manuscript edits made, or new plot runs performed.
+
+
+### 11 December 2026 — Product A: later draft follow-up on the frozen college cohort
+
+**Question and reason:** Does extending recorded draft outcomes through 2025 change our existing band-of-excellence plots? Charles authorized starting with Product A, which holds the college cohort fixed, and then requested rerunning the 2–3 SD plots. This addresses incomplete draft follow-up separately from expanding the college-season window.
+
+**Held fixed:** College seasons 2009–2021, the frozen final-eligible-season row for each player, own PPM scores, saved leave-one-out teammate scores and their original winsorization, eligibility filters, band membership and each display's original bin assignments. Later college seasons are not added. The retained row remains the final eligible season within the original window; it need not be the player's eventual final college season.
+
+**Changed:** Only the recorded draft outcome cutoff: through 2021 versus through 2025. In the full 22,795-player cohort, 615 recorded selections become 688 (+73). The labels use SCOUT's proposed extended lookup. Membership and count accounting were independently checked here; accepted person-level links were not independently re-audited. Zero means no recorded selection through the specified cutoff, not lifetime nonselection. No outcome-dependent exclusions were made.
+
+#### First comparison: 1.5–2.5 SD, 12 equal-width bins
+
+The same 1,752 players contain 223 recorded selections through 2021 and 229 through 2025 (12.7% to 13.1%). Six added selections fall in peer bins 2, 3, 5, 6 and 7, with two in bin 6. Bins 8–12 are unchanged. The final three rates remain 18.2%, 18.4% and 17.4%. Later draft follow-up therefore does not change the upper-tail pattern in this view.
+
+![Same 1,752 players, later outcomes only](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/product_A_1p5_2p5_EW12.png)
+
+[Counts and intervals](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/product_A_1p5_2p5_EW12_counts.csv) · [Provenance](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/product_A_1p5_2p5_EW12_provenance.json).
+
+#### Requested follow-up: 2–3 SD, all six existing binning choices
+
+**Result:** The same 733 players contain **135 selections through 2021 and 136 through 2025 (18.4% to 18.6%)**. Only one new positive falls in this band: Zach Edey, whose retained 2021 own PPM score is 2.229 SD and whose recorded draft year is 2024. His saved peer score is −0.1109.
+
+**Views rebuilt:** 8, 10 and 16 equal-width bins; 8 and 16 quantile bins; and the original 11 fixed intervals (four wider lower intervals plus seven finer upper intervals). Every view shows the old outcome cutoff beside the new one, with player counts, draft counts, added selections and pointwise 95% Wilson intervals. The old bin counts and rates were reproduced before changing outcomes. Display axes are matched across all new views at 0–55%, allowing room for the highest interval and its label; this is a presentation change from the 0–50% scale in some earlier figures.
+
+**Where the one change appears:** Bin 4 in EW8, EW10, Q8 and the original fixed intervals; bin 7 in EW16; bin 8 in Q16. All other bins, including every high-peer-tail bin, are unchanged.
+
+**What we learned:**
+- The EW8 tail remains 23.7% (18/76), 23.3% (10/43), then 8.0% (2/25).
+- The EW10 final two bins remain 30.8% (8/26) then 9.1% (2/22).
+- The EW16 final four bins remain 23.1% (6/26), 23.5% (4/17), 10.0% (1/10), then 6.7% (1/15).
+- Quantile views retain their earlier, less pronounced tail pattern. Q8 ends at 23.1% (21/91) then 19.6% (18/92); Q16 ends with two 19.6% bins (9/46 each).
+- Extending draft follow-up does not explain away or strengthen the tail decline in this fixed 2–3 SD group. Its appearance still depends on binning, and the equal-width tail has few observations and wide intervals.
+- This is an exploratory descriptive association among players in a performance band, not exact matching on own performance, an identified causal effect, or an estimated optimal band/threshold.
+
+![Eight equal-width bins, original versus extended outcomes](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/product_A_z2_3_EW8.png)
+
+**Other side-by-side figures:**
+- [10 equal-width bins](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/product_A_z2_3_EW10.png)
+- [16 equal-width bins](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/product_A_z2_3_EW16.png)
+- [8 quantile bins](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/product_A_z2_3_Q8.png)
+- [16 quantile bins](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/product_A_z2_3_Q16.png)
+- [Original fixed intervals](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/product_A_z2_3_Fixed11.png)
+- [All three equal-width comparisons together](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/product_A_z2_3_equal_width_comparison.png)
+
+**Audit trail:** [All bin counts and intervals](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/product_A_z2_3_counts.csv), [733-player membership with original and extended outcomes and each bin assignment](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/product_A_z2_3_membership.csv.gz), [one newly recorded selection](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/product_A_z2_3_new_selections.csv), [source fingerprints and preservation checks](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/product_A_z2_3_provenance.json), and [reproduction](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/build_product_A_z2_3.py). SVG versions accompany the PNGs. Intervals do not adjust for shared teammates.
+
+**Return point:** Both outcome-only checks are complete. All earlier plots, canonical data, live lookup and manuscript remain unchanged. Product B (expanded college seasons through 2025) is a separate analysis and was not used in these figures. This does not rerun the separate 2014–2021 restricted-window comparison. No new band or bin setting is locked.
+
+
+### 11 December 2026 — Product B: expanded 2009–2025 college sample, 2–3 SD
+
+**Charles's question:** “Now let's try the 2–3 SD plots with the expanded 2009–2025 college sample. Keep these versions and document the comparison in our branch record, including how we're handling players with incomplete draft follow-up.”
+
+**Why we tried it:** Product A isolated later draft outcomes for the original college records. Product B asks what the plots look like after adding college seasons through 2025 and choosing each player's final eligible observed season within that expanded window. This can change a returning player's score, teammates and performance-band membership; it is not simply adding outcomes or appending new people to the old 733.
+
+#### Inputs and sample
+
+We used SCOUT's saved expanded membership, `datasets/mbb/draft_extension_2022_2025/PASS_A_membership_q16_allt_min20_mg10_9_25_last_ps.csv.gz`, and checked its labels against the proposed through-2025 lookup. Full expanded cross-section: **28,355 unique players, 795 recorded selections through 2025**. Eligibility remains all eligible colleges, more than ten recorded team games and at least 20 total player–team–season minutes, with one final eligible observed season per player.
+
+The **2 ≤ own within-season PPM z < 3** band contains **918 players and 162 recorded draftees (17.6%)**, versus **733 and 136 (18.6%)** in Product A with the same outcome endpoint. Own and leave-one-out peer scores are taken from their respective saved memberships. Source peer winsorization at the 1st–99th percentiles is retained; this rerun adds no clipping or rescaling.
+
+Of the original 733 band members, **681 remain in the expanded band and 52 leave it**. All 52 have a later retained college season in the expanded file. There are **237 members of the expanded band who were not in the original band**; this is not a count of 237 newly observed people. Fourteen of the 681 common members also have a later retained season. The expanded band therefore reflects revised final-season records and band membership as well as broader coverage.
+
+#### How incomplete draft follow-up is handled
+
+**Main plots retain all 918 players.** The outcome is explicitly “recorded NBA selection through 2025.” It is not a measure of lifetime selection probability.
+
+We checked that the source field `draft_followup_censored` equals exactly **last observed season ≥2024 AND Y=0**. It flags **6,056 players in the full expanded cross-section**, of whom **143 are in this performance band (15.6% of 918)**. In the band, the 2024 cohort contains 54 players: 7 drafted and 47 flagged. The 2025 cohort contains 105: 9 drafted and 96 flagged.
+
+We show this count in every bin as **“Recent Y=0.”** These are possible incomplete-follow-up cases, not verified still-eligible players or known individual censoring dates. The flag's absence does not establish lifetime outcome completeness for earlier players. All 756 zeros in the expanded band mean only no recorded selection through 2025: 143 are flagged recent cases and 613 are other zeros.
+
+**We did not drop just the 143 flagged non-draftees.** That would remove recent negative outcomes while retaining recent positive outcomes, inflating the observed rate mechanically. The source handoff's suggested “observed-only” exclusion was not used.
+
+**Separate sensitivity:** Retain only expanded-sample players whose final observed college season is **2023 or earlier**, applying the rule regardless of draft outcome. This removes **159 players, including 16 recorded draftees**, and leaves **759 players with 146 selections (19.2%)**. Saved scores and the full expanded sample's bin boundaries remain fixed. We generated this sensitivity for EW8, EW10 and EW16. It is a calendar-cohort sensitivity, not a survival model, a fixed follow-up-horizon estimate, or proof that all retained outcomes are resolved. We did not reconstruct an earlier season for the removed players.
+
+#### What was held fixed, and what changed in the display
+
+- Both comparison panels use draft outcomes through 2025. The main comparison therefore concerns expanding college coverage, not another extension of the outcome cutoff.
+- We rebuilt EW8, EW10, EW16, Q8, Q16 and the original four-wide-plus-seven-finer interval view.
+- For equal-width comparisons, **both samples use the same boundaries** over their combined peer-score range, −0.6140188 to 0.6491349 (full-precision boundaries are saved in provenance). To include the expanded range, the earlier sample was rebinned for these new comparison figures only: 10 original members change bins in EW8, 6 in EW10 and 23 in EW16. Thus the earlier panel can differ slightly from the preserved Product A figure. No old figure or count file was replaced.
+- Quantile boundaries are calculated separately within each cohort. Equal bin numbers compare relative positions within the peer distribution, not identical score intervals.
+- The original fixed-interval view keeps its internal cutoffs and expands its outer endpoint to cover the expanded range. No original member changes its fixed-interval bin.
+- All new panels use a common 0–60% axis to accommodate the intervals and labels. Bars show observed proportions, dashed lines the band-wide proportion, and hatching marks bins with fewer than 30 players. Pointwise 95% Wilson intervals do not correct for teammate clustering or incomplete follow-up.
+
+#### What we found
+
+**EW8:** The expanded final two bins are **26.1% (12/46)** and **6.9% (2/29)**. The final bin includes nine flagged recent non-draftees. In the earlier-final-season sensitivity, the corresponding rates are **26.3% (10/38)** and **10.0% (2/20)**. Thus removing the recent cohorts independently of outcome reduces the apparent drop somewhat but does not remove it. The final-bin intervals are wide: approximately 1.9–22.0% in the full expanded sample and 2.8–30.1% in the sensitivity.
+
+**EW10:** The expanded final two bins are **30.3% (10/33)** and **8.0% (2/25)**.
+
+**EW16:** The expanded final four bins are **28.0% (7/25), 23.8% (5/21), 9.1% (1/11), and 5.6% (1/18)**. The final two rates again rest on a single draftee each.
+
+**Quantile views:** The expanded Q8 final two bins are **19.1% (22/115)** and **20.0% (23/115)**; there is no terminal drop there. Q16 ends at **19.3% (11/57)** and **20.7% (12/58)**. The sharp equal-width tail decline is therefore not a binning-independent description of the expanded distribution.
+
+**Interpretation:** Expanding college coverage leaves a visible sparse-tail decline in the equal-width views, while the quantile views do not show a corresponding terminal decline. The recent-cohort sensitivity shows the EW8 decline is not solely produced by the flagged 2024–2025 zeros, but it does not resolve the remaining follow-up, sample-composition or binning questions. This is descriptive evidence within a performance band, not an identified causal peer effect or a fitted band-of-excellence boundary.
+
+![Expanded sample, eight common equal-width intervals](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/product_B_z2_3_9_25_EW8.png)
+
+![Full expanded sample versus earlier final-season sensitivity](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/product_B_z2_3_9_25_EW8_followup_sensitivity.png)
+
+#### Figures and reproducibility
+
+- Main comparisons: [EW8](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/product_B_z2_3_9_25_EW8.png), [EW10](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/product_B_z2_3_9_25_EW10.png), [EW16](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/product_B_z2_3_9_25_EW16.png), [Q8](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/product_B_z2_3_9_25_Q8.png), [Q16](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/product_B_z2_3_9_25_Q16.png), [original fixed intervals](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/product_B_z2_3_9_25_Fixed11.png).
+- Earlier-final-season sensitivities: [EW8](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/product_B_z2_3_9_25_EW8_followup_sensitivity.png), [EW10](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/product_B_z2_3_9_25_EW10_followup_sensitivity.png), [EW16](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/product_B_z2_3_9_25_EW16_followup_sensitivity.png).
+- Evidence: [counts, intervals and follow-up flags by bin](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/product_B_z2_3_9_25_counts.csv), [membership](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/product_B_z2_3_9_25_membership.csv.gz), [band transitions](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/product_B_z2_3_9_25_band_transitions.csv), [follow-up by final season](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/product_B_z2_3_9_25_followup_by_season.csv), [provenance and preservation checks](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/product_B_z2_3_9_25_provenance.json), [reproduction](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/build_product_B_z2_3_9_25.py). SVG versions accompany the PNGs.
+
+**Verification:** Source totals, unique player identities, label agreement with the extended lookup, exact flag logic, complete bin counts and original-file preservation were checked. The plot layouts were inspected. This run checked outcome accounting, not the identities of all new draft matches independently.
+
+**Return point:** Expanded 2–3 SD comparisons and follow-up sensitivities are complete and exploratory. Original 2009–2021 figures, Product A results, canonical data, live lookup and manuscript remain unchanged. No preferred binning, new canonical sample or threshold has been locked.
+
+
+### 11 December 2026 — close reading of the expanded EW16 follow-up comparison
+
+**Question:** Charles asked to view the expanded 2–3 SD band with 16 equal-width bins alongside the version excluding players whose final observed college season was 2024 or 2025. This reviews the existing sensitivity; no new sample or binning experiment was introduced.
+
+**Comparison:** Left: all 918 players, 162 recorded selections (17.6%). Right: 759 players, 146 selections (19.2%), after removing all 159 recent-final-season players, including 16 draftees. Both use recorded selections through 2025, identical peer-bin boundaries, the same scores for retained players and the same 0–60% vertical scale. No players are removed merely because their outcome is zero.
+
+**The peak and three following bins (13–16):**
+- Full expanded sample: 28.0% (7/25), 23.8% (5/21), 9.1% (1/11), 5.6% (1/18).
+- Excluding 2024–2025 final seasons: 33.3% (7/21), 17.6% (3/17), 14.3% (1/7), 7.7% (1/13).
+
+Both displays peak at bin 13 and have three successively lower point estimates afterward. That is a visual feature of these EW16 bars, not a formal test of a population inverted U. The rest of each curve remains irregular.
+
+**Why the individual bars change:** Bin 13 loses four non-draftees and keeps its seven draftees, so its rate rises. Bin 14 loses four players, including two draftees, so its rate falls. Bins 15 and 16 lose four and five non-draftees respectively; each retains its single draftee, so both rates rise. These changes follow the common calendar-cohort rule, not outcome-based case selection.
+
+**What we learn:** The descending equal-width tail remains after removing all recent-final-season players, so its presence is not solely attributable to the recent zero labels. But exclusion leaves only seven and thirteen players in the final two bins, each with one selection. Their pointwise 95% Wilson intervals are approximately 2.6–51.3% and 1.4–33.3%. The peak's interval is approximately 17.2–54.6%. These are imprecise descriptive estimates, not evidence that this sensitivity establishes a reliable peak or causal peer effect. The expanded Q8 and Q16 views from the preceding entry still lack a terminal decline; this review does not supersede that binning sensitivity.
+
+**Follow-up interpretation:** Retained zeros still mean no recorded selection through 2025, not lifetime nonselection. Excluding the recent final seasons is a cohort sensitivity; it does not verify remaining eligibility, guarantee complete follow-up for earlier players, or adjust statistically for censoring. The displayed intervals do not account for follow-up differences or shared teammates.
+
+![Expanded EW16 versus excluding recent final seasons](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/product_B_z2_3_9_25_EW16_followup_review.png)
+
+**Presentation clarification:** This review copy uses the previously saved counts and intervals unchanged. Its footer now correctly says retained players keep their scores and bins. The earlier sensitivity figure inherited a “baseline rebinned” footer from the Product A/B comparison; that phrase does not apply to the full-B versus restricted-B comparison. Only the title/footer presentation was clarified. The earlier PNG and counts were checked unchanged and preserved.
+
+[Review PNG](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/product_B_z2_3_9_25_EW16_followup_review.png) · [SVG](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/product_B_z2_3_9_25_EW16_followup_review.svg) · [Saved bin counts and intervals](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/product_B_z2_3_9_25_counts.csv).
+
+**Return point:** Requested comparison shown and documented. All prior versions remain available; no manuscript, canonical sample, band definition, or follow-up standard was changed.
+
+
+### 11 December 2026 — four disjoint half-SD performance bands on one peer-environment plot
+
+**Question:** Charles recalled the earlier colored overlays and requested 0.5-SD own-performance intervals starting at 1.5 and extending through 3.5, displayed together. The purpose is to see whether the peer-environment relationship differs across narrower, nonoverlapping own-performance ranges.
+
+**Design:** Four colored series: 1.5 ≤ z < 2.0, 2.0 ≤ z < 2.5, 2.5 ≤ z < 3.0, and 3.0 ≤ z ≤ 3.5, using within-season PPM z. Boundary values enter the higher band, with 3.5 included in the final band. Each player appears in exactly one band. No top-7% restriction is added.
+
+The horizontal axis retains exactly the 16 equal-width leave-one-out teammate-score intervals used in the preceding expanded-sample comparison. Left: the full 2009–2025 final-eligible-season sample. Right: remove all players whose final observed season is 2024 or 2025, regardless of outcome. Both use recorded NBA draft selections through 2025. Retained scores and bin memberships are unchanged.
+
+**Band counts (drafted / players):**
+- 1.5–<2.0 SD: full 169/1,499 (11.3%); earlier final seasons 148/1,224 (12.1%).
+- 2.0–<2.5 SD: full 116/657 (17.7%); earlier 104/543 (19.2%).
+- 2.5–<3.0 SD: full 46/261 (17.6%); earlier 42/216 (19.4%).
+- 3.0–3.5 SD: full 20/79 (25.3%); earlier 19/71 (26.8%).
+
+The four bands together contain 2,496 players and 351 recorded draftees. The sensitivity contains 2,054 players and 313 draftees, removing 442 players including 38 draftees. The 404 removed zeros are the source's recent-season flag within these bands. The rule is applied to positive and zero outcomes alike.
+
+**Display:** Colors identify bands; distinct marker shapes provide a second identifier. The lines connect observed bin proportions for visual guidance, not fitted or smoothed curves. Pointwise 95% Wilson intervals are shown in the matching color. Hollow markers denote fewer than ten players. Empty bins remain gaps, not zero rates. Counts beneath each panel show drafted/players for every band and bin. Small horizontal offsets separate overlapping error bars without changing bin assignments.
+
+The vertical scale now reaches 100% because one highest-band cell actually contains one draftee out of one player. That value was neither clipped nor omitted. This scale change is required to display this particular overlay's full observed range and differs from the earlier aggregate 2–3 SD plots.
+
+**What we learn from this view:**
+- The large 1.5–2.0 SD group has substantially more support across peer bins and lower overall recorded selection rates than the higher bands.
+- Splitting the prior 2–3 SD group reveals how little information supports some upper-tail cells. In the full sample, the 2.0–2.5 band ends at 25.0% (5/20), 18.2% (2/11), 11.1% (1/9) and 10.0% (1/10). The 2.5–3.0 band ends at 40.0% (2/5), 30.0% (3/10), 0% (0/2) and 0% (0/8). Those zeros describe observed selections through 2025; they are not evidence of zero underlying selection probability.
+- The purple 3.0–3.5 SD series is especially sparse: one empty bin and 13 nonempty bins with fewer than ten players in each panel. Its full-sample final four bins are 2/3, no players, 1/1, and 0/2. Its sharp spikes and drops cannot establish a stable superstar curve.
+- Narrower own-performance bands improve descriptive separation but cost precision. The overlay does not identify which band is most susceptible to peer effects, establish causal effects, or estimate a band-of-excellence boundary. The earlier quantile sensitivity remains part of the record.
+
+**Follow-up:** Zero still means no recorded selection through the 2025 draft. The earlier-final-season view is a cohort sensitivity, not verified complete lifetime follow-up or a censoring-adjusted estimate. Wilson intervals do not adjust for shared teammates or unequal follow-up.
+
+![Four colored half-SD bands across fixed peer bins](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/product_B_half_SD_1p5_3p5_9_25_EW16_overlay.png)
+
+**Files:** [PNG](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/product_B_half_SD_1p5_3p5_9_25_EW16_overlay.png), [SVG](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/product_B_half_SD_1p5_3p5_9_25_EW16_overlay.svg), [all bin counts and intervals](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/product_B_half_SD_1p5_3p5_9_25_EW16_counts.csv), [band summaries](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/product_B_half_SD_1p5_3p5_9_25_EW16_summary.csv), [membership](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/product_B_half_SD_1p5_3p5_9_25_EW16_membership.csv.gz), [provenance](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/product_B_half_SD_1p5_3p5_9_25_EW16_provenance.json), and [reproduction](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/build_product_B_half_SD_overlay.py).
+
+**Validation:** Checked unique identities, mutually exclusive band membership, complete bin accounting and identical peer boundaries. Summing the two middle bands reproduces every preceding 2–3 SD bin's player, draft and recent-zero counts for both panels. Inspected the overlay and verified that earlier artifacts and the source membership remain unchanged.
+
+**Return point:** The requested four-band overlay is complete and exploratory. Every earlier plot remains available. No manuscript, canonical sample, preferred band, fitted model or default bin count was changed.
+
+
+### 11 December 2026 — four-band overlay sensitivity: 12, 10 and 8 equal-width bins
+
+**Question:** Keep the same four disjoint own-performance bands and compare 12, 10 and 8 equal-width peer-environment bins with the preserved 16-bin overlay.
+
+**Only change:** The number and resulting boundaries of equal-width peer bins. The horizontal range stays fixed at the EW16 endpoints; each version uses common boundaries across all four bands and both panels. Player identities, final seasons, own scores, LOO peer scores, outcomes, band definitions, inherited winsorization, colors, counts and pointwise 95% Wilson intervals remain unchanged. All versions retain the same 0–100% vertical scale for comparison. Lines connect observed proportions; they are not fitted curves. Hollow markers indicate fewer than ten players.
+
+**Unchanged samples:** Full 2009–2025: 2,496 players / 351 recorded draftees across the four bands. Excluding all 2024–2025 final-season players: 2,054 / 313. The exclusion applies regardless of outcome and removes 442 players including 38 draftees. Zero means no recorded selection through 2025. Excluding recent final seasons does not guarantee complete follow-up and is not a censoring adjustment.
+
+**What we learned:**
+- Coarser bins reduce some fluctuations and increase cell counts, at the cost of combining neighboring peer environments. These are alternative summaries of the same observations, not independent replications.
+- The orange 2.0–2.5 SD band's endpoint is sensitive to the boundaries. With 12 bins, the full-sample final pair rises from 1/12 (8.3%) to 2/14 (14.3%); with 10 bins it falls from 6/21 (28.6%) to 2/16 (12.5%); with 8 bins it falls from 7/31 (22.6%) to 2/19 (10.5%). The earlier-season panel also rises at the endpoint with 12 bins and falls with 10 or 8. A claim of a stable final-bin decline would therefore overstate this evidence.
+- The green 2.5–3.0 SD band ends with zero recorded selections in all three versions: full denominators 9, 9 and 10; earlier-season denominators 7, 7 and 7. This persists under these equal-width choices but remains a small-sample observation with wide uncertainty, not zero underlying draft probability.
+- Purple 3.0–3.5 SD remains sparse. With 12 and 10 bins its penultimate cell is 1/1 and its final cell is 0/2 in both panels. Eight bins combines the tail into 2/3 and 1/3. The apparent 100% spike disappears simply by regrouping the same players. Even at eight bins, five of its eight cells have fewer than ten players.
+- Blue 1.5–2.0 SD is better supported. At eight bins the earlier-season final pair is effectively flat: 16/91 (17.6%) and 4/23 (17.4%). This should not be described as a pronounced tail downturn.
+- We have not selected a preferred bin count or a band-of-excellence boundary. All prior equal-width and quantile sensitivities remain relevant; this exploration is descriptive.
+
+**12 equal-width bins**
+
+![Four performance bands, 12 equal-width peer bins](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/product_B_half_SD_1p5_3p5_9_25_EW12_overlay.png)
+
+[PNG](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/product_B_half_SD_1p5_3p5_9_25_EW12_overlay.png) · [SVG](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/product_B_half_SD_1p5_3p5_9_25_EW12_overlay.svg) · [counts and intervals](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/product_B_half_SD_1p5_3p5_9_25_EW12_counts.csv) · [band summaries](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/product_B_half_SD_1p5_3p5_9_25_EW12_summary.csv) · [membership](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/product_B_half_SD_1p5_3p5_9_25_EW12_membership.csv.gz) · [provenance](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/product_B_half_SD_1p5_3p5_9_25_EW12_provenance.json)
+
+**10 equal-width bins**
+
+![Four performance bands, 10 equal-width peer bins](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/product_B_half_SD_1p5_3p5_9_25_EW10_overlay.png)
+
+[PNG](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/product_B_half_SD_1p5_3p5_9_25_EW10_overlay.png) · [SVG](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/product_B_half_SD_1p5_3p5_9_25_EW10_overlay.svg) · [counts and intervals](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/product_B_half_SD_1p5_3p5_9_25_EW10_counts.csv) · [band summaries](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/product_B_half_SD_1p5_3p5_9_25_EW10_summary.csv) · [membership](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/product_B_half_SD_1p5_3p5_9_25_EW10_membership.csv.gz) · [provenance](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/product_B_half_SD_1p5_3p5_9_25_EW10_provenance.json)
+
+**8 equal-width bins**
+
+![Four performance bands, 8 equal-width peer bins](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/product_B_half_SD_1p5_3p5_9_25_EW8_overlay.png)
+
+[PNG](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/product_B_half_SD_1p5_3p5_9_25_EW8_overlay.png) · [SVG](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/product_B_half_SD_1p5_3p5_9_25_EW8_overlay.svg) · [counts and intervals](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/product_B_half_SD_1p5_3p5_9_25_EW8_counts.csv) · [band summaries](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/product_B_half_SD_1p5_3p5_9_25_EW8_summary.csv) · [membership](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/product_B_half_SD_1p5_3p5_9_25_EW8_membership.csv.gz) · [provenance](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/product_B_half_SD_1p5_3p5_9_25_EW8_provenance.json)
+
+**Validation:** All three figures visually inspected. Player identities, scores and outcomes checked against preserved EW16 membership. Bin counts account for every band member. Combined middle-band counts reproduce the preceding 2–3 SD EW8/EW10 results. Source and previous artifact hashes remain unchanged. Reproduce with [the parameterized builder](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/build_product_B_half_SD_bin_sensitivity.py), using --bins 12, 10 or 8.
+
+**Return point:** Requested bin comparison complete. EW16 and every earlier version remain intact. No manuscript edits or canonical-setting changes.
+
+
+### 11 December 2026 — three-band EW8 and EW16 views with a tighter vertical scale
+
+**Question and reason:** Charles asked to preserve the four-band plots, omit the purple 3.0–3.5 SD series, and enlarge the remaining curves visually. Purple's sparse 100% cell had required a 0–100% scale that compressed the three lower bands.
+
+**What changed:** New EW8 and EW16 presentation variants show only blue 1.5–<2.0, orange 2.0–<2.5 and green 2.5–<3.0 SD. Both use 0–60% vertically, covering all observed proportions. Upper confidence limits exceeding 60% are marked by upward arrows (one in EW8, four in EW16); full untruncated limits are retained in the count tables. Hollow markers still identify cells with fewer than ten players; empty cells remain gaps.
+
+**What stayed fixed:** The original count tables supply the curves directly. No rebinning, score standardization, winsorization, outcome update or peer recomputation was performed. Omitting purple as a focal-player series does not remove those players from the teammate environments used to calculate other players' saved LOO scores. Their contributions remain wherever included in the original peer construction. All four-band originals remain intact.
+
+**Displayed population:** The three bands contain 2,417 players / 331 recorded draftees in the full 2009–2025 sample, and 1,983 / 294 after excluding 2024–2025 final observed seasons. These totals are smaller solely because purple is not displayed.
+
+**Why retain the right-hand panel?** Charles asked again what this exclusion does. The full sample codes no recorded draft selection through 2025 as zero; a recent player could be drafted later. The right panel removes all players whose final observed season is 2024 or 2025, including already-drafted players. Removing only zeros would mechanically raise the rates. This checks whether the shape depends on recent cohorts with shorter follow-up. It is not a fixed-follow-up analysis, a censoring adjustment, or proof that all earlier outcomes are settled; the two panels also differ in cohort composition. For these three bands the exclusion removes 434 players, including 37 recorded draftees and 397 zeros.
+
+**What this view makes easier to see:** EW8 gives a smoother view of the better-supported blue band and the orange/green terminal declines. The earlier-season blue endpoint is essentially flat (16/91 versus 4/23). EW16 exposes more within-range variation and sparse green tail cells; the earlier-season green peak is 2/4 (50%), followed by 1/6, an empty bin, and 0/7. The gap must not be read as a zero. Greater visual separation comes from the tighter axis, not stronger statistical evidence. Uncertainty remains wide in the upper tail. No preferred bin count, causal interpretation or band-of-excellence boundary is established.
+
+**8 equal-width bins, three bands**
+
+![Three bands with 8 peer bins](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/product_B_three_half_SD_1p5_3_9_25_EW8_overlay.png)
+
+[PNG](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/product_B_three_half_SD_1p5_3_9_25_EW8_overlay.png) · [SVG](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/product_B_three_half_SD_1p5_3_9_25_EW8_overlay.svg) · [counts and full intervals](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/product_B_three_half_SD_1p5_3_9_25_EW8_counts.csv) · [membership](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/product_B_three_half_SD_1p5_3_9_25_EW8_membership.csv.gz) · [provenance](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/product_B_three_half_SD_1p5_3_9_25_EW8_provenance.json)
+
+**16 equal-width bins, three bands**
+
+![Three bands with 16 peer bins](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/product_B_three_half_SD_1p5_3_9_25_EW16_overlay.png)
+
+[PNG](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/product_B_three_half_SD_1p5_3_9_25_EW16_overlay.png) · [SVG](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/product_B_three_half_SD_1p5_3_9_25_EW16_overlay.svg) · [counts and full intervals](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/product_B_three_half_SD_1p5_3_9_25_EW16_counts.csv) · [membership](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/product_B_three_half_SD_1p5_3_9_25_EW16_membership.csv.gz) · [provenance](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/product_B_three_half_SD_1p5_3_9_25_EW16_provenance.json)
+
+**Validation and return point:** Both images visually checked; every displayed count, rate and interval equals its corresponding original four-band value. Source and earlier artifact hashes verified unchanged. [Reproduction](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/build_product_B_three_band_views.py). Both requested views are complete; manuscript and canonical settings remain unchanged.
+
+
+### 11 December 2026 — add three-band EW10 and EW12 on the same 0–60% scale
+
+**Question:** Extend the three-band presentation to 10 and 12 equal-width bins, preserving all previous versions.
+
+**Design:** Display blue 1.5–<2.0, orange 2.0–<2.5 and green 2.5–<3.0 own-PPM SD bands. Purple is omitted only as a displayed focal-player series; teammate scores are not recomputed. Both new figures retain the shared 0–60% y-axis, colors, counts, pointwise 95% Wilson intervals and small horizontal offsets of the preceding EW8/EW16 views. Upward arrows identify interval limits beyond the display (two in EW10; three in EW12). Full interval values remain saved.
+
+**Population and follow-up unchanged:** Full 2009–2025: 2,417 players / 331 recorded draftees. Excluding all 2024–2025 final observed seasons, regardless of outcome: 1,983 / 294. Zero means no recorded selection through 2025, not lifetime nonselection. The right panel checks sensitivity to shorter follow-up in recent cohorts; it does not establish complete follow-up or adjust for censoring.
+
+**What the comparison shows:** Removing purple makes the existing curves easier to inspect without changing their numerical values. At EW10 the orange final pair declines in both panels (full 6/21 to 2/16; earlier 6/19 to 2/11). At EW12 the orange final pair rises instead (full 1/12 to 2/14; earlier 1/11 to 2/9), after a decline from bin 10. This distinction remains important: a tail pattern should not be described as invariant to bin boundaries. Green ends with zero observed selections in both new views (0/9 full; 0/7 earlier); those small counts and wide intervals remain visible. These are alternative descriptive summaries of the same players, not independent confirmations or a selection of a preferred band.
+
+**10 equal-width bins, three bands**
+
+![Three bands with 10 peer bins](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/product_B_three_half_SD_1p5_3_9_25_EW10_overlay.png)
+
+[PNG](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/product_B_three_half_SD_1p5_3_9_25_EW10_overlay.png) · [SVG](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/product_B_three_half_SD_1p5_3_9_25_EW10_overlay.svg) · [counts and full intervals](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/product_B_three_half_SD_1p5_3_9_25_EW10_counts.csv) · [membership](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/product_B_three_half_SD_1p5_3_9_25_EW10_membership.csv.gz) · [provenance](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/product_B_three_half_SD_1p5_3_9_25_EW10_provenance.json)
+
+**12 equal-width bins, three bands**
+
+![Three bands with 12 peer bins](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/product_B_three_half_SD_1p5_3_9_25_EW12_overlay.png)
+
+[PNG](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/product_B_three_half_SD_1p5_3_9_25_EW12_overlay.png) · [SVG](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/product_B_three_half_SD_1p5_3_9_25_EW12_overlay.svg) · [counts and full intervals](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/product_B_three_half_SD_1p5_3_9_25_EW12_counts.csv) · [membership](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/product_B_three_half_SD_1p5_3_9_25_EW12_membership.csv.gz) · [provenance](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/product_B_three_half_SD_1p5_3_9_25_EW12_provenance.json)
+
+**Validation:** Visually inspected both figures. Counts, rates and uncertainty match the preserved four-band source tables exactly. Existing three-band EW8/EW16 and all four-band plots and data passed hash-preservation checks. [Reproduction](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/build_product_B_three_band_views.py) with --bins 10 12.
+
+**Return point:** Three-band views now exist at 8, 10, 12 and 16 equal-width bins on a common 0–60% scale. Every previous version remains intact. No manuscript or canonical-settings changes.
+
+
+### 11 December 2026 — class-based recent-cohort follow-up: data audit before plotting
+
+**Question and motivation:** Charles proposed removing freshmen, sophomores and juniors from recent final seasons rather than removing every 2024–2025 player. NVECTOR suggested retaining all recorded draftees and applying the class restriction to recent zeros. Charles authorized checking label completeness and reliability, and plotting only if the data support it.
+
+**Finding:** No usable class-year field was located in the saved source files checked. The expanded cohort, game-level box CSV, game-level feather (both saved locations), saved player-season analysis file and athlete spine cache have no class/experience/eligibility column. The raw and linked supplemental college statistics also lack class; their observed coverage ends in 2021. The similarly named all_seasons file is NBA data and cannot supply historical NCAA class labels. Repository filename and documentation searches did not locate a saved historical college roster table for this purpose. This establishes a limitation of the inspected local files, not that ESPN lacks such information.
+
+**Coverage in the current expanded cohort:**
+- Final season 2024: 1,638 players, 43 recorded draftees, 1,595 zeros; no verified class labels.
+- Final season 2025: 4,507 players, 46 recorded draftees, 4,461 zeros; no verified class labels.
+- Total: 6,145 recent-final-season players, 89 positives and 6,056 zeros. Verified class-label coverage from the inspected files is 0%. Reliability and class consistency cannot be assessed without labels.
+
+**The immediate three-band comparison:** Among 1.5 ≤ own PPM z < 3, 434 recent players would need classification: 128 from 2024 (15 positives, 113 zeros) and 306 from 2025 (22 positives, 284 zeros). Thus 37 have recorded draft selections, and 397 have no recorded selection through 2025. Removing all recent cohorts, as in our existing right-hand panels, removes all 434. The proposed class-based restriction would instead require deciding which of the 397 zeros are verified underclassmen, seniors/graduate players, or unknown.
+
+**Decision:** Do not generate a class-restricted plot from the current files. Treat all class labels as unknown; do not infer class from the number of observed seasons, apparent first appearance, age, or absence in the next year. No inferred class labels or replacement outcomes were introduced. All existing figures and data remain intact.
+
+**Potential retrieval route, not yet validated:** The local sportsdataverse game-roster function documents experience_years, experience_display_value and experience_abbreviation. It retrieves athlete metadata through referenced URLs. The presence of this code does not demonstrate that a historical query returns season-specific class. Before using it, verify labels against archived team rosters for the relevant seasons, especially repeat seniors, redshirts, transfers and graduate students. A current biography must not be silently attached to a past player-season.
+
+**Next bounded step:** Obtain historical class labels keyed by ESPN athlete ID, final observed season and selected team for the saved recent-player queue. Prioritize the 434 players in the displayed bands, particularly the 397 zeros, and audit a selection of known draftees as well. Save raw labels, source URL, source season, retrieval date and any contradictions. Report coverage by season, band and draft outcome; distinguish missing from conflicting labels. Decide explicitly how to handle graduate/fifth-year and unknown cases before applying the rule. Being labeled a senior does not by itself establish exhausted eligibility.
+
+**Interpretation if this later becomes feasible:** Keeping every positive but removing some zeros creates an outcome-dependent sample and mechanically increases rates wherever zeros are removed. Show it only as an exploratory follow-up restriction alongside the unchanged full and whole-cohort-exclusion views. It is not an unbiased estimate of eventual selection or a censoring correction. Own scores, LOO peer scores and peer-bin boundaries must stay fixed; filtering displayed focal players must not rebuild their teammate environments.
+
+**Saved evidence:** [Coverage by season](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/class_label_audit_2024_2025_coverage.csv), [recent-player queue](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/class_label_audit_2024_2025_needed_labels.csv), [counts by own-performance band](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/class_label_audit_2024_2025_by_band.csv), [source-schema inventory and provenance](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/class_label_audit_2024_2025_provenance.json), [reproducible audit](../VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/audit_recent_class_labels.py). The queue includes the full recent cohort; in_three_band_plot identifies the 434 immediate cases.
+
+**Return point:** Local completeness audit finished. Reliability remains unassessable; class-based comparison was not run because its data prerequisite failed. The existing 8/10/12/16-bin comparisons remain the current views. No manuscript or canonical-settings changes.

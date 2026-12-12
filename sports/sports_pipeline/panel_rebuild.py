@@ -8,7 +8,9 @@ Rebuild the 530 **player–season–team** panel from data on disk (no legacy 53
    with too few distinct games in box.
 3. Aggregate → one row per ``(athlete_id, season, team_id)`` with ``minutes``, ``points``,
    ``ppm``, ``games``, display names.
-4. Attach **ever-draft** ``Y_draft`` from ``athlete_id_draft_lookup.csv``.
+4. Attach **ever-draft** ``Y_draft`` from ``paths.draft_lookup_csv()``
+   (frozen through-2021 by default; ``MBB_DRAFT_LOOKUP`` / ``--draft-lookup through-2025``
+   for the parallel 2025 file — does not overwrite the frozen CSV).
 5. Left-merge **SR advanced** columns from ``DO_NOT_ERASE/bpm_player_season_matched.csv`` when
    that file exists (same keys as legacy Cell 7).
 

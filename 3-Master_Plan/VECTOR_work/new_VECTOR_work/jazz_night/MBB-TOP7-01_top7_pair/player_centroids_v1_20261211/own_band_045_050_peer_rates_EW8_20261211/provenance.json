@@ -1,0 +1,59 @@
+{
+  "date": "2026-12-11",
+  "source": "/Users/charleslevine/Library/CloudStorage/Dropbox/1-Documents/00- Dissertation/0-Next_Chapter/Code_and_Data/New SQL and PY Code/Cursor Workspace PDE/3-Master_Plan/VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/player_centroids_v1_20261211/player_centroids.csv.gz",
+  "source_sha256": "74a7ac67f0d171978ec3d01ccc72b6a1cdd675747bc30657120a717030f429fd",
+  "own_band": {
+    "lower": 0.45,
+    "upper_exclusive": 0.5
+  },
+  "peer_bins": [
+    0.18,
+    0.23374999999999999,
+    0.2875,
+    0.34125,
+    0.395,
+    0.44875,
+    0.5025,
+    0.5562499999999999,
+    0.61
+  ],
+  "bin_rule": "Left-closed, right-open; final bin includes upper edge. Full pooled observed support rounded outward to hundredths, then divided into 8 equal widths. Headcounts inspected before outcomes.",
+  "interval": "Pointwise 95% Wilson score interval, z=1.959963984540054; no clustering/multiple-comparison correction.",
+  "interval_check": "Matched statsmodels Wilson implementation",
+  "weights": "One equally weighted player in each view; final vs all band membership differs.",
+  "detail": "Bins 1\u20134 only with same estimates; no observations removed from full analysis.",
+  "totals": [
+    {
+      "view": "All seasons",
+      "players": 1298,
+      "recorded_draftees": 137,
+      "draft_rate": 0.10554699537750385,
+      "recent_final_2024_25": 277,
+      "own_min": 0.45,
+      "own_max": 0.4999221706514722
+    },
+    {
+      "view": "Final eligible season",
+      "players": 1929,
+      "recorded_draftees": 164,
+      "draft_rate": 0.08501814411612234,
+      "recent_final_2024_25": 430,
+      "own_min": 0.45,
+      "own_max": 0.4999627590397461
+    }
+  ],
+  "protected_sha256": {
+    "/Users/charleslevine/Library/CloudStorage/Dropbox/1-Documents/00- Dissertation/0-Next_Chapter/Code_and_Data/New SQL and PY Code/Cursor Workspace PDE/3-Master_Plan/VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/player_centroids_v1_20261211/player_centroids.csv.gz": "74a7ac67f0d171978ec3d01ccc72b6a1cdd675747bc30657120a717030f429fd",
+    "/Users/charleslevine/Library/CloudStorage/Dropbox/1-Documents/00- Dissertation/0-Next_Chapter/Code_and_Data/New SQL and PY Code/Cursor Workspace PDE/3-Master_Plan/VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/player_centroids_v1_20261211/player-centroids.html": "5ef108f062d64028b3873762126101c16ebaf901b0e938c992154fdbde177217",
+    "/Users/charleslevine/Library/CloudStorage/Dropbox/1-Documents/00- Dissertation/0-Next_Chapter/Code_and_Data/New SQL and PY Code/Cursor Workspace PDE/3-Master_Plan/VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/player_centroids_v1_20261211/centroids_3D_all_and_final.png": "0d290b8bb1e462d846f55439ac8d4c33573e82d0e22a24cf727e8916244a2cae",
+    "/Users/charleslevine/Library/CloudStorage/Dropbox/1-Documents/00- Dissertation/0-Next_Chapter/Code_and_Data/New SQL and PY Code/Cursor Workspace PDE/3-Master_Plan/VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/player_centroids_v1_20261211/centroids_overlay_peer_own_ppm_OLS_all_and_final.png": "6ca77133bdba27fa13da61a388d4c6b882ac8847c1b58a0fa57c67fd02e84ca8",
+    "/Users/charleslevine/Library/CloudStorage/Dropbox/1-Documents/00- Dissertation/0-Next_Chapter/Code_and_Data/New SQL and PY Code/Cursor Workspace PDE/3-Master_Plan/VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/player_centroids_v1_20261211/centroids_projections_all_seasons.png": "1936ad63094d15db6073791f8067323d814d827048ec43212bc64c0fea5e62d8",
+    "/Users/charleslevine/Library/CloudStorage/Dropbox/1-Documents/00- Dissertation/0-Next_Chapter/Code_and_Data/New SQL and PY Code/Cursor Workspace PDE/3-Master_Plan/VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/player_centroids_v1_20261211/centroids_overlay_peer_own_ppm_all_and_final.png": "a48baecbbdb3e987e7ce4624d434842c82535be78d796a4a6368f6b3541b10fd",
+    "/Users/charleslevine/Library/CloudStorage/Dropbox/1-Documents/00- Dissertation/0-Next_Chapter/Code_and_Data/New SQL and PY Code/Cursor Workspace PDE/3-Master_Plan/VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/player_centroids_v1_20261211/centroids_overlay_minutes_ppm_all_and_final.png": "535c1a9f2f025092ee61f2b69e8c70d9eee61746903141096f5800c3ecf8f8c0",
+    "/Users/charleslevine/Library/CloudStorage/Dropbox/1-Documents/00- Dissertation/0-Next_Chapter/Code_and_Data/New SQL and PY Code/Cursor Workspace PDE/3-Master_Plan/VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/player_centroids_v1_20261211/centroids_projections_final_season.png": "e1f6751ead71d6fc0ce898caa9c32fc853b69d9e64c3f13b4def7ae414592f19",
+    "/Users/charleslevine/Library/CloudStorage/Dropbox/1-Documents/00- Dissertation/0-Next_Chapter/Code_and_Data/New SQL and PY Code/Cursor Workspace PDE/3-Master_Plan/VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/player_centroids_v1_20261211/LOO_construction_audit_20261211/LOO_slope_exact_decomposition.png": "7fe01640071737cf61c5c7bc8707b84a653baf494e72fff50b8d4803b35538bb",
+    "/Users/charleslevine/Library/CloudStorage/Dropbox/1-Documents/00- Dissertation/0-Next_Chapter/Code_and_Data/New SQL and PY Code/Cursor Workspace PDE/3-Master_Plan/VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/player_centroids_v1_20261211/LOO_construction_audit_20261211/LOO_vs_inclusive_all_and_final.png": "a0e70c844562cabe7c0572801bb7bf00b39d9c04b11142b83144bb8925a3a901"
+  },
+  "manuscript_changed": false,
+  "interactive_explorer_changed": false
+}

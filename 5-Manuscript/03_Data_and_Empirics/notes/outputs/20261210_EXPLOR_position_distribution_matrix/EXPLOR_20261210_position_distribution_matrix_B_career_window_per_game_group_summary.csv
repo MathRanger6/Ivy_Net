@@ -1,0 +1,28 @@
+scope,status_group,status_label,position,scale,n,median,q25,q75,mean
+career_window_per_game,all,All retained players,guard,per_game_ppm,754967,0.2857142857142857,0.12,0.4583333333333333,0.3111272661341808
+career_window_per_game,all,All retained players,guard,per_game_points,754967,6.0,2.0,12.0,7.760540526936939
+career_window_per_game,all,All retained players,guard,per_game_minutes,754967,23.0,13.0,32.0,22.1220238765403
+career_window_per_game,all,All retained players,forward,per_game_ppm,519777,0.2857142857142857,0.1111111111111111,0.45454545454545453,0.3060906799243728
+career_window_per_game,all,All retained players,forward,per_game_points,519777,5.0,2.0,10.0,6.601146260800305
+career_window_per_game,all,All retained players,forward,per_game_minutes,519777,19.0,10.0,27.0,18.90996138728724
+career_window_per_game,all,All retained players,center,per_game_ppm,100466,0.25,0.0,0.43478260869565216,0.2828303311345572
+career_window_per_game,all,All retained players,center,per_game_points,100466,4.0,0.0,8.0,5.284972030338622
+career_window_per_game,all,All retained players,center,per_game_minutes,100466,15.0,8.0,23.0,15.924959687854598
+career_window_per_game,drafted,Recorded draft match (Y_draft=1),guard,per_game_ppm,22225,0.42857142857142855,0.2857142857142857,0.5769230769230769,0.43971930391103686
+career_window_per_game,drafted,Recorded draft match (Y_draft=1),guard,per_game_points,22225,13.0,8.0,19.0,13.519730033745782
+career_window_per_game,drafted,Recorded draft match (Y_draft=1),guard,per_game_minutes,22225,32.0,25.0,36.0,29.808053993250844
+career_window_per_game,drafted,Recorded draft match (Y_draft=1),forward,per_game_ppm,18246,0.42424242424242425,0.28205128205128205,0.5757575757575758,0.4353012183630474
+career_window_per_game,drafted,Recorded draft match (Y_draft=1),forward,per_game_points,18246,12.0,7.0,17.0,12.10413241258358
+career_window_per_game,drafted,Recorded draft match (Y_draft=1),forward,per_game_minutes,18246,28.0,21.0,34.0,26.82966129562644
+career_window_per_game,drafted,Recorded draft match (Y_draft=1),center,per_game_ppm,3185,0.42857142857142855,0.2857142857142857,0.5769230769230769,0.4392082493040383
+career_window_per_game,drafted,Recorded draft match (Y_draft=1),center,per_game_points,3185,11.0,6.0,16.0,11.280062794348508
+career_window_per_game,drafted,Recorded draft match (Y_draft=1),center,per_game_minutes,3185,26.0,19.0,31.0,24.639874411302984
+career_window_per_game,no_draft_match,No recorded draft match (Y_draft=0),guard,per_game_ppm,732742,0.2857142857142857,0.11538461538461539,0.45454545454545453,0.30722690551667736
+career_window_per_game,no_draft_match,No recorded draft match (Y_draft=0),guard,per_game_points,732742,6.0,2.0,12.0,7.585856959202557
+career_window_per_game,no_draft_match,No recorded draft match (Y_draft=0),guard,per_game_minutes,732742,23.0,13.0,31.0,21.888896774035064
+career_window_per_game,no_draft_match,No recorded draft match (Y_draft=0),forward,per_game_ppm,501531,0.28,0.10526315789473684,0.45,0.3013899226743681
+career_window_per_game,no_draft_match,No recorded draft match (Y_draft=0),forward,per_game_points,501531,5.0,2.0,10.0,6.400944308527289
+career_window_per_game,no_draft_match,No recorded draft match (Y_draft=0),forward,per_game_minutes,501531,18.0,10.0,27.0,18.621837932251445
+career_window_per_game,no_draft_match,No recorded draft match (Y_draft=0),center,per_game_ppm,97281,0.25,0.0,0.42857142857142855,0.27771048584750424
+career_window_per_game,no_draft_match,No recorded draft match (Y_draft=0),center,per_game_points,97281,4.0,0.0,8.0,5.088691522496685
+career_window_per_game,no_draft_match,No recorded draft match (Y_draft=0),center,per_game_minutes,97281,15.0,7.0,23.0,15.639631582734552

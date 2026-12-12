@@ -1,0 +1,36 @@
+{
+  "created": "2026-12-10",
+  "branch": "MBB-TOP7-01",
+  "own_band": [
+    2,
+    3
+  ],
+  "inclusive": true,
+  "players": 733,
+  "drafted": 135,
+  "peer_edges": [
+    -0.6140188028352481,
+    -0.4779867070454909,
+    -0.3419546112557337,
+    -0.20592251546597645,
+    -0.06989041967621917,
+    0.03219035612991249,
+    0.13427113193604415,
+    0.2363519077421758,
+    0.33843268354830747,
+    0.44051345935443914,
+    0.5425942351605708,
+    0.6446750109667025
+  ],
+  "peer_bin_membership_unchanged": true,
+  "source_top7_players": 1596,
+  "only_analytic_change": "Restrict own performance to 2 <= perf <= 3",
+  "source_hashes": {
+    "paired_player_membership.csv.gz": "25cbf834112407ce580e77468dfde8132e61b8243cb3991ab5f9e784491ecd10",
+    "provenance.json": "c03cfca3c8aba786042c2bb1ec73f908d4b65525dc8bf6295ee2f9563850128a"
+  },
+  "uncertainty": "Pointwise 95% Wilson z=1.96; no clustering adjustment",
+  "ymax": 0.5,
+  "new_shape_tests": false,
+  "manuscript_changed": false
+}

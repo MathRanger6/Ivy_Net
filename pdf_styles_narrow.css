@@ -206,3 +206,25 @@ table:has(tr > th:nth-child(5)) th:nth-child(4),
 table:has(tr > th:nth-child(5)) td:nth-child(4) {
     width: 8%;
 }
+
+/* Markdown images — without this, Pandoc keeps pixel width and wide PNGs overflow Letter PDF. */
+img, svg {
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+img {
+    display: block;
+    margin: 6px auto;
+    max-height: 3.6in;
+    page-break-inside: avoid;
+    break-inside: avoid;
+}
+
+p:has(> img:only-child) {
+    text-align: center;
+    margin: 8px 0;
+    page-break-inside: avoid;
+    break-inside: avoid;
+}

@@ -1,0 +1,63 @@
+{
+  "source": "/Users/charleslevine/Library/CloudStorage/Dropbox/1-Documents/00- Dissertation/0-Next_Chapter/Code_and_Data/New SQL and PY Code/Cursor Workspace PDE/5-Manuscript/03_Data_and_Empirics/notes/outputs/20261209_ch3_ppm_by_position/CH3_20261209_ppm_by_position_player_values.csv",
+  "source_sha256": "15bed0998a1108995a4cdde51137ca83f932ebf18d9e2447405cf21d6356d317",
+  "changes": "Reader-facing labels; corrected caption; original 0.15-bin edges extended to include six formerly out-of-range observations. All original bin counts unchanged. No cohort or score changes.",
+  "counts": [
+    {
+      "position": "guard",
+      "group": "All players",
+      "n": 12215,
+      "histogram_n": 12215
+    },
+    {
+      "position": "forward",
+      "group": "All players",
+      "n": 8329,
+      "histogram_n": 8329
+    },
+    {
+      "position": "center",
+      "group": "All players",
+      "n": 1655,
+      "histogram_n": 1655
+    },
+    {
+      "position": "guard",
+      "group": "Recorded draft selection",
+      "n": 288,
+      "histogram_n": 288
+    },
+    {
+      "position": "forward",
+      "group": "Recorded draft selection",
+      "n": 258,
+      "histogram_n": 258
+    },
+    {
+      "position": "center",
+      "group": "Recorded draft selection",
+      "n": 44,
+      "histogram_n": 44
+    },
+    {
+      "position": "guard",
+      "group": "No recorded draft selection",
+      "n": 11927,
+      "histogram_n": 11927
+    },
+    {
+      "position": "forward",
+      "group": "No recorded draft selection",
+      "n": 8071,
+      "histogram_n": 8071
+    },
+    {
+      "position": "center",
+      "group": "No recorded draft selection",
+      "n": 1611,
+      "histogram_n": 1611
+    }
+  ],
+  "bin_min": -3.1382498483683343,
+  "bin_max": 6.161750151631665
+}

@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-11",
+  "source": "/Users/charleslevine/Library/CloudStorage/Dropbox/1-Documents/00- Dissertation/0-Next_Chapter/Code_and_Data/New SQL and PY Code/Cursor Workspace PDE/3-Master_Plan/VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/player_centroids_v1_20261211/player_centroids.csv.gz",
+  "source_sha256": "74a7ac67f0d171978ec3d01ccc72b6a1cdd675747bc30657120a717030f429fd",
+  "candidates": [
+    [
+      0.4,
+      0.45
+    ],
+    [
+      0.45,
+      0.5
+    ],
+    [
+      0.5,
+      0.55
+    ],
+    [
+      0.4,
+      0.5
+    ],
+    [
+      0.45,
+      0.55
+    ]
+  ],
+  "selection_basis": "Narrow raw-PPM intervals near the recorded-draftee median; compare counts and peer support before plotting peer-specific draft rates.",
+  "peer_curve_evaluated": false,
+  "manuscript_changed": false
+}

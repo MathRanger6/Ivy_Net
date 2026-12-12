@@ -1,0 +1,154 @@
+{
+  "date": "2026-12-11",
+  "source": "/Users/charleslevine/Library/CloudStorage/Dropbox/1-Documents/00- Dissertation/0-Next_Chapter/Code_and_Data/New SQL and PY Code/Cursor Workspace PDE/3-Master_Plan/VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/player_centroids_v1_20261211/player_centroids.csv.gz",
+  "source_sha256": "74a7ac67f0d171978ec3d01ccc72b6a1cdd675747bc30657120a717030f429fd",
+  "sklearn_version": "1.9.1",
+  "features": [
+    "mean_game_ppm",
+    "mean_minutes",
+    "mean_peer_ppm"
+  ],
+  "models": {
+    "Final eligible season": {
+      "features": [
+        "mean_game_ppm",
+        "mean_minutes",
+        "mean_peer_ppm"
+      ],
+      "n": 28355,
+      "means": [
+        0.30130258280376665,
+        18.750105866753817,
+        0.31397807020683727
+      ],
+      "scales": [
+        0.1396159009734186,
+        10.173582142604564,
+        0.03962977689290691
+      ],
+      "pca_center": [
+        1.3231054998459986e-16,
+        -1.363199605901938e-16,
+        1.234898466522932e-15
+      ],
+      "components": [
+        [
+          0.631444605311973,
+          0.6797428843236277,
+          -0.37313177515966334
+        ],
+        [
+          0.4128453172922176,
+          0.11261896641142624,
+          0.9038117682318095
+        ],
+        [
+          -0.6563813330772704,
+          0.724752771375051,
+          0.20951602795940963
+        ]
+      ],
+      "explained_variance_ratio": [
+        0.5688008924257717,
+        0.30429345835744803,
+        0.12690564921678033
+      ],
+      "explained_variance": [
+        1.7064628593566464,
+        0.9129125708956888,
+        0.3807303749250701
+      ],
+      "bounds": {
+        "PC1": [
+          -4.800210259313645,
+          5.899059952422385
+        ],
+        "PC2": [
+          -4.590267967903243,
+          9.473951407110004
+        ],
+        "PC3": [
+          -5.847990145127881,
+          2.8178192868158662
+        ]
+      }
+    },
+    "All seasons": {
+      "features": [
+        "mean_game_ppm",
+        "mean_minutes",
+        "mean_peer_ppm"
+      ],
+      "n": 28355,
+      "means": [
+        0.2882173142959349,
+        17.550665533432923,
+        0.31274213910857646
+      ],
+      "scales": [
+        0.11835660585309943,
+        8.767355350005651,
+        0.0342838077236374
+      ],
+      "pca_center": [
+        -4.33016345404145e-16,
+        -2.3254581512444825e-16,
+        -3.2075284844751484e-17
+      ],
+      "components": [
+        [
+          0.6258442190088341,
+          0.6852298346607262,
+          -0.37253065273082714
+        ],
+        [
+          0.4399764103641999,
+          0.08421273869576783,
+          0.8940519967901146
+        ],
+        [
+          -0.6440029284531676,
+          0.7234419730235394,
+          0.24878090724883276
+        ]
+      ],
+      "explained_variance_ratio": [
+        0.5594377224645843,
+        0.3097590880538088,
+        0.13080318948160685
+      ],
+      "explained_variance": [
+        1.67837235880122,
+        0.9293100382766878,
+        0.39242340809948756
+      ],
+      "bounds": {
+        "PC1": [
+          -5.4230778932558215,
+          7.0142491025788365
+        ],
+        "PC2": [
+          -5.207882370864322,
+          11.07383301778689
+        ],
+        "PC3": [
+          -5.819666043444432,
+          3.373587032400626
+        ]
+      }
+    }
+  },
+  "labels_read": false,
+  "no_filters_added": true,
+  "standardization": "Separate mean/SD scaling per view; population SD",
+  "sign_rule": "Largest absolute coefficient positive",
+  "all_components_retained": true,
+  "clustering_performed": false,
+  "fit_files_sha256": {
+    "decision_before_fit.md": "1d1ab22051e107eaaba7813601f0112674dd2cd82b3f5d5d1e9b216a853b499f",
+    "unlabelled_player_scores.csv.gz": "604ff91ce6a47b0149c03df8a1fd3b812e5557b466f0e1350f0207e3842ab1b0",
+    "component_weights.csv": "c63c8460c7d0bb110990139965475ac7e79b47e8ea833d6d83fc2577af9d75b5",
+    "explained_variance.csv": "70936afe0c124a70b65c19f5433c30a644310b59e7b2d1f413ef0b2296894b18",
+    "PCA_unlabelled_all_pairs.png": "3cacc676a9ddcfeb79848c463690b671488c10c39035e9053e9c71e9813c2258"
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "stem": "CH3_20261210_game_stats_by_position",
+  "timestamp_utc": "2026-12-10T17:46:27.887805+00:00",
+  "reproduce_command": "python sports/scripts/ch3_game_stats_by_position_comparison.py --run",
+  "unit_of_observation": "player-game row with minutes > 0",
+  "scopes": {
+    "career_games_in_window": {
+      "n_game_rows": 1408596,
+      "n_main_position_rows": 1375210
+    },
+    "final_season_games_only": {
+      "n_game_rows": 543596,
+      "n_main_position_rows": 528560
+    }
+  },
+  "n_canonical_athletes": 22795,
+  "pass_a_hero_spec": {
+    "season_min": 2009,
+    "season_max": 2021,
+    "panel_rows": "last-ps",
+    "y_draft_mode": "ever",
+    "min_minutes": 20.0,
+    "min_team_season_games": 10
+  },
+  "cohort_verification": {
+    "canonical_membership_path": "3-Master_Plan/re_entry/jazz_night/04_canonical_naive/canonical_player_membership.csv.gz",
+    "n_canonical_athletes": 22795,
+    "n_panel_athletes": 22795,
+    "symmetric_difference": 0,
+    "only_in_canonical_count": 0,
+    "only_in_panel_count": 0,
+    "only_in_canonical_sample": [],
+    "only_in_panel_sample": [],
+    "n_draftees_canonical_file": 615,
+    "n_draftees_panel": 615
+  },
+  "position_attachment": {
+    "position_source": "athlete_position_name per (season, athlete_id, team_id)",
+    "n_game_rows": 1408596,
+    "n_with_position_label": 1408596,
+    "n_inconsistent_ps_keys": 0
+  },
+  "software": {
+    "python": "3.11.7",
+    "pandas": "2.1.4",
+    "numpy": "1.26.4",
+    "matplotlib": "3.8.0",
+    "scipy": "1.11.4"
+  },
+  "outputs": [
+    {
+      "path": "5-Manuscript/03_Data_and_Empirics/notes/outputs/20261210_ch3_game_stats_by_position/CH3_20261210_game_stats_by_position_game_points_career_games_composite_3x3.png",
+      "sha256": "6091313358dc2f758ba05a36613c44f9d813bb4a8018b1728ba990a00a422e38"
+    },
+    {
+      "path": "5-Manuscript/03_Data_and_Empirics/notes/outputs/20261210_ch3_game_stats_by_position/CH3_20261210_game_stats_by_position_game_minutes_career_games_composite_3x3.png",
+      "sha256": "edb851985e4e51a44baadb3ce2c71ade418b4b3ca1dc3a90f97f8c008e44b465"
+    },
+    {
+      "path": "5-Manuscript/03_Data_and_Empirics/notes/outputs/20261210_ch3_game_stats_by_position/CH3_20261210_game_stats_by_position_career_games_group_summary.csv",
+      "sha256": "f61dc682e2b9cd2822376a1af5b6118362f4ef398c70b4192dfdebf2ab92a5e3"
+    },
+    {
+      "path": "5-Manuscript/03_Data_and_Empirics/notes/outputs/20261210_ch3_game_stats_by_position/CH3_20261210_game_stats_by_position_career_games_pairwise_distances.csv",
+      "sha256": "9f2a8686ff651b2e6ae569032331e0873d84188d3c62d94aba18afeaa068abc8"
+    },
+    {
+      "path": "5-Manuscript/03_Data_and_Empirics/notes/outputs/20261210_ch3_game_stats_by_position/CH3_20261210_game_stats_by_position_game_points_final_season_composite_3x3.png",
+      "sha256": "48603d018f691728f826a307add78b72198de44c726d92a275dc82839dcfd178"
+    },
+    {
+      "path": "5-Manuscript/03_Data_and_Empirics/notes/outputs/20261210_ch3_game_stats_by_position/CH3_20261210_game_stats_by_position_game_minutes_final_season_composite_3x3.png",
+      "sha256": "2a107901c6574974eec94becc70c6ee1ea19f20e8931a215f233904ca5aa5449"
+    },
+    {
+      "path": "5-Manuscript/03_Data_and_Empirics/notes/outputs/20261210_ch3_game_stats_by_position/CH3_20261210_game_stats_by_position_final_season_group_summary.csv",
+      "sha256": "f4581efa06b8cf8091d2cc58cbffd13010a8d9ecf3dd5b6efb35e0946b168f14"
+    },
+    {
+      "path": "5-Manuscript/03_Data_and_Empirics/notes/outputs/20261210_ch3_game_stats_by_position/CH3_20261210_game_stats_by_position_final_season_pairwise_distances.csv",
+      "sha256": "5701e4e3ae4756667fd4547b4f3a1f2ab19c038d7cc6cf3559bb65f6a8e41118"
+    }
+  ]
+}

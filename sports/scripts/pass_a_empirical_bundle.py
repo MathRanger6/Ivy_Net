@@ -108,6 +108,7 @@ class PassAHeroSpec:
     dft: bool = False
     panel_rows: str = "all-ps"
     roster_x: str = "poolq_loo"
+    write_membership: bool = False
 
     @property
     def last_season_only(self) -> bool:
@@ -257,6 +258,93 @@ def _hero_png_name() -> str:
 def _roster_csv_name() -> str:
     xslug = roster_x_slug(_hero_spec().roster_x)
     return f"PASS_A_binned_draft_rate_{xslug}_{_filename_core()}.csv"
+
+
+def _membership_csv_name() -> str:
+    return f"PASS_A_membership_{_filename_core()}.csv.gz"
+
+
+def _censoring_csv_name() -> str:
+    return f"PASS_A_censoring_by_last_season_{_filename_core()}.csv"
+
+
+# Last observed college season at or after this year, with Y_draft=0, is follow-up
+# still open after the June 2025 draft (underclassmen / returners).
+DRAFT_FOLLOWUP_CENSOR_SEASON = 2024
+MEMBERSHIP_KEEP_COLS = (
+    "athlete_id",
+    "season",
+    "team_id",
+    "athlete_display_name",
+    "team_short_display_name",
+    "minutes",
+    "points",
+    "ppm",
+    "perf",
+    "poolq_loo",
+    "Y_draft",
+)
+
+
+def _draft_lookup_meta() -> dict:
+    from sports_pipeline import paths as mbb_paths
+
+    lu_path = mbb_paths.draft_lookup_csv()
+    meta = {
+        "draft_lookup_path": str(lu_path.relative_to(REPO) if lu_path.is_relative_to(REPO) else lu_path),
+        "draft_lookup_exists": lu_path.is_file(),
+        "draft_lookup_n_ids": None,
+        "draft_lookup_year_min": None,
+        "draft_lookup_year_max": None,
+        "frozen_lookup_untouched": str(
+            mbb_paths.frozen_draft_lookup_csv().relative_to(REPO)
+        ),
+    }
+    if not lu_path.is_file():
+        return meta
+    lu = pd.read_csv(lu_path, low_memory=False)
+    ids = pd.to_numeric(lu.get("athlete_id"), errors="coerce").dropna().astype(int)
+    meta["draft_lookup_n_ids"] = int(ids.nunique())
+    if "draft_year" in lu.columns:
+        years = pd.to_numeric(lu["draft_year"], errors="coerce").dropna().astype(int)
+        if len(years):
+            meta["draft_lookup_year_min"] = int(years.min())
+            meta["draft_lookup_year_max"] = int(years.max())
+    return meta
+
+
+def _attach_censor_flag(use: pd.DataFrame) -> pd.DataFrame:
+    out = use.copy()
+    y = pd.to_numeric(out["Y_draft"], errors="coerce").fillna(0).astype(int)
+    season = pd.to_numeric(out["season"], errors="coerce")
+    out["Y_draft"] = y
+    out["draft_followup_censored"] = (
+        season.ge(DRAFT_FOLLOWUP_CENSOR_SEASON) & y.eq(0)
+    ).astype(int)
+    return out
+
+
+def _censoring_by_last_season(use: pd.DataFrame) -> pd.DataFrame:
+    work = _attach_censor_flag(use)
+    tbl = (
+        work.groupby("season", observed=True)
+        .agg(
+            n_athletes=("athlete_id", "nunique"),
+            n_y1=("Y_draft", "sum"),
+            n_censored=("draft_followup_censored", "sum"),
+        )
+        .reset_index()
+        .rename(columns={"season": "last_college_season"})
+        .sort_values("last_college_season")
+    )
+    tbl["note"] = tbl["last_college_season"].map(
+        lambda s: (
+            "Y=0 still draft-eligible after June 2025 (right-censored)"
+            if int(s) >= DRAFT_FOLLOWUP_CENSOR_SEASON
+            else "follow-up through 2025 draft treated as observed"
+        )
+    )
+    return tbl
 
 
 def _ability_csv_name() -> str:
@@ -491,13 +579,18 @@ def _prepare_hero_panel():
     return cfg, use
 
 
-def ability_ventile_table(df: pd.DataFrame, n_bins: int) -> pd.DataFrame:
-    """Bin ``perf`` (ability); within each bin, mean ``Y_draft`` (always quantile)."""
+def ability_ventile_table(
+    df: pd.DataFrame,
+    n_bins: int,
+    binning: str = "quantile",
+) -> pd.DataFrame:
+    """Bin ``perf`` (ability); within each bin, mean ``Y_draft``."""
     from sports_pipeline.panel_build import assign_poolq_bin_labels
 
     work = df.dropna(subset=["perf", "Y_draft"]).copy()
-    work["vent"] = assign_poolq_bin_labels(work["perf"], n_bins, "quantile")
-    return (
+    x = pd.to_numeric(work["perf"], errors="coerce")
+    work["vent"] = assign_poolq_bin_labels(x, n_bins, binning)
+    tbl = (
         work.dropna(subset=["vent"])
         .groupby("vent", observed=True)
         .agg(
@@ -505,10 +598,24 @@ def ability_ventile_table(df: pd.DataFrame, n_bins: int) -> pd.DataFrame:
             draft_rate=("Y_draft", "mean"),
             perf_mean=("perf", "mean"),
             perf_median=("perf", "median"),
+            x_min=("perf", "min"),
+            x_max=("perf", "max"),
         )
         .reset_index()
         .sort_values("vent")
     )
+    if str(binning).strip().lower() == "equal_width":
+        from bdp_reigning_loo_plots import _equal_width_edges
+
+        edges = _equal_width_edges(x.dropna().to_numpy(dtype=float), n_bins)
+        tbl["edge_lo"] = tbl["vent"].astype(int).map(lambda v: float(edges[int(v)]))
+        tbl["edge_hi"] = tbl["vent"].astype(int).map(lambda v: float(edges[int(v) + 1]))
+        tbl["x_center"] = (tbl["edge_lo"] + tbl["edge_hi"]) / 2.0
+    else:
+        tbl["edge_lo"] = tbl["x_min"]
+        tbl["edge_hi"] = tbl["x_max"]
+        tbl["x_center"] = tbl["perf_mean"]
+    return tbl
 
 
 def run_layer_a_lpm(out_dir: Path, use: pd.DataFrame) -> pd.Series:
@@ -559,6 +666,29 @@ def build_empirical_tables(out_dir: Path) -> tuple[pd.DataFrame, pd.DataFrame, p
     roster.to_csv(roster_path, index=False)
     print(f"Wrote {ability_path.name} and {roster_path.name}")
     coef = run_layer_a_lpm(out_dir, use)
+    lu_meta = _draft_lookup_meta()
+    flagged = _attach_censor_flag(use)
+    n_censored = int(flagged["draft_followup_censored"].sum())
+    censor_tbl = _censoring_by_last_season(use)
+    extra_outputs = {
+        "hero_png": _hero_png_name(),
+        "side_by_side_png": _pass_a_png_name(),
+        "roster_csv": _roster_csv_name(),
+        "ability_csv": _ability_csv_name(),
+    }
+    if spec.write_membership or int(_w().season_max) >= 2025:
+        mem_cols = [c for c in MEMBERSHIP_KEEP_COLS if c in flagged.columns]
+        mem = flagged[mem_cols + ["draft_followup_censored"]].copy()
+        mem_path = out_dir / _membership_csv_name()
+        mem.to_csv(mem_path, index=False, compression="gzip")
+        censor_path = out_dir / _censoring_csv_name()
+        censor_tbl.to_csv(censor_path, index=False)
+        extra_outputs["membership_csv"] = _membership_csv_name()
+        extra_outputs["censoring_csv"] = _censoring_csv_name()
+        print(
+            f"Wrote {mem_path.name} ({len(mem):,} rows) and {censor_path.name} "
+            f"(n_censored={n_censored:,} last-ps>={DRAFT_FOLLOWUP_CENSOR_SEASON} with Y=0)"
+        )
     write_provenance_json(
         out_dir / _provenance_json_name(),
         {
@@ -566,12 +696,11 @@ def build_empirical_tables(out_dir: Path) -> tuple[pd.DataFrame, pd.DataFrame, p
             "footer": prov.footer_text(),
             "roster_x": normalize_roster_x(spec.roster_x),
             "poolq_binning": spec.poolq_binning,
-            "output_files": {
-                "hero_png": _hero_png_name(),
-                "side_by_side_png": _pass_a_png_name(),
-                "roster_csv": _roster_csv_name(),
-                "ability_csv": _ability_csv_name(),
-            },
+            **lu_meta,
+            "y_draft_through": lu_meta.get("draft_lookup_year_max"),
+            "draft_followup_censor_season": DRAFT_FOLLOWUP_CENSOR_SEASON,
+            "n_draft_followup_censored": n_censored,
+            "output_files": extra_outputs,
         },
     )
     print(f"Wrote {_provenance_json_name()}")
@@ -634,18 +763,24 @@ def build_hero_single_panel(
     coef: pd.Series,
     *,
     prov: HeroProvenance,
+    figsize: tuple[float, float] | None = None,
+    y_scale: str = "linear",
+    y_display_max: float | None = None,
+    y_tick_step: float | None = None,
+    log_y_ceiling: float | None = None,
+    footer_extra: str | None = None,
+    png_name: str | None = None,
 ) -> None:
     """Standalone hero PNG (poolq_loo ventiles only)."""
     from gallery_mathtext import configure_matplotlib_mathtext
     from hero_plot_style import (
+        DEFAULT_BAR_FIGSIZE,
         PLOT_DPI,
-        annotate_bar_n,
         count_weighted_bar_colors,
         format_poolq_tick,
         finalize_bar_figure,
-        layout_bar_figure,
+        plot_rate_bars_hero,
         set_wrapped_ax_title,
-        stamp_wrapped_footer,
     )
 
     configure_matplotlib_mathtext()
@@ -653,7 +788,7 @@ def build_hero_single_panel(
     seasons = seasons_label(_w().season_min, _w().season_max)
     xtex = roster_x_mathtext(spec.roster_x)
     bin_badge = spec.bin_mode_label
-    fig, ax = plt.subplots(figsize=(10.5, 5.8))
+    fig, ax = plt.subplots(figsize=figsize or DEFAULT_BAR_FIGSIZE)
     x = roster["vent"].to_numpy(dtype=float) + 1
     y = roster["draft_rate"].to_numpy(dtype=float)
     counts = roster["n"].to_numpy(dtype=int)
@@ -662,15 +797,28 @@ def build_hero_single_panel(
         bar_colors = count_weighted_bar_colors(counts, cmap_name="Blues")
     else:
         bar_colors = ["steelblue"] * len(x)
-    ax.bar(x, y, color=bar_colors, edgecolor="white", alpha=0.92, width=0.85)
-    annotate_bar_n(ax, x, y, counts, bar_colors)
+    y_scale_mode = str(y_scale).strip().lower()
+    plot_rate_bars_hero(
+        ax,
+        x,
+        y,
+        counts,
+        bar_colors,
+        y_scale=y_scale_mode,
+        y_display_max=y_display_max if y_scale_mode != "log" else None,
+        tick_step=y_tick_step if y_scale_mode != "log" else None,
+        log_y_ceiling=log_y_ceiling,
+    )
     ax.set_xticks(x)
     if is_ew:
         ax.set_xticklabels([format_poolq_tick(v) for v in roster["x_center"]], fontsize=7, rotation=45, ha="right")
         ax.set_xlabel(rf"{xtex} bin midpoint · {bin_badge}", labelpad=2)
     else:
         ax.set_xlabel(rf"Bin ($1$ = lowest {xtex}) · {bin_badge}")
-    ax.set_ylabel(r"Mean $Y_{\mathrm{draft}}$")
+    ylab = r"Mean $Y_{\mathrm{draft}}$"
+    if y_scale_mode == "log":
+        ylab += " (log scale)"
+    ax.set_ylabel(ylab)
     set_wrapped_ax_title(
         ax,
         [
@@ -692,6 +840,12 @@ def build_hero_single_panel(
     pop = spec.population_label
     y_mode = str(spec.y_draft_mode).strip().lower()
     rx = normalize_roster_x(spec.roster_x)
+    footer_row2 = (
+        f"min{spec.min_minutes:g} mg{spec.min_team_season_games} · {pop} · "
+        f"Y={y_mode} · winsor {spec.winsor_lo:g}–{spec.winsor_hi:g}"
+    )
+    if footer_extra:
+        footer_row2 = f"{footer_row2} · {footer_extra}"
     finalize_bar_figure(
         fig,
         [
@@ -699,15 +853,12 @@ def build_hero_single_panel(
                 f"MBB HERO · {roster_b_axis_tag(rx)} · {rx} · {seasons_short} · {bin_badge} · "
                 f"n={prov.n_rows:,} · drafts={prov.n_drafts:,}"
             ),
-            (
-                f"min{spec.min_minutes:g} mg{spec.min_team_season_games} · {pop} · "
-                f"Y={y_mode} · winsor {spec.winsor_lo:g}–{spec.winsor_hi:g}"
-            ),
+            footer_row2,
         ],
         rotated_x=is_ew,
         top=0.86,
     )
-    png = out_dir / _hero_png_name()
+    png = out_dir / (png_name or _hero_png_name())
     fig.savefig(png, dpi=PLOT_DPI, facecolor="white")
     plt.close(fig)
     print(f"Wrote {png}")
@@ -745,6 +896,130 @@ def build_naive_ability_panel(
     fig.savefig(png, dpi=PLOT_DPI, bbox_inches="tight")
     plt.close(fig)
     print(f"Wrote {png}")
+
+
+def build_manuscript_style_ability_panel(
+    out_dir: Path,
+    ability: pd.DataFrame,
+    *,
+    prov: HeroProvenance,
+    n_bins: int,
+    poolq_binning: str = "equal_width",
+    png_name: str | None = None,
+    figsize: tuple[float, float] | None = None,
+    y_scale: str = "linear",
+    y_display_max: float | None = None,
+    y_tick_step: float | None = None,
+    log_y_ceiling: float | None = None,
+) -> Path:
+    """Ch.3 Figure X.1-style panel — same layout as :func:`build_hero_single_panel` (EW10)."""
+    from gallery_mathtext import configure_matplotlib_mathtext
+    from hero_plot_style import (
+        DEFAULT_BAR_FIGSIZE,
+        PLOT_DPI,
+        count_weighted_bar_colors,
+        format_poolq_tick,
+        finalize_bar_figure,
+        plot_rate_bars_hero,
+        set_wrapped_ax_title,
+    )
+    from plot_provenance import hero_bin_label, hero_population_band_label, panel_rows_label
+
+    configure_matplotlib_mathtext()
+    spec = _hero_spec()
+    seasons_short = seasons_label(_w().season_min, _w().season_max)
+    bin_mode = str(poolq_binning).strip().lower()
+    bin_badge = hero_bin_label(poolq_binning=bin_mode, n_bins=int(n_bins))
+    is_ew = bin_mode == "equal_width"
+    fig, ax = plt.subplots(figsize=figsize or DEFAULT_BAR_FIGSIZE)
+    x = ability["vent"].to_numpy(dtype=float) + 1
+    y = ability["draft_rate"].to_numpy(dtype=float)
+    counts = ability["n"].to_numpy(dtype=int)
+    if is_ew:
+        bar_colors = count_weighted_bar_colors(counts, cmap_name="Blues")
+    else:
+        bar_colors = ["steelblue"] * len(x)
+    y_scale_mode = str(y_scale).strip().lower()
+    plot_rate_bars_hero(
+        ax,
+        x,
+        y,
+        counts,
+        bar_colors,
+        y_scale=y_scale_mode,
+        y_display_max=y_display_max if y_scale_mode != "log" else None,
+        tick_step=y_tick_step if y_scale_mode != "log" else None,
+        log_y_ceiling=log_y_ceiling,
+    )
+    ax.set_xticks(x)
+    if is_ew:
+        ax.set_xticklabels(
+            [format_poolq_tick(v) for v in ability["x_center"]],
+            fontsize=7,
+            rotation=45,
+            ha="right",
+        )
+        ax.set_xlabel(
+            rf"Season-standardized PPM bin midpoint · {bin_badge}",
+            labelpad=2,
+        )
+    else:
+        ax.set_xticklabels([str(int(v)) for v in x], fontsize=7)
+        ax.set_xlabel(
+            rf"Own-performance quantile ($1$ = lowest season-standardized PPM) · {bin_badge}",
+            labelpad=2,
+        )
+    ylab = r"Mean $Y_{\mathrm{draft}}$"
+    if y_scale_mode == "log":
+        ylab += " (log scale)"
+    ax.set_ylabel(ylab)
+    set_wrapped_ax_title(
+        ax,
+        [
+            (
+                f"MBB · own performance · {hero_population_band_label(dft=spec.dft)} · "
+                f"season-standardized PPM"
+            ),
+            (
+                f"{panel_rows_label(spec.panel_rows)} · {bin_badge} · "
+                f"{spec.plot_spec_line} · POST-QC panel{_y_label_note()}"
+            ),
+        ],
+        fontsize=10,
+        pad=10,
+        fontweight="bold",
+    )
+    ax.grid(axis="y", alpha=0.25, linewidth=0.5)
+    pop = spec.population_label
+    y_mode = str(spec.y_draft_mode).strip().lower()
+    perf = str(spec.perf_metric).strip().upper()
+    ew_note = "equal-width bins on observed PPM z range" if is_ew else "~equal counts per quantile"
+    cap_note = ""
+    if y_scale_mode == "log":
+        cap_note = "log y-axis; zero-rate bins at 0.01% floor"
+    elif y_display_max is not None:
+        cap_note = f"y cap {y_display_max:.0%} (linear); clipped bars show true rate at top"
+    finalize_bar_figure(
+        fig,
+        [
+            (
+                f"MBB own-performance · {bin_badge} · {perf} z · {seasons_short} · "
+                f"n={prov.n_rows:,} · drafts={prov.n_drafts:,}"
+            ),
+            (
+                f"min{spec.min_minutes:g} mg{spec.min_team_season_games} · {pop} · "
+                f"Y={y_mode} · winsor {spec.winsor_lo:g}–{spec.winsor_hi:g} · {ew_note}"
+                + (f" · {cap_note}" if cap_note else "")
+            ),
+        ],
+        rotated_x=is_ew,
+        top=0.86,
+    )
+    png = out_dir / (png_name or f"Ch3_Figure_X1_ability_{bin_badge.lower()}_{_filename_core()}.png")
+    fig.savefig(png, dpi=PLOT_DPI, facecolor="white")
+    plt.close(fig)
+    print(f"Wrote {png}")
+    return png
 
 
 def build_side_by_side(
@@ -938,6 +1213,14 @@ def add_hero_spec_args(parser: argparse.ArgumentParser) -> None:
         ),
     )
     parser.add_argument(
+        "--write-membership",
+        action="store_true",
+        help=(
+            "Write last-ps (or all-ps) membership gzip + last-season censoring table. "
+            "Always on when --season-max >= 2025."
+        ),
+    )
+    parser.add_argument(
         "--side-by-side",
         action="store_true",
         help="Also write talent|roster pair PNG + caption (default: HERO single panel only).",
@@ -947,12 +1230,23 @@ def add_hero_spec_args(parser: argparse.ArgumentParser) -> None:
         action="store_true",
         help="Also write single-panel naïve ability ventile PNG (flipbook 2.2).",
     )
+    from sports_pipeline.perf_metric import PERF_METRIC_BOX_ONLY
+
+    _perf_choices = tuple(
+        sorted(
+            set(PERF_METRIC_BOX_ONLY)
+            | {"bpm", "obpm", "opm", "dbpm", "dpm", "per", "ws40", "ws", "tspct", "ts_pct"}
+        )
+    )
     parser.add_argument(
         "--perf-metric",
         type=str,
         default="ppm",
-        choices=("ppm", "obpm", "opm", "bpm", "dbpm", "dpm"),
-        help="Own-ability + LOO teammate perf source (default ppm). SR merge required for obpm/bpm.",
+        choices=_perf_choices,
+        help=(
+            "Own-ability + LOO teammate perf column (default ppm). "
+            "points/minutes = ESPN box only; bpm/opm/dpm need SR merge."
+        ),
     )
 
 
@@ -980,6 +1274,7 @@ def hero_spec_from_args(args: argparse.Namespace) -> PassAHeroSpec:
         dft=bool(args.dft),
         panel_rows=panel_rows,
         roster_x=normalize_roster_x(str(args.roster_x)),
+        write_membership=bool(getattr(args, "write_membership", False)),
     )
 
 
@@ -1014,13 +1309,18 @@ def main() -> None:
     ensure_hero_dirs()
     out_dir.mkdir(parents=True, exist_ok=True)
     seasons = seasons_label(_w().season_min, _w().season_max)
+    from sports_pipeline import paths as mbb_paths
+
+    lu = mbb_paths.draft_lookup_csv()
+    lu_disp = lu.relative_to(REPO) if lu.is_relative_to(REPO) else lu
     print(
         f"Pass A · seasons {seasons} ({_w().season_min}–{_w().season_max}) · "
         f"perf={spec.perf_metric} · "
         f"{spec.bin_mode_slug} min={spec.min_minutes:g} mg={spec.min_team_season_games} "
         f"winsor={spec.winsor_lo}–{spec.winsor_hi} "
         f"pop={population_slug(dft=spec.dft)} panel={spec.panel_rows} "
-        f"roster_x={normalize_roster_x(spec.roster_x)} Y={spec.y_draft_mode}"
+        f"roster_x={normalize_roster_x(spec.roster_x)} Y={spec.y_draft_mode} "
+        f"lookup={lu_disp}"
         + (f" tag={spec.output_tag}" if spec.output_tag else "")
         + (f" · out={out_dir.relative_to(REPO)}" if out_dir != OUT else ""),
         flush=True,

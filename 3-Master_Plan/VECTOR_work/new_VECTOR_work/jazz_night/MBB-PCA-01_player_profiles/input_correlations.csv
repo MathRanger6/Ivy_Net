@@ -1,0 +1,19 @@
+view,feature1,feature2,correlation
+Final eligible season,mean_game_ppm,mean_game_ppm,0.9999999999999998
+Final eligible season,mean_game_ppm,mean_minutes,0.5937533184879838
+Final eligible season,mean_game_ppm,mean_peer_ppm,-0.11377901665110275
+Final eligible season,mean_minutes,mean_game_ppm,0.5937533184879838
+Final eligible season,mean_minutes,mean_minutes,1.0
+Final eligible season,mean_minutes,mean_peer_ppm,-0.28207156427796737
+Final eligible season,mean_peer_ppm,mean_game_ppm,-0.11377901665110275
+Final eligible season,mean_peer_ppm,mean_minutes,-0.28207156427796737
+Final eligible season,mean_peer_ppm,mean_peer_ppm,1.0
+All seasons,mean_game_ppm,mean_game_ppm,1.0
+All seasons,mean_game_ppm,mean_minutes,0.571347885820094
+All seasons,mean_game_ppm,mean_peer_ppm,-0.08862024350127125
+All seasons,mean_minutes,mean_game_ppm,0.571347885820094
+All seasons,mean_minutes,mean_minutes,0.9999999999999998
+All seasons,mean_minutes,mean_peer_ppm,-0.28783040367811513
+All seasons,mean_peer_ppm,mean_game_ppm,-0.08862024350127123
+All seasons,mean_peer_ppm,mean_minutes,-0.28783040367811513
+All seasons,mean_peer_ppm,mean_peer_ppm,0.9999999999999998

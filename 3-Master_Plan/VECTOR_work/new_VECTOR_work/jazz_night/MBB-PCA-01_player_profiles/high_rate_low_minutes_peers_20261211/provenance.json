@@ -1,0 +1,42 @@
+{
+  "date": "2026-12-11",
+  "source": "/Users/charleslevine/Library/CloudStorage/Dropbox/1-Documents/00- Dissertation/0-Next_Chapter/Code_and_Data/New SQL and PY Code/Cursor Workspace PDE/3-Master_Plan/VECTOR_work/new_VECTOR_work/jazz_night/MBB-PCA-01_player_profiles/PC3_followup_20261211/PC3_player_membership.csv.gz",
+  "source_sha256": "fda0140824027fa784152607197a2af7bf1d513b8d26b8746c76342b943eea16",
+  "view": "Final eligible season",
+  "target": "mean_game_ppm >= 0.45 and mean_minutes < 10",
+  "n_target": 436,
+  "comparison_groups": [
+    "High scoring, <10 minutes (target)",
+    "High scoring, \u226510 minutes",
+    "Lower scoring, <10 minutes",
+    "All final-season players"
+  ],
+  "own_band_edges": [
+    "0.45",
+    "0.50",
+    "0.55",
+    "0.60",
+    "0.70",
+    "infinity"
+  ],
+  "population_peer_percentiles": {
+    "0.5": 0.3123899895221858,
+    "0.75": 0.33707359822221117,
+    "0.9": 0.3621499518417902
+  },
+  "weighting": "Equal player weight; centroids average eligible positive-minute games equally.",
+  "group_selection": "Descriptive thresholds; not based on outcomes or fitted to maximize peer differences. Narrow bands are supplementary, not exact matching.",
+  "uncertainty": "No inferential tests or confidence intervals; plotted bars are interquartile ranges. Shared team/game dependence not adjusted.",
+  "PCA_refit": false,
+  "new_exclusions": false,
+  "protected_sha256": {
+    "/Users/charleslevine/Library/CloudStorage/Dropbox/1-Documents/00- Dissertation/0-Next_Chapter/Code_and_Data/New SQL and PY Code/Cursor Workspace PDE/3-Master_Plan/VECTOR_work/new_VECTOR_work/jazz_night/MBB-PCA-01_player_profiles/PC3_followup_20261211/PC3_player_membership.csv.gz": "fda0140824027fa784152607197a2af7bf1d513b8d26b8746c76342b943eea16",
+    "/Users/charleslevine/Library/CloudStorage/Dropbox/1-Documents/00- Dissertation/0-Next_Chapter/Code_and_Data/New SQL and PY Code/Cursor Workspace PDE/3-Master_Plan/VECTOR_work/new_VECTOR_work/jazz_night/MBB-PCA-01_player_profiles/fit_frozen.json": "224b23405fbaee14229e3539111cdd15591eb49d467d11c28096f88c239aef8b",
+    "/Users/charleslevine/Library/CloudStorage/Dropbox/1-Documents/00- Dissertation/0-Next_Chapter/Code_and_Data/New SQL and PY Code/Cursor Workspace PDE/3-Master_Plan/VECTOR_work/new_VECTOR_work/jazz_night/MBB-PCA-01_player_profiles/PCA_draft_status_overlay.png": "5239dcaa916e119d99581a569c4e20e8d479908099a398996e1a74749bcd1682",
+    "/Users/charleslevine/Library/CloudStorage/Dropbox/1-Documents/00- Dissertation/0-Next_Chapter/Code_and_Data/New SQL and PY Code/Cursor Workspace PDE/3-Master_Plan/VECTOR_work/new_VECTOR_work/jazz_night/MBB-PCA-01_player_profiles/PCA_component_weights.png": "f616223b09fd50f123de94e793a10959f0829d7bd3f7c4750e6c617393a8ec96",
+    "/Users/charleslevine/Library/CloudStorage/Dropbox/1-Documents/00- Dissertation/0-Next_Chapter/Code_and_Data/New SQL and PY Code/Cursor Workspace PDE/3-Master_Plan/VECTOR_work/new_VECTOR_work/jazz_night/MBB-PCA-01_player_profiles/PCA_draft_status_reveal_normalized.png": "38aa409393630c38498c2c52b8e7b4302909f7f5bbbf741c773ee3430b2e6706",
+    "/Users/charleslevine/Library/CloudStorage/Dropbox/1-Documents/00- Dissertation/0-Next_Chapter/Code_and_Data/New SQL and PY Code/Cursor Workspace PDE/3-Master_Plan/VECTOR_work/new_VECTOR_work/jazz_night/MBB-PCA-01_player_profiles/PCA_unlabelled_all_pairs.png": "3cacc676a9ddcfeb79848c463690b671488c10c39035e9053e9c71e9813c2258",
+    "/Users/charleslevine/Library/CloudStorage/Dropbox/1-Documents/00- Dissertation/0-Next_Chapter/Code_and_Data/New SQL and PY Code/Cursor Workspace PDE/3-Master_Plan/VECTOR_work/new_VECTOR_work/jazz_night/MBB-PCA-01_player_profiles/PC3_followup_20261211/PC3_distributions_by_draft_status.png": "b78b1f1fd65a70571727cc5ce2dd45202cc1eb78bfd6a4e2979f35e1073b4fa7",
+    "/Users/charleslevine/Library/CloudStorage/Dropbox/1-Documents/00- Dissertation/0-Next_Chapter/Code_and_Data/New SQL and PY Code/Cursor Workspace PDE/3-Master_Plan/VECTOR_work/new_VECTOR_work/jazz_night/MBB-PCA-01_player_profiles/PC3_followup_20261211/PC3_tail_in_original_performance_minutes.png": "e85f9795f8001765744487ad081d876813c50e8e08c43e5e8e5d050a508984db"
+  }
+}

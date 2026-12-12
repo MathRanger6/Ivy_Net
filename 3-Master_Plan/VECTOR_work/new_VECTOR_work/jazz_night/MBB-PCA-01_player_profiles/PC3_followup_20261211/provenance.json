@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-11",
+  "question": "Inspect PC3 for high-performing low-minute players; show both draft groups without refitting.",
+  "PC3_cutoffs": {
+    "Final eligible season": -0.7380440220178571,
+    "All seasons": -0.7423684790185084
+  },
+  "tail_rule": "Bottom tenth separately in each view, based on all players irrespective of outcome. Ties included.",
+  "explicit_profile": {
+    "mean_game_ppm_min_inclusive": 0.45,
+    "mean_minutes_max_exclusive": 10,
+    "purpose": "Exploratory descriptive check, not exclusion or validated talent threshold"
+  },
+  "standardization_and_PCA_unchanged": true,
+  "protected_sha256": {
+    "/Users/charleslevine/Library/CloudStorage/Dropbox/1-Documents/00- Dissertation/0-Next_Chapter/Code_and_Data/New SQL and PY Code/Cursor Workspace PDE/3-Master_Plan/VECTOR_work/new_VECTOR_work/jazz_night/MBB-PCA-01_player_profiles/fit_frozen.json": "224b23405fbaee14229e3539111cdd15591eb49d467d11c28096f88c239aef8b",
+    "/Users/charleslevine/Library/CloudStorage/Dropbox/1-Documents/00- Dissertation/0-Next_Chapter/Code_and_Data/New SQL and PY Code/Cursor Workspace PDE/3-Master_Plan/VECTOR_work/new_VECTOR_work/jazz_night/MBB-PCA-01_player_profiles/player_scores_with_labels_revealed.csv.gz": "4f84490b7c6f65851ab205a4d4e2e348a1d47eef88c62b99ed3d8bfad6f6b8f8",
+    "/Users/charleslevine/Library/CloudStorage/Dropbox/1-Documents/00- Dissertation/0-Next_Chapter/Code_and_Data/New SQL and PY Code/Cursor Workspace PDE/3-Master_Plan/VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/player_centroids_v1_20261211/player_centroids.csv.gz": "74a7ac67f0d171978ec3d01ccc72b6a1cdd675747bc30657120a717030f429fd",
+    "/Users/charleslevine/Library/CloudStorage/Dropbox/1-Documents/00- Dissertation/0-Next_Chapter/Code_and_Data/New SQL and PY Code/Cursor Workspace PDE/3-Master_Plan/VECTOR_work/new_VECTOR_work/jazz_night/MBB-PCA-01_player_profiles/PCA_draft_status_overlay.png": "5239dcaa916e119d99581a569c4e20e8d479908099a398996e1a74749bcd1682",
+    "/Users/charleslevine/Library/CloudStorage/Dropbox/1-Documents/00- Dissertation/0-Next_Chapter/Code_and_Data/New SQL and PY Code/Cursor Workspace PDE/3-Master_Plan/VECTOR_work/new_VECTOR_work/jazz_night/MBB-PCA-01_player_profiles/PCA_component_weights.png": "f616223b09fd50f123de94e793a10959f0829d7bd3f7c4750e6c617393a8ec96",
+    "/Users/charleslevine/Library/CloudStorage/Dropbox/1-Documents/00- Dissertation/0-Next_Chapter/Code_and_Data/New SQL and PY Code/Cursor Workspace PDE/3-Master_Plan/VECTOR_work/new_VECTOR_work/jazz_night/MBB-PCA-01_player_profiles/PCA_draft_status_reveal_normalized.png": "38aa409393630c38498c2c52b8e7b4302909f7f5bbbf741c773ee3430b2e6706",
+    "/Users/charleslevine/Library/CloudStorage/Dropbox/1-Documents/00- Dissertation/0-Next_Chapter/Code_and_Data/New SQL and PY Code/Cursor Workspace PDE/3-Master_Plan/VECTOR_work/new_VECTOR_work/jazz_night/MBB-PCA-01_player_profiles/PCA_unlabelled_all_pairs.png": "3cacc676a9ddcfeb79848c463690b671488c10c39035e9053e9c71e9813c2258"
+  },
+  "new_filters": false,
+  "outcomes": "Recorded drafted through 2025; no recorded draft is not confirmed lifetime nonselection.",
+  "stage": "Descriptive follow-up after outcome reveal; not a new blind fit"
+}

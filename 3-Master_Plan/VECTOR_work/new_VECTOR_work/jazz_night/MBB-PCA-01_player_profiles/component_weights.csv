@@ -1,0 +1,19 @@
+view,component,feature,coefficient_on_standardized_input,correlation_with_component
+Final eligible season,PC1,mean_game_ppm,0.631444605311973,0.8248519760692481
+Final eligible season,PC1,mean_minutes,0.6797428843236277,0.8879437034327713
+Final eligible season,PC1,mean_peer_ppm,-0.37313177515966334,-0.48741960812637425
+Final eligible season,PC2,mean_game_ppm,0.4128453172922176,0.39445212347547504
+Final eligible season,PC2,mean_minutes,0.11261896641142624,0.10760153642037695
+Final eligible season,PC2,mean_peer_ppm,0.9038117682318095,0.8635449071808616
+Final eligible season,PC3,mean_game_ppm,-0.6563813330772704,-0.40500214797003287
+Final eligible season,PC3,mean_minutes,0.724752771375051,0.4471888738487053
+Final eligible season,PC3,mean_peer_ppm,0.20951602795940963,0.12927613428598345
+All seasons,PC1,mean_game_ppm,0.6258442190088341,0.8107794749529419
+All seasons,PC1,mean_minutes,0.6852298346607262,0.8877133776967439
+All seasons,PC1,mean_peer_ppm,-0.37253065273082714,-0.4826124422836824
+All seasons,PC2,mean_game_ppm,0.4399764103641999,0.42413298398499394
+All seasons,PC2,mean_minutes,0.08421273869576783,0.08118026173952964
+All seasons,PC2,mean_peer_ppm,0.8940519967901146,0.8618574366804036
+All seasons,PC3,mean_game_ppm,-0.6440029284531676,-0.4034201964342129
+All seasons,PC3,mean_minutes,0.7234419730235394,0.45318288158549835
+All seasons,PC3,mean_peer_ppm,0.24878090724883276,0.15584283554807665

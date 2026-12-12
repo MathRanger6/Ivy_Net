@@ -1,0 +1,18 @@
+last_college_season,n_athletes,n_y1,n_censored,note
+2009,1477,44,0,follow-up through 2025 draft treated as observed
+2010,1515,51,0,follow-up through 2025 draft treated as observed
+2011,1522,46,0,follow-up through 2025 draft treated as observed
+2012,1445,50,0,follow-up through 2025 draft treated as observed
+2013,1464,44,0,follow-up through 2025 draft treated as observed
+2014,1554,43,0,follow-up through 2025 draft treated as observed
+2015,1550,45,0,follow-up through 2025 draft treated as observed
+2016,1495,43,0,follow-up through 2025 draft treated as observed
+2017,1540,49,0,follow-up through 2025 draft treated as observed
+2018,1620,50,0,follow-up through 2025 draft treated as observed
+2019,1550,51,0,follow-up through 2025 draft treated as observed
+2020,1501,49,0,follow-up through 2025 draft treated as observed
+2021,1056,50,0,follow-up through 2025 draft treated as observed
+2022,1498,43,0,follow-up through 2025 draft treated as observed
+2023,1423,48,0,follow-up through 2025 draft treated as observed
+2024,1638,43,1595,Y=0 still draft-eligible after June 2025 (right-censored)
+2025,4507,46,4461,Y=0 still draft-eligible after June 2025 (right-censored)

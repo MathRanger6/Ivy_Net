@@ -458,3 +458,9 @@ The complete Jazz Night folder now lives beside the working manuscript at `new_V
 No players, bins, plots, calculated results or lock decisions changed. Historical provenance and archived snapshots were preserved. Active document links and reproduction paths were adjusted to the new location. Old locations redirect to the same files, so prior links continue to work without creating another editable copy. The shared Word manuscript remains at its existing path for Charles and Alex; shared transcripts and source data remain in their established locations and are linked from the guide.
 
 **Our scientific return point is unchanged:** corrected JN-03 v2 awaits review; no temperature fitting has begun. This relocation is not a new experimental branch. A file-by-file relocation record is kept in [HOUSEKEEPING_20261027.md](HOUSEKEEPING_20261027.md).
+
+## 16. MBB-TOP7-01: recover the high-performance naive/HERO pair
+
+**Current branch record:** [MBB-TOP7-01 - top-7% naive/HERO recovery](../../../Branch_Documents/MBB-TOP7-01_top7_naive_HERO_pair.md).
+
+The full record, recovered plots, verification, and next action now live in `3-Master_Plan/Branch_Documents/`. The top-7% HERO exists; its matching naive companion has not yet been located. This walkthrough retains the chronological pointer; update the linked record rather than a second copy.

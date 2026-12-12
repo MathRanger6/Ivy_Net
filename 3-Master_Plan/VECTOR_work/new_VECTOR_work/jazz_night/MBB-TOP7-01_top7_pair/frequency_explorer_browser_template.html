@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Basketball frequency explorer</title>
+<style>
+:root{color-scheme:light dark;--bg:#fff;--fg:#20252b;--muted:#59616c;--line:#c5cbd2;--blue:#3f7da8;--orange:#c65000;--panel:#f2f5f7}
+@media(prefers-color-scheme:dark){:root{--bg:#171b20;--fg:#edf1f5;--muted:#b7c0cb;--line:#515c68;--blue:#82bae0;--orange:#ffad76;--panel:#242b33}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,-apple-system,sans-serif}main{max-width:1320px;margin:auto;padding:24px}h1{font-size:25px;margin:0 0 4px}h2{font-size:18px;margin:0}p{margin:6px 0 14px}.muted{color:var(--muted)}.controls,.angles{display:flex;flex-wrap:wrap;gap:12px;margin:16px 0}.controls label{display:flex;flex-direction:column;gap:4px;font-size:13px}.angles label{display:flex;align-items:center;gap:8px}select,button{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:5px;padding:7px 9px}button{cursor:pointer}input[type=range]{width:145px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}.chart{min-width:0}.chart canvas{display:block;width:100%;height:440px;touch-action:none;cursor:grab}.chart canvas:active{cursor:grabbing}.counts{font-size:13px;color:var(--muted)}.limit{font-weight:600}.warning{padding:10px 12px;background:var(--panel)}.readout{padding:10px 12px;background:var(--panel);font-variant-numeric:tabular-nums}.small{font-size:13px}footer{margin-top:25px;border-top:1px solid var(--line);padding-top:14px}details{margin-top:16px}summary{cursor:pointer}.actions{display:flex;gap:10px;flex-wrap:wrap}@media(max-width:800px){.grid{grid-template-columns:1fr}main{padding:16px}.chart canvas{height:400px}}
+</style></head>
+<body><main>
+<h1>Basketball frequency explorer</h1>
+<p class="muted">Minutes × game PPM × frequency · 2009–2025 · exact observed combinations</p>
+<p>Drag either chart to rotate both, or use the angle sliders. Click a tower’s tip for its exact count and percentage.</p>
+<div class="controls">
+ <label>Season view<select id="cohort"><option value="0">All seasons</option><option value="1">Final eligible season</option></select></label>
+ <label>Same-game peer mean PPM<select id="peer"><option value="0">0–&lt;0.2</option><option value="1" selected>0.2–&lt;0.4</option><option value="2">0.4–&lt;0.6</option><option value="3">≥0.6</option></select></label>
+ <label>Tower height<select id="metric"><option value="counts">Number of game records</option><option value="percentages">Percent of panel records</option></select></label>
+ <label>Height scales<select id="scaling"><option value="panel">Separate scale for each panel</option><option value="row">Separate scale for each draft group</option><option value="shared">Shared scale for both groups</option></select></label>
+ <label>PPM display<select id="extent"><option value="2.5">Detail: 0–2.5</option><option value="7.2">Full range: 0–7.2</option></select></label>
+</div>
+<p id="scaleNote" class="warning" aria-live="polite"></p>
+<div class="angles">
+ <label for="yaw">Rotation <input id="yaw" type="range" min="-180" max="180" value="-55"><output id="yawValue">−55°</output></label>
+ <label for="pitch">Elevation <input id="pitch" type="range" min="0" max="85" value="28"><output id="pitchValue">28°</output></label>
+ <button id="reset">Reset angle</button>
+ <button id="tallest">Inspect tallest towers</button>
+</div>
+<div class="grid">
+ <section class="chart"><h2>No recorded draft by 2025</h2><p id="counts0" class="counts"></p><p id="limit0" class="limit"></p><canvas id="plot0" role="img" aria-label="Frequency towers for players with no recorded draft by 2025"></canvas><div id="readout0" class="readout" aria-live="polite" hidden></div></section>
+ <section class="chart"><h2>Recorded drafted by 2025</h2><p id="counts1" class="counts"></p><p id="limit1" class="limit"></p><canvas id="plot1" role="img" aria-label="Frequency towers for recorded draftees"></canvas><div id="readout1" class="readout" aria-live="polite" hidden></div></section>
+</div>
+<p class="small muted">Each percentage denominator is all positive-minute game records in that draft-status / peer-range panel. The detail view does not renormalize percentages. Games repeat players; these heights are not draft probabilities.</p>
+<details><summary>What is retained, and what this measure means</summary><p>All 16,086 saved coordinate rows across both season views are embedded here; no sampling or new bins. Existing eligibility and final-team-season choices are unchanged. Low-minute positive appearances remain. Zero-minute records have undefined PPM and remain in the underlying research files.</p><p>The peer measure is the same-game equal-weight mean of other eligible teammates’ valid points-per-minute rates. It describes realized teammate performance, not a fitted roster-pressure score or pregame ability. No recorded draft by 2025 does not establish lifetime nonselection. Height scaling changes only the view; all counts and percentages stay fixed.</p></details>
+<footer class="small muted">Source: saved ESPN game records and the expanded 2009–2025 membership / draft lookup. Browser version created 11 December 2026. All data are embedded; no installation, sign-in or internet connection is required when opening the saved file.</footer>
+</main>
+<script id="research-data" type="application/json">__PAYLOAD__</script>
+<script>
+(()=>{
+'use strict';
+const data=JSON.parse(document.getElementById('research-data').textContent);
+const $=id=>document.getElementById(id), ids=['cohort','peer','metric','scaling','extent'];
+const state={cohort:0,peer:1,metric:'counts',scaling:'panel',extent:2.5,yaw:-55,pitch:28};
+const countLimits=[[2000,35000,5000,250],[25,200,50,5]],percentLimits=[[2,3,2.5,3],[1,.6,.7,2.5]];
+const ticks={2000:[0,500,1000,1500,2000],35000:[0,10000,20000,30000,35000],5000:[0,1000,2000,3000,4000,5000],250:[0,50,100,150,200,250],25:[0,5,10,15,20,25],200:[0,50,100,150,200],50:[0,10,20,30,40,50],5:[0,1,2,3,4,5]};
+const grouped=new Map();
+for(const r of data.rows){const k=r.slice(0,3).join(':');if(!grouped.has(k))grouped.set(k,[]);grouped.get(k).push(r)}
+let selected=[null,null],hit=[[],[]],drawPending=false;
+function rows(status){return grouped.get(`${state.cohort}:${status}:${state.peer}`)}
+function ceiling(status){if(state.scaling==='panel')return(state.metric==='counts'?countLimits:percentLimits)[status][state.peer];if(state.scaling==='row')return(state.metric==='counts'?[35000,200]:[3,2.5])[status];return state.metric==='counts'?35000:3}
+function palette(){const c=getComputedStyle(document.documentElement);return Object.fromEntries(['bg','fg','muted','line','blue','orange'].map(k=>[k,c.getPropertyValue('--'+k).trim()]))}
+function updateReadout(status){const r=selected[status],box=$('readout'+status);box.hidden=!r;if(r)box.textContent=`${r[3]} minutes · ${r[4].toFixed(4)} PPM: ${r[5].toLocaleString()} game records = ${r[6].toFixed(4)}% of ${r[7].toLocaleString()} records in this panel.`}
+function render(){
+ drawPending=false;const colors=palette(),metric=state.metric==='counts'?5:6;
+ $('yawValue').value=Math.round(state.yaw)+'°';$('pitchValue').value=Math.round(state.pitch)+'°';$('yaw').value=state.yaw;$('pitch').value=state.pitch;
+ $('scaleNote').textContent=state.scaling==='shared'?'Shared height scales: apparent heights can be compared between panels.':`${state.scaling==='panel'?'Different panel':'Different draft-group'} height scales: compare shapes and locations, not apparent heights between panels. Numeric limits stay fixed between both season views.`;
+ for(let status=0;status<2;status++){
+  const zmax=ceiling(status),rr=rows(status),visible=rr.filter(r=>r[4]<=state.extent),co=state.cohort===0?'All seasons':'Final eligible season';
+  const summary=data.panel_counts.find(r=>r.cohort===co&&r.Y_draft===status&&r.peer_slice===state.peer);
+  const above=rr.filter(r=>r[4]>state.extent).reduce((s,r)=>s+r[5],0);
+  $('counts'+status).textContent=`${summary.game_records.toLocaleString()} game records · ${summary.players.toLocaleString()} players · ${above.toLocaleString()} records above the PPM display`;
+  $('limit'+status).textContent=`Height: 0–${zmax.toLocaleString()} ${state.metric==='counts'?'game records':'% of panel records'}`;
+  const canvas=$('plot'+status),ctx=canvas.getContext('2d'),w=canvas.clientWidth,h=canvas.clientHeight,dpr=window.devicePixelRatio||1;
+  canvas.width=w*dpr;canvas.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
+  const a=state.yaw*Math.PI/180,b=state.pitch*Math.PI/180,scale=Math.min(w*.51,h*.66);
+  function project(x,y,z){const X=x/70-.5,Y=y/state.extent-.5,Z=z/zmax-.5,u=X*Math.cos(a)-Y*Math.sin(a),v=X*Math.sin(a)+Y*Math.cos(a);return[w/2+scale*u,h/2-scale*(Z*Math.cos(b)-v*Math.sin(b))]}
+  function line(p,q){ctx.beginPath();ctx.moveTo(p[0],p[1]);ctx.lineTo(q[0],q[1]);ctx.stroke()}
+  ctx.strokeStyle=colors.line;ctx.lineWidth=.7;ctx.globalAlpha=.7;
+  for(const x of [0,70])for(const y of [0,state.extent])line(project(x,y,0),project(x,y,zmax));
+  for(const z of [0,zmax])for(const x of [0,70])line(project(x,0,z),project(x,state.extent,z));
+  for(const z of [0,zmax])for(const y of [0,state.extent])line(project(0,y,z),project(70,y,z));
+  ctx.strokeStyle=status?colors.orange:colors.blue;ctx.fillStyle=ctx.strokeStyle;ctx.globalAlpha=.7;hit[status]=[];
+  for(const r of visible){const p=project(r[3],r[4],r[metric]);line(project(r[3],r[4],0),p);ctx.beginPath();ctx.arc(p[0],p[1],1.3,0,Math.PI*2);ctx.fill();hit[status].push({x:p[0],y:p[1],r})}
+  ctx.globalAlpha=1;ctx.fillStyle=colors.muted;ctx.font='11px system-ui';
+  for(const n of [0,20,40,60]){const p=project(n,0,0);ctx.fillText(String(n),p[0],p[1]+15)}
+  for(const n of(state.extent===2.5?[0,1,2]:[0,2,4,6])){const p=project(0,n,0);ctx.fillText(String(n),p[0]-12,p[1]+13)}
+  for(const n of(state.metric==='counts'?ticks[zmax]:[0,zmax/4,zmax/2,3*zmax/4,zmax])){const p=project(0,0,n);ctx.fillText(state.metric==='counts'?(n>=1000?(n/1000)+'k':String(n)):Number(n.toFixed(3))+'%',p[0]-35,p[1])}
+  ctx.font='12px system-ui';ctx.fillStyle=colors.fg;
+  for(const [label,p,dy]of[['Minutes in game',project(70,0,0),35],['Game PPM',project(0,state.extent,0),35],[state.metric==='counts'?'Game records':'% of panel records',project(0,0,zmax),-16]])ctx.fillText(label,Math.max(6,Math.min(w-130,p[0])),p[1]+dy);
+  const pick=selected[status];if(pick&&pick[4]<=state.extent){const p=project(pick[3],pick[4],pick[metric]);ctx.strokeStyle=colors.fg;ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(p[0],p[1],6,0,Math.PI*2);ctx.stroke()}
+  updateReadout(status);
+ }
+ document.documentElement.dataset.rendered='true';
+}
+function schedule(){if(!drawPending){drawPending=true;requestAnimationFrame(render)}}
+for(const id of ids)$(id).addEventListener('change',()=>{state[id]=['cohort','peer','extent'].includes(id)?Number($(id).value):$(id).value;selected=[null,null];schedule()});
+for(const id of ['yaw','pitch'])$(id).addEventListener('input',()=>{state[id]=Number($(id).value);schedule()});
+$('reset').addEventListener('click',()=>{state.yaw=-55;state.pitch=28;schedule()});
+$('tallest').addEventListener('click',()=>{const f=state.metric==='counts'?5:6;selected=[0,1].map(status=>rows(status).filter(r=>r[4]<=state.extent).reduce((a,b)=>b[f]>a[f]?b:a));schedule()});
+for(let status=0;status<2;status++){
+ const canvas=$('plot'+status);let drag=null;
+ canvas.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,yaw:state.yaw,pitch:state.pitch,moved:false};canvas.setPointerCapture(e.pointerId)});
+ canvas.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>4)drag.moved=true;if(drag.moved){state.yaw=((drag.yaw+dx*.45+540)%360)-180;state.pitch=Math.max(0,Math.min(85,drag.pitch-dy*.3));schedule()}});
+ canvas.addEventListener('pointerup',e=>{if(!drag)return;if(!drag.moved){const b=canvas.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;let best=100,found=null;for(const p of hit[status]){const dd=(p.x-x)**2+(p.y-y)**2;if(dd<best){best=dd;found=p.r}}selected[status]=found;schedule()}drag=null});
+ canvas.addEventListener('pointercancel',()=>{drag=null});
+ new ResizeObserver(schedule).observe(canvas);
+}
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',schedule);
+render();
+})();
+</script>
+</body></html>

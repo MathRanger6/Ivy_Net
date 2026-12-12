@@ -1,0 +1,42 @@
+{
+  "picker": "min |\u0394 career PPM| among drafted/undrafted with same position_main",
+  "career_ppm_gap": 0.0,
+  "position_main": "forward",
+  "match_position_arg": "forward",
+  "left": {
+    "athlete_id": 61654,
+    "last_ps_perf_z": -0.07270427135973216,
+    "Y_draft": 1,
+    "n_games_in_scatter": 107,
+    "season": 2015,
+    "ols_slope": -0.08476640823804955,
+    "ols_intercept": 1.0892005930862678,
+    "n_games": 107,
+    "career_ppm": 0.30425621576064055,
+    "position_main": "forward"
+  },
+  "right": {
+    "athlete_id": 4066932,
+    "last_ps_perf_z": -0.5076131993547925,
+    "Y_draft": 0,
+    "n_games_in_scatter": 125,
+    "season": 2020,
+    "ols_slope": -0.0626167200714493,
+    "ols_intercept": 1.067129486838346,
+    "n_games": 125,
+    "career_ppm": 0.30425621576064055,
+    "position_main": "forward"
+  },
+  "ols_spec": "loo_game_y = intercept + slope * game_x (OLS unweighted on games)",
+  "swap_axes": false,
+  "png": "5-Manuscript/03_Data_and_Empirics/notes/outputs/20261209_game_ppm_loo_scatter/game_ppm_vs_loo_ppm_matched_ppm_forward_teamnorm_minwt_scatter.png",
+  "game_metric": "ppm",
+  "loo_weight": "minutes",
+  "rate_normalize": "team-ppm",
+  "x_label": "Focal PPM / team PPM ($1 \\approx$ team avg)",
+  "y_label": "Teammate min-wt LOO / team PPM",
+  "team_rate_normalize": "team_game_ppm = sum(player points) / sum(player minutes) in box for (team_id, game_id). Focal x and teammate LOO y use player_ppm / team_game_ppm for that game (same divisor).",
+  "bpm_imputation": null,
+  "cohort": "2009-2021 box QC mg10",
+  "timestamp_utc": "2026-12-09T21:58:57.569010+00:00"
+}

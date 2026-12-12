@@ -1,0 +1,33 @@
+{
+  "picker": "fixed athlete_ids [51383, 4065805]",
+  "left": {
+    "athlete_id": 51383,
+    "last_ps_perf_z": -0.4185379732430954,
+    "Y_draft": 1,
+    "n_games_in_scatter": 73,
+    "season": 2012,
+    "ols_slope": -0.05635750880600164,
+    "ols_intercept": 4.454329549090104,
+    "n_games": 73,
+    "career_ppm": 0.24904761904761905
+  },
+  "right": {
+    "athlete_id": 4065805,
+    "last_ps_perf_z": 4.400891525803944,
+    "Y_draft": 0,
+    "n_games_in_scatter": 128,
+    "season": 2020,
+    "ols_slope": -0.027180500834560674,
+    "ols_intercept": 3.3845362846440312,
+    "n_games": 128,
+    "career_ppm": 0.716398546964193
+  },
+  "ols_spec": "loo_game_y = intercept + slope * game_x (unweighted, per player)",
+  "png": "5-Manuscript/03_Data_and_Empirics/notes/outputs/20261209_game_ppm_loo_scatter/game_bpm_vs_loo_bpm_marshall_howard_scatter.png",
+  "game_metric": "bpm",
+  "x_label": "Imputed game BPM (season BPM $\\times$ game PPM / season PPM)",
+  "y_label": "LOO teammate imputed game BPM (excl. self)",
+  "bpm_imputation": "Sports-Reference BPM is player-season only. Each game uses season_bpm * (game_ppm / season_ppm) for focal player and teammates; then same-game LOO on that imputed value.",
+  "cohort": "2009-2021 box QC mg10",
+  "timestamp_utc": "2026-12-09T21:06:35.516752+00:00"
+}

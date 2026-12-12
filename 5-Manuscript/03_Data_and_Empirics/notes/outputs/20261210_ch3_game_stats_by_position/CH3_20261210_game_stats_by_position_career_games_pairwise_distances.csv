@@ -1,0 +1,19 @@
+scale,status_group,status_label,pair,position_a,position_b,n_a,n_b,median_a,median_b,median_diff_a_minus_b,wasserstein_distance,ks_D,ks_pvalue_two_sided
+career_games_in_window_game_points,all,All retained players,guard_vs_forward,guard,forward,754967,519777,6.0,5.0,1.0,1.1593942661366343,0.07323574288144741,0.0
+career_games_in_window_game_points,all,All retained players,guard_vs_center,guard,center,754967,100466,6.0,4.0,2.0,2.475568496598317,0.17163253834141773,0.0
+career_games_in_window_game_points,all,All retained players,forward_vs_center,forward,center,519777,100466,5.0,4.0,1.0,1.3162128699722637,0.10059338758322284,0.0
+career_games_in_window_game_minutes,all,All retained players,guard_vs_forward,guard,forward,754967,519777,23.0,19.0,4.0,3.212062489253058,0.1380721122250328,0.0
+career_games_in_window_game_minutes,all,All retained players,guard_vs_center,guard,center,754967,100466,23.0,15.0,8.0,6.197064188685699,0.2530054227908885,0.0
+career_games_in_window_game_minutes,all,All retained players,forward_vs_center,forward,center,519777,100466,19.0,15.0,4.0,2.985006215449092,0.12305099339703685,0.0
+career_games_in_window_game_points,drafted,Recorded draft match (Y_draft=1),guard_vs_forward,guard,forward,22225,18246,13.0,12.0,1.0,1.4155976211622017,0.07364600059652193,1.0459040231500671e-47
+career_games_in_window_game_points,drafted,Recorded draft match (Y_draft=1),guard_vs_center,guard,center,22225,3185,13.0,11.0,2.0,2.2396672393972725,0.12861271461946377,1.2314991343241729e-40
+career_games_in_window_game_points,drafted,Recorded draft match (Y_draft=1),forward_vs_center,forward,center,18246,3185,12.0,11.0,1.0,0.8260572455527121,0.05828032070339584,1.89530503208471e-08
+career_games_in_window_game_minutes,drafted,Recorded draft match (Y_draft=1),guard_vs_forward,guard,forward,22225,18246,32.0,28.0,4.0,2.978392697624405,0.15090448534446188,1.1325508996423346e-199
+career_games_in_window_game_minutes,drafted,Recorded draft match (Y_draft=1),guard_vs_center,guard,center,22225,3185,32.0,26.0,6.0,5.168179581947862,0.26956179928058444,2.7718307239297486e-179
+career_games_in_window_game_minutes,drafted,Recorded draft match (Y_draft=1),forward_vs_center,forward,center,18246,3185,28.0,26.0,2.0,2.196386933090085,0.12070435945101232,6.863737766971432e-35
+career_games_in_window_game_points,no_draft_match,No recorded draft match (Y_draft=0),guard_vs_forward,guard,forward,732742,501531,6.0,5.0,1.0,1.184912650675267,0.07566079321376229,0.0
+career_games_in_window_game_points,no_draft_match,No recorded draft match (Y_draft=0),guard_vs_center,guard,center,732742,97281,6.0,4.0,2.0,2.497165436705872,0.17602708098884168,0.0
+career_games_in_window_game_points,no_draft_match,No recorded draft match (Y_draft=0),forward_vs_center,forward,center,501531,97281,5.0,4.0,1.0,1.3122838008175446,0.10219133548185094,0.0
+career_games_in_window_game_minutes,no_draft_match,No recorded draft match (Y_draft=0),guard_vs_forward,guard,forward,732742,501531,23.0,18.0,5.0,3.2670588417836157,0.14029229753490424,0.0
+career_games_in_window_game_minutes,no_draft_match,No recorded draft match (Y_draft=0),guard_vs_center,guard,center,732742,97281,23.0,15.0,8.0,6.249265191300508,0.256017543891722,0.0
+career_games_in_window_game_minutes,no_draft_match,No recorded draft match (Y_draft=0),forward_vs_center,forward,center,501531,97281,18.0,15.0,3.0,2.9822149451479163,0.12434483061903828,0.0

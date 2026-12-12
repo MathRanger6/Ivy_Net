@@ -1,0 +1,16 @@
+# Hero Layer A — quadratic LPM (2026-12-10)
+seasons=2009-2021 (2009–2021)
+n=21,487 player-seasons after hero filters
+Y_draft=1 count: 615
+roster_x=poolq_loo
+n_bins=10 poolq_binning=equal_width perf_metric=ppm
+min_minutes=40.0 winsor=0.01–0.99
+mg=10 y_draft_mode=ever panel_rows=last-ps dft=False
+
+Model: Y_draft ~ const + poolq_loo + poolq_loo_sq
+
+const           0.026025
+poolq_loo       0.026438
+poolq_loo_sq    0.039257
+
+Interpretation: beta_poolq_loo_sq = 0.0392575 (not concave — flat elite tail on POST-QC panel)

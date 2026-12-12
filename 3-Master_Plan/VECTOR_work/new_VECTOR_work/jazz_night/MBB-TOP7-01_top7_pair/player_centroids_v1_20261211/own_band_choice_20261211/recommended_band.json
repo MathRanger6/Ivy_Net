@@ -1,0 +1,10 @@
+{
+  "overlap_players": 582,
+  "all_only": 716,
+  "final_only": 1347,
+  "selected_band": [
+    0.45,
+    0.5
+  ],
+  "upper_exclusive": true
+}

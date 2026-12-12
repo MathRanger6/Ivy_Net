@@ -1,0 +1,9 @@
+cohort,peer_slice,lower,upper,game_rows,players,drafted_players,drafted_game_rows,median_minutes,median_points,positive_minutes_under5
+All seasons,0,0.0,0.2,137426,24321,684,4057,24.0,7.0,8063
+All seasons,1,0.2,0.4,1873047,28355,795,49447,16.0,3.0,146181
+All seasons,2,0.4,0.6,274927,27357,792,8735,17.0,4.0,21382
+All seasons,3,0.6,inf,10690,7735,225,303,18.0,6.0,739
+Final eligible season,0,0.0,0.2,54160,19428,625,1958,24.0,7.0,3374
+Final eligible season,1,0.2,0.4,735359,28355,795,21455,16.0,3.0,57660
+Final eligible season,2,0.4,0.6,109909,26166,766,3940,17.0,4.0,9164
+Final eligible season,3,0.6,inf,4581,4002,122,136,17.0,6.0,345

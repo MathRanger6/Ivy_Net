@@ -1,0 +1,53 @@
+{
+  "date": "2026-12-10",
+  "only_analytic_change": "Peer binning: previous fixed 4+7 intervals versus 8 within-band quantile intervals",
+  "players": 733,
+  "drafted": 135,
+  "q8_edges": [
+    -0.6140188028352481,
+    -0.38003941382208506,
+    -0.2450415685256328,
+    -0.15120128764009994,
+    -0.0543418510126395,
+    0.03456086922363915,
+    0.1238194518113558,
+    0.2710325572999257,
+    0.6446750109667025
+  ],
+  "binning": "pandas.qcut on saved poolq_loo; right-closed intervals, lowest endpoint included; ties not split",
+  "n_per_bin": [
+    92,
+    92,
+    91,
+    92,
+    91,
+    92,
+    91,
+    92
+  ],
+  "drafts_per_bin": [
+    16,
+    14,
+    12,
+    19,
+    18,
+    17,
+    21,
+    18
+  ],
+  "uncertainty": "Pointwise Wilson 95%, z=1.96, no clustering adjustment",
+  "y_limits": [
+    0,
+    0.5
+  ],
+  "original_files_unchanged_sha256": {
+    "narrow_z2_3_HERO.png": "c90ab9e7d142b130b4a94f6c33781c21790d5f89afcb84ca5c23a365b0482fe6",
+    "narrow_z2_3_HERO.svg": "e4d0bc83d2b292bdf5b191c1284105d47645045becaf73319e42f258647eeeb8",
+    "narrow_z2_3_HERO_counts.csv": "ad3d037a45394bb21a9bd2ec0129a1e30b340c6e54a63a222b10eb3746f21ae0",
+    "narrow_z2_3_player_membership.csv.gz": "648bb0e29bd538323e5dabeae0f5d4e527fed888b0d57b4e09c92b8c40b797b1",
+    "narrow_z2_3_provenance.json": "73b7029b10766c0c5eed4fbd05b75acefe012bbba1eaee5cb5051f92a66dd030"
+  },
+  "original_preservation_verified": true,
+  "manuscript_changed": false,
+  "shape_test_performed": false
+}

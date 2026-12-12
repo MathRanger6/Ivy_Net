@@ -12,10 +12,14 @@ Package file layout: ``<workspace>/sports/sports_pipeline/paths.py``. Workspace 
 
 from __future__ import annotations
 
+import os
 from pathlib import Path
 
 # sports/sports_pipeline/paths.py → parents[1]=sports, parents[2]=workspace (Ivy_Net) root.
 _WORKSPACE_ROOT = Path(__file__).resolve().parents[2]
+
+# In-process override for a parallel lookup (never the default frozen file).
+_DRAFT_LOOKUP_OVERRIDE: Path | None = None
 
 
 def project_root() -> Path:
@@ -41,8 +45,54 @@ def team_box_csv() -> Path:
     return mbb_dir() / "mbb_df_team_box.csv"
 
 
-def draft_lookup_csv() -> Path:
+def frozen_draft_lookup_csv() -> Path:
+    """Canonical linked lookup (draft years through 2021). Do not overwrite."""
     return mbb_dir() / "athlete_id_draft_lookup.csv"
+
+
+def draft_lookup_through_2025_csv() -> Path:
+    """Proposed 2005–2025 lookup (frozen 789 + 2022–2025 addendum). Side file only."""
+    return mbb_dir() / "draft_extension_2022_2025" / "athlete_id_draft_lookup_proposed_through_2025.csv"
+
+
+def resolve_draft_lookup_arg(value: str | Path) -> Path:
+    """Map CLI/env tokens to a lookup path. ``frozen`` = 2021 file; ``through-2025`` = addendum merge."""
+    raw = str(value).strip()
+    key = raw.lower().replace("_", "-")
+    aliases = {
+        "frozen": frozen_draft_lookup_csv(),
+        "through-2025": draft_lookup_through_2025_csv(),
+        "2025": draft_lookup_through_2025_csv(),
+    }
+    if key in aliases:
+        return aliases[key]
+    p = Path(raw).expanduser()
+    if not p.is_absolute():
+        p = project_root() / p
+    return p.resolve()
+
+
+def set_draft_lookup_csv(path: Path | str | None) -> None:
+    """Point ``draft_lookup_csv()`` at a parallel file for this process. ``None`` restores default."""
+    global _DRAFT_LOOKUP_OVERRIDE
+    if path is None:
+        _DRAFT_LOOKUP_OVERRIDE = None
+        return
+    _DRAFT_LOOKUP_OVERRIDE = resolve_draft_lookup_arg(path)
+
+
+def draft_lookup_csv() -> Path:
+    """Ever-draft ESPN ``athlete_id`` table used by panel rebuild.
+
+    Default is the frozen through-2021 file. Override with ``MBB_DRAFT_LOOKUP``
+    (path or ``through-2025`` / ``frozen``) or :func:`set_draft_lookup_csv`.
+    """
+    if _DRAFT_LOOKUP_OVERRIDE is not None:
+        return _DRAFT_LOOKUP_OVERRIDE
+    env = os.environ.get("MBB_DRAFT_LOOKUP", "").strip()
+    if env:
+        return resolve_draft_lookup_arg(env)
+    return frozen_draft_lookup_csv()
 
 
 def panel_530_csv() -> Path:

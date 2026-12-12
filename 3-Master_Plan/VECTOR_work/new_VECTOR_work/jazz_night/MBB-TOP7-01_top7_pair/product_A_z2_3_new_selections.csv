@@ -1,0 +1,2 @@
+athlete_id,team_id,season,minutes,ppm,perf,Y_draft,poolq_loo,naive_bin,hero_bin,Y_through_2025,Y_through_2021,added,EW8,EW10,EW16,Q8,Q16,Fixed11,player_name,draft_year,pick_overall,decision_reason
+4600663,2509,2021,411.0,0.5912408759124088,2.229243105958341,0,-0.1108988022458107,6,4,1,0,1,4,4,7,4,8,4,Zach Edey,2024,9.0,unique school + name in overlapping college window

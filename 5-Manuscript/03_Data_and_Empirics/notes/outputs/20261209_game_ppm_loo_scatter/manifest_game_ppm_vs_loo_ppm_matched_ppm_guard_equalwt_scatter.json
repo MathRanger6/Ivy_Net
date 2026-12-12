@@ -1,0 +1,38 @@
+{
+  "picker": "min |\u0394 career PPM| among drafted/undrafted with same position_main",
+  "career_ppm_gap": 0.0,
+  "position_main": "guard",
+  "left": {
+    "athlete_id": 56290,
+    "last_ps_perf_z": 1.5890892573886068,
+    "Y_draft": 1,
+    "n_games_in_scatter": 107,
+    "season": 2014,
+    "ols_slope": -0.005463670136160316,
+    "ols_intercept": 0.316129779177173,
+    "n_games": 107,
+    "career_ppm": 0.4,
+    "position_main": "guard"
+  },
+  "right": {
+    "athlete_id": 33569,
+    "last_ps_perf_z": 0.9477450689651866,
+    "Y_draft": 0,
+    "n_games_in_scatter": 46,
+    "season": 2010,
+    "ols_slope": -0.05469299273320806,
+    "ols_intercept": 0.29805822891570805,
+    "n_games": 46,
+    "career_ppm": 0.4,
+    "position_main": "guard"
+  },
+  "ols_spec": "loo_game_y = intercept + slope * game_x (OLS unweighted on game points)",
+  "png": "5-Manuscript/03_Data_and_Empirics/notes/outputs/20261209_game_ppm_loo_scatter/game_ppm_vs_loo_ppm_matched_ppm_guard_equalwt_scatter.png",
+  "game_metric": "ppm",
+  "loo_weight": "equal",
+  "x_label": "Game PPM (points / minute)",
+  "y_label": "LOO teammate game PPM (unweighted mean, same game, excl. self)",
+  "bpm_imputation": null,
+  "cohort": "2009-2021 box QC mg10",
+  "timestamp_utc": "2026-12-09T21:17:33.290619+00:00"
+}

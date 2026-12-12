@@ -1,0 +1,43 @@
+{
+  "created": "2026-12-10",
+  "branch": "MBB-TOP7-01",
+  "n": 1596,
+  "drafts": 246,
+  "cutoff": 1.6467441698378598,
+  "own_score_quantile_edges": [
+    1.6471355678417774,
+    1.7286928056583157,
+    1.8178281068370155,
+    1.9191835667212032,
+    2.023513728443911,
+    2.1879506234493884,
+    2.3860346806287724,
+    2.732635468177902,
+    6.114428104112047
+  ],
+  "own_score_clipping": false,
+  "hero_edges": [
+    -0.6140188028352481,
+    -0.4779867070454909,
+    -0.3419546112557337,
+    -0.20592251546597645,
+    -0.06989041967621917,
+    0.03219035612991249,
+    0.13427113193604415,
+    0.2363519077421758,
+    0.33843268354830747,
+    0.44051345935443914,
+    0.5425942351605708,
+    0.6446750109667025
+  ],
+  "validation": "Canonical player identities/scores/outcomes match frozen cache; all 11 historical HERO counts, draft totals and peer means reproduced.",
+  "binning": "Q8 chosen before examining rates; historical HERO bins unchanged.",
+  "uncertainty": "Pointwise Wilson 95%; no clustering adjustment or formal shape test.",
+  "files": {
+    "3-Master_Plan/VECTOR_work/new_VECTOR_work/jazz_night/04_canonical_naive/canonical_player_membership.csv.gz": "a94cbc1b136eb924241bf3d93c56e44ff39aa18e5eabd3c3d13cccbcacaf598a",
+    "3-Master_Plan/VECTOR_work/new_VECTOR_work/manuscript_figures/section_4_5/roster_pressure_comparison/cache/last.pkl": "7053a9e5fe03c0e3a0ed32fab636c123d562b237b1b36d1c5be2a8784e3206fd",
+    "3-Master_Plan/re_entry/HEROs_and_PASSes/sports_sandbox/_DISPOSABLE_elite_pond_loo_twin/ELITE_pond_loo_pw4p7_allt_min20_mg10_top7_ppm_9_21_last_ps.json": "528b65e10a3a64a062848d5e61d78e9f8b2c7a425600d8092598bbae8282dd98"
+  },
+  "manuscript_changed": false,
+  "model_fitted": false
+}

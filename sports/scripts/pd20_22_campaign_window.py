@@ -132,6 +132,17 @@ def add_window_args(parser: argparse.ArgumentParser) -> None:
             "empty for 2011–2021)."
         ),
     )
+    parser.add_argument(
+        "--draft-lookup",
+        type=str,
+        default=None,
+        help=(
+            "Draft→ESPN lookup for this process only. "
+            "frozen (default) = datasets/mbb/athlete_id_draft_lookup.csv; "
+            "through-2025 = proposed 970-row side file. Does not overwrite the frozen CSV. "
+            "Also accepted: MBB_DRAFT_LOOKUP env."
+        ),
+    )
 
 
 def season_cli_flags(window: CampaignWindow | None = None) -> list[str]:
@@ -165,4 +176,14 @@ def auto_deck_path(base: Path, window: CampaignWindow | None = None) -> Path:
 def activate_from_args(args: argparse.Namespace) -> CampaignWindow:
     window = resolve_window_from_args(args)
     set_current_window(window)
+    raw = getattr(args, "draft_lookup", None)
+    if raw:
+        # Env so every paths.draft_lookup_csv() call in this process (and children) agrees.
+        os.environ["MBB_DRAFT_LOOKUP"] = str(raw).strip()
+        try:
+            from sports_pipeline import paths as mbb_paths
+
+            mbb_paths.set_draft_lookup_csv(raw)
+        except ImportError:
+            pass
     return window

@@ -1,0 +1,7 @@
+athlete_id,team_id,season,minutes,ppm,perf,Y_draft,poolq_loo,own_band,peer_bin,Y_through_2021,Y_through_2025,newly_recorded,player_name,draft_year,pick_overall,decision_reason
+4431684,84,2021,925.0,0.5578378378378378,1.954246807317502,0,-0.4060539958334497,1.5–2.5 SD,2,0,1,1,Trayce Jackson-Davis,2023,57.0,unique school + name in overlapping college window
+4432446,38,2021,368.0,0.5380434782608695,1.791286312362522,0,-0.0684938636794779,1.5–2.5 SD,6,0,1,1,Jabari Walker,2022,57.0,unique school + name in overlapping college window
+4432821,194,2021,854.0,0.5491803278688525,1.8829723564246783,0,-0.0864206764151294,1.5–2.5 SD,6,0,1,1,E.J. Liddell,2022,41.0,unique school + name in overlapping college window
+4433569,2413,2021,773.0,0.5329883570504528,1.7496691511048554,0,-0.3518640757155124,1.5–2.5 SD,3,0,1,1,Johni Broome,2025,35.0,unique school + name in overlapping college window
+4593041,36,2021,881.0,0.5062429057888763,1.5294825894516024,0,0.0764903171263222,1.5–2.5 SD,7,0,1,1,David Roddy,2022,23.0,unique school + name in overlapping college window
+4600663,2509,2021,411.0,0.5912408759124088,2.229243105958341,0,-0.1108988022458107,1.5–2.5 SD,5,0,1,1,Zach Edey,2024,9.0,unique school + name in overlapping college window

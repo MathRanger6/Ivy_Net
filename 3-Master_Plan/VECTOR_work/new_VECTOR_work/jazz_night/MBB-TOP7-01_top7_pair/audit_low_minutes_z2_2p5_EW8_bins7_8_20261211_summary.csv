@@ -1,0 +1,9 @@
+cohort,peer_bin,scope,players,drafts,median_minutes,median_positive_games,median_minutes_per_positive_game,min_team_games,max_team_games,players_missing_any_schedule_game,players_with_any_point_sum_mismatch,players_with_later_observed_season
+Full,7,All players,31,7,841.0,31.0,29.322580645161292,26,39,8,1,2
+Full,7,Under 200 recorded minutes (audit flag only),5,0,38.0,10.0,5.666666666666667,32,35,0,0,1
+Full,8,All players,19,2,404.0,21.0,18.363636363636363,16,38,1,0,3
+Full,8,Under 200 recorded minutes (audit flag only),9,0,51.0,10.0,5.333333333333333,31,36,1,0,3
+Earlier,7,All players,28,7,917.5,31.0,30.010902255639095,26,39,8,1,1
+Earlier,7,Under 200 recorded minutes (audit flag only),2,0,30.5,4.5,7.333333333333334,33,35,0,0,0
+Earlier,8,All players,13,2,469.0,16.0,27.464285714285715,16,38,1,0,3
+Earlier,8,Under 200 recorded minutes (audit flag only),6,0,40.5,10.5,4.628205128205128,31,36,1,0,3

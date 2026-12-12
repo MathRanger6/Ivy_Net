@@ -1,0 +1,637 @@
+Chapter 3 — Basketball and the NBA draft (section draft)
+Working dissertation draft | Updated 08 December 2026
+
+
+This section examines how individual performance and the quality of teammates relate to
+
+selection in the NBA draft. We linked college basketball box scores to draft records,
+
+reconstructed player seasons, and defined each player’s peer environment from the
+
+performance of his teammates. The resulting sample contains 22,795 players observed
+
+between 2009 and 2021, including 615 matched to the draft register. The sections below
+
+describe how the records were assembled and linked to examine draft selection in relation
+
+to individual performance and teammate performance, including comparisons among
+
+players with similar individual performance.
+
+
+X.1 Why this system fits
+College basketball provides a setting in which individual performance, group membership,
+
+and subsequent selection can be observed separately. Game-level box scores document
+
+individual playing time and statistical performance and identify the teams on which players
+
+compete, allowing us to reconstruct both player performance and teammate relationships
+
+over a season. Recruiting, scholarship constraints, and coaching decisions shape those
+
+rosters. The NBA draft then selects players across teams for a limited number of places.
+
+These features allow us to compare the association between a player’s own performance
+
+and selection with the association between his peer environment and selection.
+
+The system is not closed. College players compete for draft places with players from
+
+international leagues and other pathways, and players can transfer between college teams.
+
+The number of places available to the college population is therefore not fixed in advance.
+
+Nevertheless, the observed teams provide identifiable peer environments, and the draft
+
+provides a common selection outcome across them.
+
+
+
+
+                                               1
+X.2 How the data were found
+The data collection began with the aim of linking draft outcomes to individual performance
+
+and the quality of teammates using public records. ESPN’s men’s college basketball box
+
+scores were obtained using data-access tools provided by sportsdataverse and hoopR.
+
+These records provided identifiers for players, teams, and seasons that allowed us to
+
+connect the data. We developed a reproducible sequence of steps to combine game records
+
+into season-level performance measures, apply eligibility restrictions, and link players to
+
+draft outcomes.
+
+
+Linking draft records to box scores required substantial reconciliation. The draft register
+
+listed players and colleges as text, while the box scores used ESPN identifiers. Differences in
+
+the spelling and presentation of names meant that a draft entry could not simply be joined
+
+to a season record by an exact text match. Automated comparisons were supplemented by
+
+a manually constructed mapping of alternative college names and abbreviations, so that
+
+records referring to the same institution could be matched consistently. Unmatched records
+
+were also reviewed manually. Player names, mapped colleges, and season and draft years
+
+supplied information for connecting the records. The retained college-name mapping
+
+contains 91 entries, documenting part of the reconciliation needed to connect the two
+
+sources.
+
+
+We constructed a matching table connecting draft-register entries to ESPN player identifiers.
+
+This allowed each matched player’s draft outcome to be linked to his college game records,
+
+season-level performance, and teammates. We preserved the original draft register and
+
+recorded the matches separately so that they could be reviewed and corrected without
+
+altering the source data.
+
+We also collected advanced statistics from Sports-Reference to examine alternative
+
+measures of player performance. We linked these statistics to the corresponding ESPN
+
+
+
+
+                                               2
+player, team, and season identifiers, allowing us to compare performance measures for the
+
+same players while retaining their recorded team memberships.
+
+
+The descriptive results presented here use points per minute calculated from the ESPN box
+
+scores. The additional statistics collected from Sports-Reference were retained for exploring
+
+alternative performance measures. They were not used to construct these figures, and
+
+players were not excluded from the displayed sample because those additional statistics
+
+were unavailable.
+
+To examine how draft selection relates to individual and teammate performance, we use
+
+college seasons from 2009 through 2021 and retain each player’s final eligible observed
+
+season within that window. Both plots use the same players and recorded draft outcomes.
+
+One groups players by their own performance; the other groups them by their teammates’
+
+performance.
+
+
+X.3 Sources and how they were linked
+The analysis combines ESPN box scores from individual college basketball games with a
+
+separate register of NBA draft selections. Each player record describes one player in one
+
+game and contains identifying information and game statistics. For this analysis, we used
+
+the player, team, and season identifiers together with minutes played and points scored to
+
+construct season-level scoring rates and teammate groups. A player appearing in multiple
+
+recorded games therefore contributes multiple records. We constructed season-level
+
+performance measures by combining those game records for each player on each team in
+
+each season. The collected box-score records span seasons 2003 through 2025; the
+
+analyses presented in this chapter use seasons 2009 through 2021. Games were not
+
+restricted by the opponent’s NCAA division. A team’s season totals therefore include its
+
+retained games against opponents from other divisions, while an opponent’s players enter
+
+the analytical population only if their own records meet the same eligibility requirements.
+
+The resulting collection should not be interpreted as a complete census of Division I players.
+
+
+
+
+                                              3
+The NBA draft register was downloaded from Matt OP’s NBA Draft Basketball Player Data
+
+1989–2021 dataset on Kaggle, whose publisher credits Basketball-Reference as its source.
+
+The register contains 1,922 draft records covering 1989 through 2021. We retained the
+
+original register and constructed separate matching tables to link its entries to ESPN player
+
+identifiers, allowing draft outcomes to be associated with college performance records.
+
+The draft register and the college box-score collection overlap, but differ in the years and
+
+players they include. The register includes selections from pathways outside the observed
+
+college data. The analytical sample is restricted to players with qualifying college records in
+
+the selected season window. Matching names, colleges, and years identifies which of those
+
+players have a recorded draft selection; the player-level outcome is then attached to the
+
+final observed season under the rules described below.
+
+
+[SOURCE DOCUMENTATION — Kaggle acquisition is confirmed by the author, and the
+
+retained file’s identity was verified on 2 December 2026. The original download date
+
+remains unconfirmed. Add the Kaggle dataset and its Basketball-Reference attribution
+
+through Zotero, together with the ESPN and loader citations. The publisher’s release date
+
+and the later verification date must not be presented as the original acquisition date.]
+
+
+Players drafted without appearing in the college box-score data cannot enter this linked
+
+sample. A drafted college player can also be absent from the final sample because the
+
+linkage fails, the recorded season falls outside the study window, or the eligibility
+
+restrictions remove the available record. Consequently, the 615 drafted players retained in
+
+the final analysis are not a measure of the proportion of all draft records successfully
+
+matched. That number combines source coverage, linkage, and analytical eligibility. The
+
+matching table contains 789 distinct ESPN player identifiers linked to draft records. Of
+
+these, 615 appear in the final analytical sample. The remaining 174 comprise 173 players
+
+whose recorded college seasons all precede 2009 and one player whose only recorded
+
+appearance within the study window contains zero minutes of playing time, leaving no basis
+
+
+
+
+                                               4
+for calculating points per minute. These 174 cases are linked draft records outside the
+
+eligible performance sample, rather than unmatched draft entries.
+
+
+[OPEN — EXTENT OF MANUAL LINKAGE REVIEW: The reasons for absence of the 174 linked
+
+draftees have been resolved from the record-level breakdown. Nine saved manual-review
+
+labels (eight accepts and one rejection) establish that manual review occurred but do not
+
+measure its full extent. The author recalls reviewing every case; do not report nine as the
+
+total number reviewed. A complete linkage-error audit and recovery of the full review
+
+history remain in future_paper. The sample-accounting result does not independently
+
+validate every match in the lookup.]
+
+
+X.4 Cleaning and the final sample
+Cleaning was necessary because an apparent player season could represent only a fragment
+
+of the team’s schedule. The collection could include a small program’s box scores from
+
+games against better-covered opponents while containing few or no records of its other
+
+games that season. Treating such fragments as complete seasons would distort both
+
+individual performance and the composition of the peer group.
+
+
+We restricted the box scores to 2009–2021 and removed incomplete records in which the
+
+player-name field contained only a dash. We also excluded records for teams with ten or
+
+fewer recorded games in a season. We then summed each player’s points and minutes for
+
+each team on which he appeared during a season. Each resulting record represents one
+
+player’s performance for one team in one season. We retained these records only when they
+
+contained at least 20 total minutes of playing time across the season.
+
+
+We calculated each player’s points per minute by dividing his total points by his total
+
+minutes for that team and season. To express scoring performance on a common scale
+
+across seasons, we subtracted the season’s mean scoring rate and divided by its standard
+
+deviation. These reference values were calculated from all qualifying player–team–season
+
+
+
+
+                                              5
+records for that season, before selecting each player’s final observation. A standardized
+
+value of one therefore indicates a scoring rate one standard deviation above that season’s
+
+mean.
+
+
+For each player, we calculated the average standardized scoring performance of his
+
+qualifying teammates on the same team in the same season, excluding the player himself.
+
+This leave-one-out average describes the performance of the other players around him
+
+without including his own performance in that average. Each qualifying teammate
+
+contributed equally. To limit the influence of unusually low or high teammate averages, we
+
+replaced values below the 1st percentile or above the 99th percentile with the
+
+corresponding boundary values, a procedure known as winsorization. These boundaries
+
+were calculated across all qualifying player–team–season records before selecting each
+
+player’s final observed season. This adjustment changed only the extreme teammate
+
+averages; it did not remove players or change their own scoring-performance values.
+
+
+We calculated these measures before selecting each player’s final observed season. Thus, a
+
+player’s standardized scoring rate reflects his standing among all qualifying players in that
+
+season, and his teammate average includes qualifying teammates regardless of whether
+
+that season was also their final observation. Selecting the final observations did not change
+
+either measure.
+
+The final sample retains one observation per player, representing his final eligible observed
+
+season within 2009–2021. Each player contributes once because the outcome is whether
+
+that player was drafted. Including every observed season would count the same draft
+
+outcome repeatedly and give greater weight to players with longer observed college
+
+careers. If a player appeared for more than one team in the retained season, we used the
+
+record for the team on which he played the most minutes.
+
+
+The resulting sample contains 22,795 players, of whom 615 were matched to a recorded
+
+draft selection, an observed share of approximately 2.7 percent.
+
+
+
+
+                                               6
+The sample counts below refer to three stages of data preparation: collected records of
+
+individual players in individual games; constructed summaries of each player’s performance
+
+for a team over a season; and retained individual players, each represented by one final
+
+eligible season record in the analysis. Combining game records into season summaries
+
+reduces the number of records without necessarily excluding players. By contrast, the
+
+games and minutes requirements exclude records that do not meet the eligibility criteria
+
+and determine which teammates contribute to each player’s peer-performance measure.
+
+Selecting one final eligible season record per player then ensures that each retained player
+
+contributes once to the outcome comparison.
+
+
+The 2009–2021 box-score collection contained 2,161,394 recorded player-game
+
+appearances. Removing 175 records in which a dash appeared instead of a player’s name
+
+left 2,161,219 appearances. To reduce the influence of fragmentary season coverage, we
+
+excluded 2,990 team-seasons with ten or fewer recorded games. This removed another
+
+69,176 player-game records, leaving 2,092,043. We combined the remaining game records
+
+into player–team–season summaries and required each summary to contain at least 20 total
+
+minutes of playing time across the season. This minimum reduced the influence of scoring
+
+rates calculated from very limited playing time, where a few points could produce an
+
+unusually high points-per-minute value. The resulting data contained 54,582 player–team–
+
+season records representing 22,795 distinct players. Retaining each player’s final eligible
+
+observed season—and, when necessary, the team for which he played the most minutes
+
+that season—produced the final sample of 22,795 players, including 615 with recorded draft
+
+selections.
+
+
+[OPEN — REMAINING COUNT VERIFICATION: Recover the player-team-season count before
+
+the 20-total-minute restriction and complete the accounting for undefined performance or
+
+peer values and multiple-team final-season records. The reconstructed final sample matches
+
+the canonical counts, and its player IDs match the saved naïve-plot membership. A
+
+
+
+
+                                              7
+complete player-level comparison of outcome and peer values against the historical B2 run
+
+remains open; matching totals alone are not that comparison. Preserve the figure’s filters
+
+and outcome definition when completing these checks.]
+
+
+X.5 Performance, groups, peer quality, and advancement
+Performance. For player 𝑖 in season 𝑠, points per minute is total points divided by total
+
+minutes. We standardized this rate using all qualifying player–team–season records from
+
+the same season, before selecting each player’s final observation, 𝑧𝑖𝑠 = (PPM𝑖𝑠 − PPM𝑠 )/𝜎𝑠 ,
+
+so that a value of 1 means one standard deviation above that season's average.
+
+
+Player position was considered as a potential source of systematic differences in scoring
+
+performance. We compared points-per-minute distributions across guards, forwards, and
+
+centers, both in the full analysis sample and separately among players with and without a
+
+recorded draft selection. Guards and forwards had closely similar distributions, while centers
+
+had a lower median scoring rate, approximately 0.03 points per minute below the other two
+
+groups. Among recorded draftees, median scoring rates were more closely aligned across
+
+positions. These comparisons show substantial overlap in scoring performance across
+
+positions, alongside a positional difference involving centers that should be considered when
+
+interpreting PPM as a measure of individual performance.
+
+
+
+
+                                              8
+                                                                                                                     Formatted: Centered, Space Before: 6 pt, Line spacing:
+                                                                                                                     single, Keep with next
+
+
+
+
+Figure X.X. Scoring performance by player position and draft status. Rows distinguish guards, forwards, and          Formatted: Font: Trebuchet MS, 9 pt, Not Bold, Font color:
+centers; columns show all players, players with a recorded NBA draft selection through 2021, and players without a   Black
+recorded selection. The figure includes 22,199 players: 12,215 guards, 8,329 forwards, and 1,655 centers. Of
+these, 590 have recorded draft selections (288 guards, 258 forwards, and 44 centers). The underlying analysis        Formatted: Caption, Space After: 7 pt, Keep lines together
+sample contains 22,795 players and 615 recorded draftees; 596 players with hybrid or other position labels,
+including 25 recorded draftees, are omitted from this position comparison. Each player contributes his final
+eligible observed team-season from 2009–2021, subject to more than ten recorded team games and at least 20
+total minutes of playing time. Points per minute is standardized within season using all qualifying player–team–
+season records before selecting each player's final observation. Position is taken from the ESPN records for that
+team-season. Bar heights show the percentage of players within each position-and-draft-status group in bins of
+0.15 standard deviations; dashed lines indicate medians. Absence of a recorded draft selection refers to the
+available draft register through 2021.
+
+Group. The group is the team in a particular season. Team membership is retained while
+
+constructing the player–team–season records and peer measures; the final analysis then
+
+selects one team-season record per player as described above.
+
+Peer quality. Peer quality is the leave-one-out mean of teammates' standardized
+
+performance:
+
+
+
+                                                        9
+                                                1
+                                  𝐶LOO,𝑖 =         ∑           𝑧 ,
+                                             𝑛𝑔 − 1 ℎ ∈ 𝑔,ℎ ≠ 𝑖 ℎ
+
+Here, 𝑔 denotes the player’s team-season and 𝑛! the number of qualifying players in it. The
+
+focal player is excluded from the average. This leave-one-out measure describes
+
+teammates’ performance, rather than the player’s standing relative to them. Every
+
+qualifying teammate receives equal weight, irrespective of minutes played. The averages
+
+are winsorized as described above, and observations without a qualifying teammate are
+
+excluded.
+
+
+Advancement. A player is coded as drafted if his identifier appears in the matched draft
+
+register through 2021, irrespective of the recorded draft year. That outcome is attached to
+
+his final observed season within the study window. Players without a matched draft record
+
+remain in the denominator and are coded as not drafted. The outcome is therefore a
+
+recorded draft selection, rather than selection in a particular annual draft from a
+
+reconstructed eligibility pool.
+
+
+X.6 What this system cannot give us
+Points per minute measures scoring rate, but it does not represent the full set of qualities
+
+considered by professional teams. Defense, passing, physical attributes, age, and scouting
+
+judgments can all matter. The peer measure likewise summarizes the qualifying roster
+
+rather than playing-time exposure: a reserve receives the same weight as a starter.
+
+Because recruiting and transfers are not random, these descriptive associations cannot by
+
+themselves identify the causal effect of teammates on draft prospects.
+
+
+Coverage and linkage also limit interpretation. A player who was drafted but whose draft
+
+record was not successfully linked to his college records is classified as not drafted in these
+
+analyses. Players drafted after 2021 are also classified as not drafted because their
+
+selections fall beyond the draft register’s coverage. Each player’s college performance is
+
+represented by his final eligible observed season within 2009–2021, which need not be his
+
+
+
+
+                                                 10
+final college season. The reported draft rates therefore describe selections identified in the
+
+linked records through 2021, rather than whether every player was eventually drafted.
+
+
+
+
+                                              11
+X.7 Descriptive results
+For the own-performance plot, we sorted players by their standardized points per minute
+
+and divided them into 16 groups containing approximately equal numbers of players. For
+
+the teammate-performance plot, we divided the range of leave-one-out teammate averages
+
+into 10 intervals of equal width. These intervals can contain very different numbers of
+
+players, particularly near the extremes. In both plots, the draft rate within each group is the
+
+number of players who were drafted divided by the total number of players in that group.
+
+The plots therefore describe how frequently players were drafted at different levels of their
+
+own or their teammates’ performance.
+
+
+Own performance provides the starting point. The observed draft share does not decrease
+
+as we move from lower to higher scoring-performance groups. No player in the lowest five
+
+groups was matched to a draft selection, compared with approximately 16 percent in the
+
+highest group. Although points per minute captures only one aspect of performance, it
+
+distinguishes groups with substantially different observed draft rates.
+
+
+
+
+Figure X.1. Own performance and recorded NBA draft selection. The sample comprises 22,795 players,
+including 615 matched to draft records through 2021. Each player contributes his final observed
+season within 2009–2021. Bars show draft shares in sixteen approximately equal-count groups of
+points per minute standardized within season; labels report counts. The horizontal axis is own
+performance.
+The peer-environment comparison asks a different question: how does the draft share vary
+
+with the performance of a player’s teammates? The leave-one-out plot divides the same
+
+
+
+
+                                               12
+sample into ten equal-width groups. Counts range from 682 to 4,240 players per group. The
+
+observed draft share is about 1.3 percent in the lowest group, reaches approximately 4.0
+
+percent in the next-to-highest group, and falls to about 2.9 percent in the highest group.
+
+
+
+
+Figure X.2. Teammate performance and recorded NBA draft selection. The population and outcome
+match Figure X.1. The horizontal axis is the leave-one-out mean of qualifying teammates’ season-
+standardized points per minute, winsorized at the 1st and 99th percentiles. Bars show draft shares in
+ten equal-width groups, with counts displayed. The figures use different binning schemes; these are
+descriptive summaries rather than controlled comparisons.
+The final-bin decline is visible, but this display does not establish a pronounced inverted-U
+
+relationship. Nor does it show a consistent decline in selection with increasing teammate
+
+performance. The strongest descriptive gradient in these figures is the association between
+
+own scoring performance and recorded draft selection.
+
+
+The peer plot also combines players with different levels of own performance. It therefore
+
+leaves open whether otherwise comparable performers have different selection prospects in
+
+different peer environments. That question motivates examining peer context conditional on
+
+individual performance, rather than treating the aggregate teammate curve as a direct
+
+estimate of competitive pressure.
+
+
+
+
+                                                 13
+[REQUIRED — SAME PERFORMANCE, DIFFERENT PEERS: Conduct and present recorded-
+
+draft comparisons across teammate environments within narrow bands of players’ own
+
+season-standardized points per minute. Specify the performance bands, peer measure,
+
+season window, eligible sample, exclusions, player and team-season counts, and
+
+uncertainty. Construct peer measures from the qualifying roster before restricting focal
+
+players to performance bands; do not redefine teammates as only those inside the band.
+
+Keep the outcome definition and follow-up coverage explicit. Report the observed
+
+relationship whether or not it shows a downturn; this comparison is required for the
+
+dissertation, not deferred to the future paper.]
+
+
+
+
+                                              14
+

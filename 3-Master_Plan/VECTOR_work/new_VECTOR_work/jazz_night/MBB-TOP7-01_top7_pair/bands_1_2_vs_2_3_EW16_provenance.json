@@ -1,0 +1,83 @@
+{
+  "date": "2026-12-10",
+  "source_sha256": {
+    "/Users/charleslevine/Library/CloudStorage/Dropbox/1-Documents/00- Dissertation/0-Next_Chapter/Code_and_Data/New SQL and PY Code/Cursor Workspace PDE/3-Master_Plan/VECTOR_work/new_VECTOR_work/jazz_night/04_canonical_naive/canonical_player_membership.csv.gz": "a94cbc1b136eb924241bf3d93c56e44ff39aa18e5eabd3c3d13cccbcacaf598a",
+    "/Users/charleslevine/Library/CloudStorage/Dropbox/1-Documents/00- Dissertation/0-Next_Chapter/Code_and_Data/New SQL and PY Code/Cursor Workspace PDE/3-Master_Plan/VECTOR_work/new_VECTOR_work/manuscript_figures/section_4_5/roster_pressure_comparison/cache/last.pkl": "7053a9e5fe03c0e3a0ed32fab636c123d562b237b1b36d1c5be2a8784e3206fd"
+  },
+  "peer_edges": [
+    -0.6140188028352481,
+    -0.5353504394726262,
+    -0.4566820761100043,
+    -0.3780137127473824,
+    -0.29934534938476043,
+    -0.22067698602213848,
+    -0.14200862265951658,
+    -0.06334025929689469,
+    0.015328104065727266,
+    0.09399646742834922,
+    0.17266483079097117,
+    0.251333194153593,
+    0.33000155751621496,
+    0.4086699208788368,
+    0.48733828424145875,
+    0.5660066476040807,
+    0.6446750109667025
+  ],
+  "peer_interval_convention": "Right closed, lowest endpoint included",
+  "own_intervals": "1 <= perf < 2 and 2 <= perf < 3; no scores exactly 2 or 3",
+  "counts": {
+    "1\u20132 SD": {
+      "players": 3342,
+      "drafted": 291
+    },
+    "2\u20133 SD": {
+      "players": 733,
+      "drafted": 135
+    }
+  },
+  "outside_peer_range": 0,
+  "missing_peer_scores": 0,
+  "peer_rosters_recomputed": false,
+  "old_2_3_counts_rates_intervals_and_membership_reproduced": true,
+  "prior_files_unchanged": true,
+  "protected_sha256": {
+    "narrow_z2_3_Q16_vs_EW16.png": "4a77b161074377b751b67380695109d976a6bb2d3373e6707bd277d281d14444",
+    "narrow_z2_3_Q16_EW16_provenance.json": "f960531eadc15b53f83c5728e14a93a55bda662fc4cb7dab12594361701c7870",
+    "narrow_z2_3_player_membership.csv.gz": "648bb0e29bd538323e5dabeae0f5d4e527fed888b0d57b4e09c92b8c40b797b1",
+    "narrow_z2_3_provenance.json": "73b7029b10766c0c5eed4fbd05b75acefe012bbba1eaee5cb5051f92a66dd030",
+    "narrow_z2_3_HERO.png": "c90ab9e7d142b130b4a94f6c33781c21790d5f89afcb84ca5c23a365b0482fe6",
+    "narrow_z2_3_Q8.svg": "4c8b026aa49367de2b5c96dcabc368bb29e75d6ca447d4338b3b3791a23d1da6",
+    "provenance.json": "c03cfca3c8aba786042c2bb1ec73f908d4b65525dc8bf6295ee2f9563850128a",
+    "narrow_z2_3_fixed_to_Q8_counts.csv": "4c69a5f04f8c824d72769ce1cf36454e8ce709c9825caf22c732b9c294592e1f",
+    "draftee_location_counts.csv": "8033dec2f23c31aeababd8dc5c6a436f2196335193a1c9bc8578b1ad3474775c",
+    "narrow_z2_3_Q8.png": "e9241367af921c84377da5be2a69a2755b9d957848bb025078b29bd5600a8f0f",
+    "narrow_z2_3_HERO.svg": "e4d0bc83d2b292bdf5b191c1284105d47645045becaf73319e42f258647eeeb8",
+    "narrow_z2_3_Q8_membership.csv.gz": "377cd333238581dc77999383fd905307b5340632772b17647c81584199d06ea2",
+    "paired_player_membership.csv.gz": "25cbf834112407ce580e77468dfde8132e61b8243cb3991ab5f9e784491ecd10",
+    "HERO_verified_counts.csv": "45b9a7cb011d31dbee1af36cd17ad3c8bff5a7f28f23e1348fd2ddc54cb24942",
+    "narrow_z2_3_EW16_counts.csv": "5d0bdbe2136973d5625305e22949ca8e47040bf99c903227c540f0e567ab7f70",
+    "narrow_z2_3_Q16_counts.csv": "40c9ceb490f4dedee3d66f3abd86e44c4850ae0a2979039c4f79e1969c7b1916",
+    "naive_Q8_counts.csv": "25641b9519bfd21da0cbe15d0091332c803b2d37e8c9c5df9d06af468cc6b573",
+    "narrow_z2_3_Q16_vs_EW16.svg": "1949c505e32bf55786f5429e2c2f968c3079ae8d2247b33793ae5bcc0cdad10d",
+    "draftee_location.png": "ad64a04d25d2b78994d28617ba91ca7f4dc3a46468a7dde6c9ba43ca0ff9e737",
+    "narrow_z2_3_four_binnings.svg": "2b315eddaf30a7af8a92ed4657c104406ecc4b497227bebaf87c23cf39a16c34",
+    "draftee_location_provenance.json": "2d5346fd6c54ca572e1aaeaa9b74fd1e935f25a1cd67db6e5f7352576ea6a4bf",
+    "narrow_z2_3_fixed_vs_Q8.png": "a025340840aa6c17276de35e5f1fb4cfc5f4c13b837263061590f8ad34379484",
+    "narrow_z2_3_Q16_EW16_membership.csv.gz": "449ecc9e74c2b80af97b80c7964e2bce71431294b74964792b2387449d3815c0",
+    "narrow_z2_3_Q8_provenance.json": "4c26b02b93e6527ab9afe8e76b906bc71e61ad967c330e017bab23ecc8920d3f",
+    "narrow_z2_3_HERO_counts.csv": "ad3d037a45394bb21a9bd2ec0129a1e30b340c6e54a63a222b10eb3746f21ae0",
+    "top7_naive_Q8.png": "ca8d5e9322bbd6b5414a2a5d0891ac7608efc1cfe5d7b24088f9e8a063ccf773",
+    "top7_naive_Q8_and_HERO.svg": "1534fc06fb2b1fa04e8c708298e206f207618e68df997f1666904b1cb5ebeb75",
+    "narrow_z2_3_Q8_counts.csv": "de704fe5d6cf24b5701174378334ec14b4ceef3fb7b184c45ab37f025c0091cf",
+    "top7_naive_Q8_and_HERO.png": "7749f0fcd010a8d3c53852dce18a3084d31d06efa43a313d39a14c9701cf295f",
+    "top7_naive_Q8.svg": "dc96af22d2063a9e0fe7e39eab39cf175e9154366ef6b505c67865cffe5a789a",
+    "narrower_band_audit.json": "11ca96bac3f95fba647d49d71995b2548f03178f04ceadcf479ded3e00091c42",
+    "narrow_z2_3_fixed_vs_Q8.svg": "6a98acd78406d5df4ed8a4cacb2d1fb14a27d715ec0155ae5708e0f0063c2e30",
+    "narrow_z2_3_four_binnings.png": "9eda738633b0cd9cabe6c24bb533e5e93fb241b1158c4ad1221261d967829868",
+    "draftee_location.svg": "a79ba69eb54c139abbb3334addf421506eb4b237560ab2dd522cb9cb43808cc0"
+  },
+  "new_band_locked": false,
+  "model_fit_or_shape_test": false,
+  "manuscript_changed": false,
+  "ymax": 0.5
+}

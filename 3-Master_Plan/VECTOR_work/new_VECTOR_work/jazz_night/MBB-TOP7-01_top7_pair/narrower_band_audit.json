@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-10",
+  "historical_panel7": {
+    "rows": 534,
+    "unique_players": 441,
+    "positive_rows": 175,
+    "distinct_drafted_players": 142
+  },
+  "canonical_z2_to_3": {
+    "players": 733,
+    "drafted": 135,
+    "within_previous_top7": true,
+    "draft_rate": 0.18417462482946795
+  },
+  "historical_records_also_canonical_final": 311,
+  "historical_records_also_canonical_band": 295,
+  "cache_sha256": {
+    "last": "7053a9e5fe03c0e3a0ed32fab636c123d562b237b1b36d1c5be2a8784e3206fd",
+    "dft": "9aeffa9de5a03e36bffa0a790c54a4c88cd596aaf6b1fe26c50682cfe74b30a9"
+  },
+  "new_plot_generated": false,
+  "manuscript_changed": false
+}

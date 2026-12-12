@@ -1,0 +1,19 @@
+status_group,status_label,position,scale,n,median,q25,q75,mean
+all,All retained players,guard,game_points,754967,6.0,2.0,12.0,7.760540526936939
+all,All retained players,guard,game_minutes,754967,23.0,13.0,32.0,22.1220238765403
+all,All retained players,forward,game_points,519777,5.0,2.0,10.0,6.601146260800305
+all,All retained players,forward,game_minutes,519777,19.0,10.0,27.0,18.90996138728724
+all,All retained players,center,game_points,100466,4.0,0.0,8.0,5.284972030338622
+all,All retained players,center,game_minutes,100466,15.0,8.0,23.0,15.924959687854598
+drafted,Recorded draft match (Y_draft=1),guard,game_points,22225,13.0,8.0,19.0,13.519730033745782
+drafted,Recorded draft match (Y_draft=1),guard,game_minutes,22225,32.0,25.0,36.0,29.808053993250844
+drafted,Recorded draft match (Y_draft=1),forward,game_points,18246,12.0,7.0,17.0,12.10413241258358
+drafted,Recorded draft match (Y_draft=1),forward,game_minutes,18246,28.0,21.0,34.0,26.82966129562644
+drafted,Recorded draft match (Y_draft=1),center,game_points,3185,11.0,6.0,16.0,11.280062794348508
+drafted,Recorded draft match (Y_draft=1),center,game_minutes,3185,26.0,19.0,31.0,24.639874411302984
+no_draft_match,No recorded draft match (Y_draft=0),guard,game_points,732742,6.0,2.0,12.0,7.585856959202557
+no_draft_match,No recorded draft match (Y_draft=0),guard,game_minutes,732742,23.0,13.0,31.0,21.888896774035064
+no_draft_match,No recorded draft match (Y_draft=0),forward,game_points,501531,5.0,2.0,10.0,6.400944308527289
+no_draft_match,No recorded draft match (Y_draft=0),forward,game_minutes,501531,18.0,10.0,27.0,18.621837932251445
+no_draft_match,No recorded draft match (Y_draft=0),center,game_points,97281,4.0,0.0,8.0,5.088691522496685
+no_draft_match,No recorded draft match (Y_draft=0),center,game_minutes,97281,15.0,7.0,23.0,15.639631582734552

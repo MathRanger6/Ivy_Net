@@ -1,0 +1,31 @@
+{
+  "picker": "min |career_ppm_drafted - career_ppm_undrafted| in last-PS cohort",
+  "career_ppm_gap": 0.0,
+  "drafted": {
+    "athlete_id": 31821,
+    "career_ppm": 0.5376246600181324,
+    "last_ps_perf_z": 2.1810030917943433,
+    "Y_draft": 1,
+    "n_games_in_scatter": 69,
+    "season": 2010,
+    "ols_slope": 0.010409964936763902,
+    "ols_intercept": 0.27578662730276865,
+    "n_games": 69
+  },
+  "undrafted": {
+    "athlete_id": 4397475,
+    "career_ppm": 0.5376246600181324,
+    "last_ps_perf_z": 2.422200692776138,
+    "Y_draft": 0,
+    "n_games_in_scatter": 68,
+    "season": 2021,
+    "ols_slope": -0.012134140824700759,
+    "ols_intercept": 0.2890115233854454,
+    "n_games": 68
+  },
+  "ols_spec": "loo_game_ppm = intercept + slope * game_ppm (unweighted, per player)",
+  "png": "5-Manuscript/03_Data_and_Empirics/notes/outputs/20261209_game_ppm_loo_scatter/game_ppm_vs_loo_game_ppm_two_player_scatter.png",
+  "cohort": "2009-2021 box QC mg10 \u00b7 games with minutes>0",
+  "timestamp_utc": "2026-12-09T21:02:58.167670+00:00",
+  "reproduce": "python sports/scripts/game_ppm_vs_game_loo_scatter_probe.py --run"
+}

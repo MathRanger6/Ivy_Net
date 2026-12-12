@@ -1,6 +1,6 @@
 # Current Army questions for CODA — Chapter 3 and future paper
 
-**Updated: 4 December 2026 | Prepared for Charles to share with CODA**
+**Updated: 7 December 2026 | Prepared for Charles to share with CODA**
 
 This is the current, consolidated checklist. It reconciles the running November questions, the preserved future-paper record, and the accepted text and open placeholders in the Army Word draft, including the December 3 additions. Earlier notes remain historical evidence; they are not separate current task lists.
 
@@ -107,6 +107,10 @@ Charles and NVECTOR decide what belongs in the dissertation. CODA supplies the c
 These remain open and preserved. They are not blanket blockers for Chapter 3. Their basic definitions, when needed for a retained result, are covered in Part A.
 
 ### B1. Full source, SQL, and linkage inventory
+
+**7 December 2026 — Source-scale note from the proposal; verification deferred while table access is unavailable.** The August 7, 2024 proposal reports approximately 200,000 officers, 38,000 warrant officers, and 1.8 million enlisted Soldiers/NCOs; its research-plan section gives 201,038 officers. It also reports 6.9 million personnel evaluation reports spanning 24 years. These are documented proposal-stage figures, not newly verified source-table counts or the final captain sample. Source: [August 7 proposal](</Users/charleslevine/Library/CloudStorage/Dropbox/1-Documents/00- Dissertation/1-CL_Dissertation_Proposal/MS Word/Dissertation_Proposal_8_07_24_edited.docx>), PDE/data-source and research-plan sections.
+
+- [ ] When table access resumes, reconcile the proposal's wording “84 quarterly snapshot records over 24 years.” Establish the number of distinct snapshot dates, actual coverage and any gaps, total Soldier–quarter rows, and distinct individuals for the relevant source extract. Do not multiply the proposal's population counts by 84 to invent a row count. Confirm the evaluation count's scope and distinct-report basis if reporting it as a verified current total. This source-scale clarification does not stop the ongoing Army prose edit; retain historical attribution or an open placeholder meanwhile.
 
 - [ ] Inventory source tables, row grain, person/evaluation keys, retained fields, joins, report-type restrictions, and source-provided versus investigator-built lookups. Reconcile recalled 4–6 OER tables and 8–10 PDE tables; distinguish millions of combined OER/NCOER records from retained officer reports.
 - [ ] Recover distinct-report and join-duplication checks, rare supersession handling, and authoritative versus superseded SQL/notebook/helper versions. Document form-era codes and harmonization checks without assuming common labels establish historical measurement equivalence.

@@ -9,9 +9,163 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 PLOT_DPI = 300
+DEFAULT_BAR_FIGSIZE = (10.5, 5.8)
+MANUSCRIPT_TALL_FIGSIZE = (10.5, 12.5)
+# Display floor for zero draft-rate bins on log-y (0.01%).
+LOG_Y_RATE_FLOOR = 1e-4
 # Wrap only when line would exceed typical axes width (~10.5 in figure).
 TITLE_WRAP_CHARS = 78
 FOOTER_WRAP_CHARS = 96
+
+
+def configure_linear_draft_rate_yaxis(
+    ax,
+    y: np.ndarray,
+    *,
+    display_max: float | None = None,
+    headroom: float = 1.12,
+    tick_step: float | None = None,
+) -> float:
+    """Linear draft-rate axis (not log). ``display_max`` caps ymax to recover mid-bin geometry."""
+    from matplotlib.ticker import FuncFormatter, MultipleLocator
+
+    y = np.asarray(y, dtype=float)
+    data_max = float(np.nanmax(y)) if y.size else 0.0
+    if display_max is not None and display_max > 0:
+        ymax = float(display_max)
+    else:
+        ymax = max(0.05, data_max * headroom)
+    ax.set_ylim(0.0, ymax)
+    if tick_step is not None and tick_step > 0:
+        ax.yaxis.set_major_locator(MultipleLocator(tick_step))
+    ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _p: f"{v:.0%}"))
+    return ymax
+
+
+def configure_log_draft_rate_yaxis(
+    ax,
+    y: np.ndarray,
+    *,
+    floor: float = LOG_Y_RATE_FLOOR,
+    ceiling: float | None = None,
+    headroom: float = 1.35,
+) -> tuple[float, float]:
+    """Log10 draft-rate axis; zeros plot at ``floor``."""
+    from matplotlib.ticker import FuncFormatter, LogLocator
+
+    y = np.asarray(y, dtype=float)
+    data_max = float(np.nanmax(y)) if y.size else floor
+    y_floor = float(floor)
+    if y_floor <= 0:
+        y_floor = LOG_Y_RATE_FLOOR
+    ymax = float(ceiling) if ceiling is not None and ceiling > y_floor else max(y_floor * 10, data_max * headroom)
+    ax.set_yscale("log")
+    ax.set_ylim(y_floor, ymax)
+    ax.yaxis.set_major_locator(LogLocator(base=10, numticks=12))
+    ax.yaxis.set_minor_locator(LogLocator(base=10, subs=np.arange(2, 10) * 0.1, numticks=12))
+
+    def _pct_log_tick(v: float, _pos) -> str:
+        if not np.isfinite(v) or v <= 0:
+            return ""
+        if v >= 0.01:
+            return f"{v:.0%}"
+        return f"{v:.2%}"
+
+    ax.yaxis.set_major_formatter(FuncFormatter(_pct_log_tick))
+    return y_floor, ymax
+
+
+def _bar_heights_for_log_y(y: np.ndarray, *, floor: float) -> np.ndarray:
+    y = np.asarray(y, dtype=float)
+    floor_f = float(floor)
+    return np.where(y > 0, y, floor_f)
+
+
+def label_rates_above_y_cap(
+    ax,
+    x: np.ndarray,
+    y: np.ndarray,
+    *,
+    y_cap: float,
+    min_excess: float = 1e-6,
+) -> None:
+    """When bars clip at ``y_cap``, stamp the true rate just below the axis top."""
+    for xi, yi in zip(x, y):
+        yi_f = float(yi)
+        if yi_f > float(y_cap) + min_excess:
+            ax.text(
+                xi,
+                y_cap * 0.98,
+                f"{yi_f:.1%}",
+                ha="center",
+                va="top",
+                fontsize=7.5,
+                color="0.12",
+                fontweight="bold",
+                clip_on=True,
+            )
+
+
+def plot_rate_bars_hero(
+    ax,
+    x: np.ndarray,
+    y: np.ndarray,
+    counts: np.ndarray,
+    bar_colors: list,
+    *,
+    y_scale: str = "linear",
+    y_display_max: float | None = None,
+    tick_step: float | None = None,
+    log_y_ceiling: float | None = None,
+    width: float = 0.85,
+) -> float:
+    """Bars + draft-rate y-axis + n labels (linear or log)."""
+    scale = str(y_scale).strip().lower()
+    if scale == "log":
+        y_floor, y_top = configure_log_draft_rate_yaxis(
+            ax,
+            y,
+            ceiling=log_y_ceiling,
+        )
+        y_plot = _bar_heights_for_log_y(y, floor=y_floor)
+        ax.bar(x, y_plot, color=bar_colors, edgecolor="white", alpha=0.92, width=width)
+        for xi, yi, yp in zip(x, y, y_plot):
+            yi_f = float(yi)
+            if yi_f <= 0:
+                ax.text(
+                    xi,
+                    yp * 1.45,
+                    "0%",
+                    ha="center",
+                    va="bottom",
+                    fontsize=7,
+                    color="0.35",
+                    clip_on=True,
+                )
+            elif yi_f >= 0.02:
+                ax.text(
+                    xi,
+                    min(yi_f * 1.12, y_top * 0.92),
+                    f"{yi_f:.1%}",
+                    ha="center",
+                    va="bottom",
+                    fontsize=6.5,
+                    color="0.2",
+                    clip_on=True,
+                )
+        annotate_bar_n(ax, x, y_plot, counts, bar_colors, log_y=True)
+        return y_top
+    y_cap = configure_linear_draft_rate_yaxis(
+        ax,
+        y,
+        display_max=y_display_max,
+        tick_step=tick_step,
+    )
+    ax.bar(x, y, color=bar_colors, edgecolor="white", alpha=0.92, width=width)
+    if y_display_max is not None:
+        label_rates_above_y_cap(ax, x, y, y_cap=y_cap)
+    annotate_bar_n(ax, x, y, counts, bar_colors)
+    return y_cap
 
 
 def wrap_lines(text: str, width: int) -> list[str]:
@@ -149,8 +303,44 @@ def annotate_bar_n(
     y: np.ndarray,
     counts: np.ndarray,
     bar_colors: list,
+    *,
+    log_y: bool = False,
 ) -> None:
     ymin, ymax = ax.get_ylim()
+    if log_y and ymin > 0 and ymax > ymin:
+        log_lo, log_hi = np.log10(ymin), np.log10(ymax)
+        span = log_hi - log_lo
+        for i, (xi, yi, n) in enumerate(zip(x, y, counts)):
+            ni = int(n)
+            if ni <= 0:
+                continue
+            yi_f = max(float(yi), ymin)
+            bar_log = np.log10(yi_f) - log_lo
+            if bar_log < span * 0.35:
+                y_pos = yi_f * 1.25
+                rotation = 0
+                fontsize = 7
+                va = "bottom"
+                color = "0.25"
+            else:
+                y_pos = 10 ** (log_lo + bar_log * 0.35)
+                rotation = 90
+                fontsize = 7.5
+                va = "bottom"
+                color = label_color_for_bar(bar_colors[i])
+            ax.text(
+                xi,
+                y_pos,
+                f"{ni:,}",
+                ha="center",
+                va=va,
+                fontsize=fontsize,
+                rotation=rotation,
+                color=color,
+                fontweight="bold",
+                clip_on=True,
+            )
+        return
     span = ymax - ymin if ymax > ymin else 1.0
     for i, (xi, yi, n) in enumerate(zip(x, y, counts)):
         ni = int(n)
@@ -158,7 +348,6 @@ def annotate_bar_n(
             continue
         yi_f = float(yi)
         inside_y = ymin + span * 0.22
-        # In-bar anchor only when the bar is tall enough; else label floats in margin (often invisible).
         if yi_f < span * 0.12 or inside_y > yi_f * 0.85:
             y_pos = yi_f + span * 0.015
             rotation = 0

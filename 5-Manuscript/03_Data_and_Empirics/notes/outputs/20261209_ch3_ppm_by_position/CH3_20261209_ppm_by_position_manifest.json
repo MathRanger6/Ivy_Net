@@ -1,0 +1,139 @@
+{
+  "stem": "CH3_20261209_ppm_by_position",
+  "timestamp_utc": "2026-12-10T17:45:53.677569+00:00",
+  "reproduce_command": "python sports/scripts/ch3_ppm_by_position_comparison.py --run",
+  "script_sha256": "ef7b41bd59ac4e091fdc1d9da585f5861a4d7793291c54cfe7f733143edc0f4b",
+  "pass_a_hero_spec": {
+    "season_min": 2009,
+    "season_max": 2021,
+    "panel_rows": "last-ps",
+    "y_draft_mode": "ever",
+    "min_minutes": 20.0,
+    "min_team_season_games": 10,
+    "perf_metric": "ppm",
+    "perf_zscore_within_season": true,
+    "poolq_winsor_quantiles": [
+      0.01,
+      0.99
+    ],
+    "dft": false,
+    "last_ps_tie_break": "max(season) per athlete; transfer tie \u2192 max minutes on that season"
+  },
+  "inputs": [
+    {
+      "path": "datasets/mbb/mbb_df_player_box.csv",
+      "sha256": "0f05f4a022054ee9c3b09a3793da49deb907794ede0011ffca29b44b788560a6"
+    },
+    {
+      "path": "datasets/mbb/athlete_id_draft_lookup.csv",
+      "sha256": "7adb1174189df0cf926680a8987f9d703e0ff3db59d70faa2fc85ebd0819506b"
+    },
+    {
+      "path": "3-Master_Plan/re_entry/jazz_night/04_canonical_naive/canonical_player_membership.csv.gz",
+      "sha256": "a94cbc1b136eb924241bf3d93c56e44ff39aa18e5eabd3c3d13cccbcacaf598a"
+    }
+  ],
+  "cohort_verification": {
+    "canonical_membership_path": "3-Master_Plan/re_entry/jazz_night/04_canonical_naive/canonical_player_membership.csv.gz",
+    "n_canonical_athletes": 22795,
+    "n_panel_athletes": 22795,
+    "symmetric_difference": 0,
+    "only_in_canonical_count": 0,
+    "only_in_panel_count": 0,
+    "only_in_canonical_sample": [],
+    "only_in_panel_sample": [],
+    "n_draftees_canonical_file": 615,
+    "n_draftees_panel": 615
+  },
+  "position_attachment": {
+    "position_source": "athlete_position_name in datasets/mbb/mbb_df_player_box.csv",
+    "label_rule": "one consistent source label per (season, athlete_id, team_id); no hybrid reassignment to G/F/C",
+    "n_panel_rows": 22795,
+    "n_with_position_label": 22795,
+    "n_inconsistent_ps_keys": 0,
+    "all_source_position_counts_on_panel": {
+      "guard": 12215,
+      "forward": 8329,
+      "center": 1655,
+      "guard/forward": 345,
+      "forward/center": 214,
+      "not available": 16,
+      "athlete": 10,
+      "point guard": 5,
+      "shooting guard": 3,
+      "power forward": 2,
+      "small forward": 1
+    }
+  },
+  "n_rows_output": 22795,
+  "n_draftees": 615,
+  "software": {
+    "python": "3.11.7",
+    "pandas": "2.1.4",
+    "numpy": "1.26.4",
+    "matplotlib": "3.8.0",
+    "scipy": "1.11.4"
+  },
+  "outputs": [
+    {
+      "path": "5-Manuscript/03_Data_and_Empirics/notes/outputs/20261209_ch3_ppm_by_position/CH3_20261209_ppm_by_position_group_summary.csv",
+      "sha256": "5586d7960779edc0321440f25207d02869b3e3dd335698f49e5e24208ba462fb"
+    },
+    {
+      "path": "5-Manuscript/03_Data_and_Empirics/notes/outputs/20261209_ch3_ppm_by_position/CH3_20261209_ppm_by_position_pairwise_distances.csv",
+      "sha256": "bbc8944d7c303ae7afc3079179af3f131270fa3e50d03e0fd4b8ed78f79a6c3e"
+    },
+    {
+      "path": "5-Manuscript/03_Data_and_Empirics/notes/outputs/20261209_ch3_ppm_by_position/CH3_20261209_ppm_by_position_player_values.csv",
+      "sha256": "15bed0998a1108995a4cdde51137ca83f932ebf18d9e2447405cf21d6356d317"
+    },
+    {
+      "path": "5-Manuscript/03_Data_and_Empirics/notes/outputs/20261209_ch3_ppm_by_position/CH3_20261209_ppm_by_position_perf_z_all.png",
+      "sha256": "5805a560a79fe4e60bbd805b5f437a6980f3529b6a78aeafe05ba7eec8cf7fa9"
+    },
+    {
+      "path": "5-Manuscript/03_Data_and_Empirics/notes/outputs/20261209_ch3_ppm_by_position/CH3_20261209_ppm_by_position_raw_ppm_all.png",
+      "sha256": "5578eac4abdf2d6187027b0f15b86828874b71bd9b81994291bb0744e6821785"
+    },
+    {
+      "path": "5-Manuscript/03_Data_and_Empirics/notes/outputs/20261209_ch3_ppm_by_position/CH3_20261209_ppm_by_position_perf_z_drafted.png",
+      "sha256": "7d6ac216cd833453d1922142e52ed75aeb2fccc016bcc7f5e8b6484bdb8aa8ce"
+    },
+    {
+      "path": "5-Manuscript/03_Data_and_Empirics/notes/outputs/20261209_ch3_ppm_by_position/CH3_20261209_ppm_by_position_raw_ppm_drafted.png",
+      "sha256": "4c3dcf68758fdd1a5a535cdceb38c3467d0a123cb0db5de9a3e3016554356edd"
+    },
+    {
+      "path": "5-Manuscript/03_Data_and_Empirics/notes/outputs/20261209_ch3_ppm_by_position/CH3_20261209_ppm_by_position_perf_z_no_draft_match.png",
+      "sha256": "fa63e059cc181d2b31202265273aadb26c2d41d4c73d436deebc60f7a5e03756"
+    },
+    {
+      "path": "5-Manuscript/03_Data_and_Empirics/notes/outputs/20261209_ch3_ppm_by_position/CH3_20261209_ppm_by_position_raw_ppm_no_draft_match.png",
+      "sha256": "91b1ca8a0b6a061644a0147d028e83eb49ea7dc39d851e5845d3de87de1ddeb3"
+    },
+    {
+      "path": "5-Manuscript/03_Data_and_Empirics/notes/outputs/20261209_ch3_ppm_by_position/CH3_20261209_ppm_by_position_perf_z_composite_3x3.png",
+      "sha256": "63eeaa625aa15a84ad1a71e27e39480b033c2a992c5a3788c51419d8c8294f1c"
+    },
+    {
+      "path": "5-Manuscript/03_Data_and_Empirics/notes/outputs/20261209_ch3_ppm_by_position/CH3_20261209_ppm_by_position_perf_z_final_season_composite_3x3.png",
+      "sha256": "2bba77a9441b914118c51ebb1b330db91cd7fb2c1fb08fa78644504bc4d5cc14",
+      "note": "same cohort as default composite; filename tags final-season scope"
+    },
+    {
+      "path": "5-Manuscript/03_Data_and_Empirics/notes/outputs/20261209_ch3_ppm_by_position/CH3_20261209_ppm_by_position_raw_ppm_composite_3x3.png",
+      "sha256": "0d49c1bd717bdb6d44f9712c54aeee4929aafaad29e19bac5c069b184caaa88d"
+    },
+    {
+      "path": "5-Manuscript/03_Data_and_Empirics/notes/outputs/20261209_ch3_ppm_by_position/CH3_20261209_ppm_by_position_raw_ppm_final_season_composite_3x3.png",
+      "sha256": "89809d4595ce4eeee520dc1d7b12d308ccfc01b295d59122b520efe05eec1f5d",
+      "note": "same cohort as default composite; filename tags final-season scope"
+    }
+  ],
+  "historical_assort_2015_preserved": true,
+  "interpretation_limits": [
+    "Descriptive distributional comparison only; not equivalence testing.",
+    "Y_draft=0 is absence of lookup match, not verified never-drafted.",
+    "Position labels are ESPN game-box roles on the final observed season row."
+  ]
+}

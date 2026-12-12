@@ -1,0 +1,61 @@
+view,own_lower,own_upper_exclusive,peer_lower,peer_upper_exclusive,players
+All seasons,0.4,0.45,0.0,0.25,58
+All seasons,0.4,0.45,0.25,0.28,343
+All seasons,0.4,0.45,0.28,0.31,963
+All seasons,0.4,0.45,0.31,0.34,710
+All seasons,0.4,0.45,0.34,0.37,213
+All seasons,0.4,0.45,0.37,inf,70
+All seasons,0.45,0.5,0.0,0.25,62
+All seasons,0.45,0.5,0.25,0.28,219
+All seasons,0.45,0.5,0.28,0.31,508
+All seasons,0.45,0.5,0.31,0.34,354
+All seasons,0.45,0.5,0.34,0.37,112
+All seasons,0.45,0.5,0.37,inf,43
+All seasons,0.5,0.55,0.0,0.25,22
+All seasons,0.5,0.55,0.25,0.28,109
+All seasons,0.5,0.55,0.28,0.31,253
+All seasons,0.5,0.55,0.31,0.34,178
+All seasons,0.5,0.55,0.34,0.37,44
+All seasons,0.5,0.55,0.37,inf,32
+All seasons,0.4,0.5,0.0,0.25,120
+All seasons,0.4,0.5,0.25,0.28,562
+All seasons,0.4,0.5,0.28,0.31,1471
+All seasons,0.4,0.5,0.31,0.34,1064
+All seasons,0.4,0.5,0.34,0.37,325
+All seasons,0.4,0.5,0.37,inf,113
+All seasons,0.45,0.55,0.0,0.25,84
+All seasons,0.45,0.55,0.25,0.28,328
+All seasons,0.45,0.55,0.28,0.31,761
+All seasons,0.45,0.55,0.31,0.34,532
+All seasons,0.45,0.55,0.34,0.37,156
+All seasons,0.45,0.55,0.37,inf,75
+Final eligible season,0.4,0.45,0.0,0.25,108
+Final eligible season,0.4,0.45,0.25,0.28,442
+Final eligible season,0.4,0.45,0.28,0.31,834
+Final eligible season,0.4,0.45,0.31,0.34,723
+Final eligible season,0.4,0.45,0.34,0.37,345
+Final eligible season,0.4,0.45,0.37,inf,116
+Final eligible season,0.45,0.5,0.0,0.25,122
+Final eligible season,0.45,0.5,0.25,0.28,333
+Final eligible season,0.45,0.5,0.28,0.31,660
+Final eligible season,0.45,0.5,0.31,0.34,532
+Final eligible season,0.45,0.5,0.34,0.37,192
+Final eligible season,0.45,0.5,0.37,inf,90
+Final eligible season,0.5,0.55,0.0,0.25,65
+Final eligible season,0.5,0.55,0.25,0.28,240
+Final eligible season,0.5,0.55,0.28,0.31,375
+Final eligible season,0.5,0.55,0.31,0.34,307
+Final eligible season,0.5,0.55,0.34,0.37,119
+Final eligible season,0.5,0.55,0.37,inf,47
+Final eligible season,0.4,0.5,0.0,0.25,230
+Final eligible season,0.4,0.5,0.25,0.28,775
+Final eligible season,0.4,0.5,0.28,0.31,1494
+Final eligible season,0.4,0.5,0.31,0.34,1255
+Final eligible season,0.4,0.5,0.34,0.37,537
+Final eligible season,0.4,0.5,0.37,inf,206
+Final eligible season,0.45,0.55,0.0,0.25,187
+Final eligible season,0.45,0.55,0.25,0.28,573
+Final eligible season,0.45,0.55,0.28,0.31,1035
+Final eligible season,0.45,0.55,0.31,0.34,839
+Final eligible season,0.45,0.55,0.34,0.37,311
+Final eligible season,0.45,0.55,0.37,inf,137

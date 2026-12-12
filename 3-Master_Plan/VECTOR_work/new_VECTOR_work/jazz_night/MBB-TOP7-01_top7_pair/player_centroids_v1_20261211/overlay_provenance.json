@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-11",
+  "centroid_source_sha256": "74a7ac67f0d171978ec3d01ccc72b6a1cdd675747bc30657120a717030f429fd",
+  "changed": "Display layout only; no data or eligibility change",
+  "players_per_view": 28355,
+  "drafted_per_view": 795,
+  "preserved": "Separate PNGs, source data, and standalone original explorer",
+  "xy_limits": [
+    0,
+    45,
+    0,
+    1.4
+  ]
+}
