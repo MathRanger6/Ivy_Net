@@ -202,5 +202,5 @@ Write for a reader who did not build the pipeline. Spell out terms the first tim
 - `5-Manuscript/03_Data_and_Empirics/drafts/20261109_Ch3_executive_summary_DRAFT.md` (the current one-paragraph summary of each system; correct anything wrong in it)
 - `3-Master_Plan/re_entry/PEER_INFLUENCE_AXES_MISMATCH.md` (the B1–B4 peer-quality labels)
 - `5-Manuscript/03_Data_and_Empirics/notes/20261109_Ch3_Questions_for_CODA_raw_to_dataframes.md` (the same request we sent for the Army, for comparison)
-- **SCOUT:** `sports/documents/SPORTS_DATA_GAMEPLAN.md`, `3-Master_Plan/re_entry/HEROs_and_PASSes/MBB_empirical_roster_select_replay.md`, `datasets/mbb/DO_NOT_ERASE/README.txt`, **`5-Manuscript/03_Data_and_Empirics/notes/20261113_MBB_DATA_SOURCES_register.md`** (file-level sources)
+- **SCOUT:** `sports/documents/SPORTS_DATA_GAMEPLAN.md`, `3-Master_Plan/re_entry/HEROs_and_PASSes/MBB_empirical_roster_select_replay.md`, `datasets/mbb/DO_NOT_ERASE/README.txt`, **`5-Manuscript/03_Data_and_Empirics/notes/20261113_Ch3_MBB_DATA_SOURCES_register.md`** (file-level sources)
 - **PEER:** `tenure/documents/TENURE_PIPELINE_OVERVIEW.md`, `tenure/documents/TENURE_DATA_GAMEPLAN.md`, `tenure/documents/TENURE_SCRAPE_AND_ADJUDICATE_FOR_DUMMIES.md`, `3-Master_Plan/re_entry/HEROs_and_PASSes/tenure_sandbox/TENURE_hero_pipeline.md`

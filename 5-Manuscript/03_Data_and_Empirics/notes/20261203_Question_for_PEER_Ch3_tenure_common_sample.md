@@ -12,7 +12,7 @@ The current draft reports 280 people with an own-career rate among the earlier 3
 
 ## Start here
 
-- Current Word draft: [20261202_Ch3_tenure_section_DRAFT.docx](/Users/charleslevine/Library/CloudStorage/Dropbox/1-Documents/00- Dissertation/0-Next_Chapter/Code_and_Data/New SQL and PY Code/Cursor Workspace PDE/5-Manuscript/03_Data_and_Empirics/drafts/20261202_Ch3_tenure_section_DRAFT.docx).
+- Current Word draft: [20261202_Ch3_tenure_section_DRAFT.docx](/Users/charleslevine/Library/CloudStorage/Dropbox/1-Documents/00- Dissertation/0-Next_Chapter/Code_and_Data/New SQL and PY Code/Cursor Workspace PDE/5-Manuscript/03_Data_and_Empirics/drafts/Ch3_tenure_section_DRAFT.docx).
 - Your earlier response: [20261113_PEER_Response_Ch3_tenure.md](/Users/charleslevine/Library/CloudStorage/Dropbox/1-Documents/00- Dissertation/0-Next_Chapter/Code_and_Data/New SQL and PY Code/Cursor Workspace PDE/5-Manuscript/03_Data_and_Empirics/notes/20261113_PEER_Response_Ch3_tenure.md).
 - Historical preparation code: [decision_hero_prep.py](/Users/charleslevine/Library/CloudStorage/Dropbox/1-Documents/00- Dissertation/0-Next_Chapter/Code_and_Data/New SQL and PY Code/Cursor Workspace PDE/tenure/tenure_pipeline/decision_hero_prep.py).
 - Historical figure script: [tenure_pass_a_decision_hero.py](/Users/charleslevine/Library/CloudStorage/Dropbox/1-Documents/00- Dissertation/0-Next_Chapter/Code_and_Data/New SQL and PY Code/Cursor Workspace PDE/tenure/scripts/tenure_pass_a_decision_hero.py).

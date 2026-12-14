@@ -1,6 +1,6 @@
 # Epoch B — 2009–2025 last-ps (parallel; not a replacement)
 
-**NVECTOR how-to:** [`5-Manuscript/03_Data_and_Empirics/notes/20261210_NVECTOR_epoch_9_25_exploratory.md`](../../../../../5-Manuscript/03_Data_and_Empirics/notes/20261210_NVECTOR_epoch_9_25_exploratory.md)
+**NVECTOR how-to:** [`5-Manuscript/03_Data_and_Empirics/notes/20261210_Ch3_NVECTOR_epoch_9_25_exploratory.md`](../../../../../5-Manuscript/03_Data_and_Empirics/notes/20261210_Ch3_NVECTOR_epoch_9_25_exploratory.md)
 
 **Does not overwrite** frozen `athlete_id_draft_lookup.csv` (789, through 2021),
 `nbaplayersdraft.csv`, the 22,795-player 2009–2021 membership, or

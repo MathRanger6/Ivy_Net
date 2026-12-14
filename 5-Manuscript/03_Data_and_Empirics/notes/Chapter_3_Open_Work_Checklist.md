@@ -95,7 +95,7 @@ Each open item has the same ID, scope label and action as its printed Word note.
 
 ## Domain records
 
-- [Army checklist](20261204_CODA_Army_Open_Questions_Checklist.md)
-- [Basketball checklist](20261203_Basketball_SCOUT_evidence_update_and_decisions.md)
-- [Tenure common-sample evidence](20261203_PEER_Response_Ch3_tenure_common_sample.md) and [tenure working draft](../drafts/20261202_Ch3_tenure_section_DRAFT.docx)
-- [Romania working draft](../drafts/20261202_Ch3_romania_section_DRAFT.docx) and [publication audit record](../drafts/future_paper/20261122_Romania_dissertation_streamlining_record.md)
+- [Army checklist](20261204_Ch3_CODA_Army_Open_Questions_Checklist.md)
+- [Basketball checklist](20261203_Ch3_Basketball_SCOUT_evidence_update_and_decisions.md)
+- [Tenure common-sample evidence](20261203_PEER_Response_Ch3_tenure_common_sample.md) and [tenure working draft](../drafts/Ch3_tenure_section_DRAFT.docx)
+- [Romania working draft](../drafts/Ch3_romania_section_DRAFT.docx) and [publication audit record](../drafts/future_paper/20261122_Romania_dissertation_streamlining_record.md)

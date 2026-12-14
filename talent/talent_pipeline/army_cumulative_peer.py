@@ -1,7 +1,7 @@
 """
 Eval-weighted cumulative peer influence (B1–B3) on captain-path snapshots.
 
-Definition: 5-Manuscript/03_Data_and_Empirics/notes/20261117_CODA_Army_cumulative_peer_B123_DEFINITION_DRAFT.md
+Definition: 5-Manuscript/03_Data_and_Empirics/notes/20261117_Ch3_CODA_Army_cumulative_peer_B123_DEFINITION_DRAFT.md
 Default: B3b (cum own TB ratio minus cum LOO peer mean); B3a inst. mean optional.
 """
 

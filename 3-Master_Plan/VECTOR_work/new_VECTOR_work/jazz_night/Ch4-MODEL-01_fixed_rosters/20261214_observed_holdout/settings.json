@@ -1,0 +1,20 @@
+{
+  "train_n": 7423,
+  "train_selected": 235,
+  "train_rate": 0.031658359153980874,
+  "theta_train": 1.4797078851622525,
+  "gamma": 2,
+  "pressure_sd_train": 0.04800441780557719,
+  "prior_draftees_excluded": 0,
+  "min_selection_lag": 0,
+  "max_selection_lag": 4,
+  "mc_batches": 20,
+  "draws_per_batch": 500,
+  "files": {
+    "3-Master_Plan/VECTOR_work/new_VECTOR_work/jazz_night/Ch4-MODEL-01_fixed_rosters/20261214_lambda/candidate_inputs.csv.gz": "0d6a589f24ae72720b05d0900496e4caf8ea83670d74fbb438ab1eda4d9b50b8",
+    "datasets/mbb/draft_extension_2022_2025/athlete_id_draft_lookup_proposed_through_2025.csv": "88476c2a822a59490f33fe73b962c16e6c15f858c6f9d33e95d39af1de89a7c4",
+    "3-Master_Plan/VECTOR_work/new_VECTOR_work/manuscript_figures/section_4_5/roster_pressure_comparison/cache/all.pkl": "896037cb40bc1dd1c6743806a86484b092e9c1d8de206e767429876c3689f838",
+    "3-Master_Plan/VECTOR_work/new_VECTOR_work/jazz_night/Ch4-MODEL-01_fixed_rosters/20261214_synthetic_recovery/run.py": "7a2ed71e8feddd0430b0601b2316ddb9c6f1cba8ef4cdc03b111a6d5766cab10",
+    "3-Master_Plan/VECTOR_work/new_VECTOR_work/jazz_night/Ch4-MODEL-01_fixed_rosters/20261214_observed_holdout/design.md": "6a4b4804ab7ba0f74115874b9a28221b2c6094b4ff34d7878cf3ad885e3adc34"
+  }
+}

@@ -423,7 +423,7 @@ Charles supplied [SCOUT's draft-extension investigation](../re_entry/SCOUT_and_C
 
 ### 10 December 2026 — review of delivered draft-extension products A and B
 
-**Trigger:** Charles supplied SCOUT's screenshot pointing to `5-Manuscript/03_Data_and_Empirics/notes/20261210_NVECTOR_epoch_9_25_exploratory.md`. NVECTOR read that note and its linked matching audit, then checked the saved memberships, addendum, proposed lookup and censor-flag implementation. No plots or outcome labels were changed.
+**Trigger:** Charles supplied SCOUT's screenshot pointing to `5-Manuscript/03_Data_and_Empirics/notes/20261210_Ch3_NVECTOR_epoch_9_25_exploratory.md`. NVECTOR read that note and its linked matching audit, then checked the saved memberships, addendum, proposed lookup and censor-flag implementation. No plots or outcome labels were changed.
 
 **Product A, count checks passed:** The frozen membership still has 22,795 unique players and 615 positive labels. The slim addendum has 73 unique IDs, all found in that membership and all previously labeled zero. Their retained season is 2021. Unioning those IDs with existing positives yields 688. This verifies membership and outcome accounting; it is not an independent person-by-person audit of all accepted links.
 
@@ -435,7 +435,7 @@ Charles supplied [SCOUT's draft-extension investigation](../re_entry/SCOUT_and_C
 
 **Small documentation discrepancy:** The matching memo lists Bub/Carlton Carrington as an example of a newly positive player in the frozen cohort. His ID 4845374 is in the proposed extended lookup but absent from both the actual frozen membership and the 73-row slim addendum. Thus that example is incorrect for Product A; it does not contradict the verified 73/688 accounting. The source memo was left unchanged.
 
-**Evidence:** [Operating handoff](../../5-Manuscript/03_Data_and_Empirics/notes/20261210_NVECTOR_epoch_9_25_exploratory.md), [matching audit](../../5-Manuscript/03_Data_and_Empirics/notes/20261210_SCOUT_draft_link_2022_2025.md), `datasets/mbb/draft_extension_2022_2025/cohort_2009_2021_new_positives_through_2025_slim.csv`, `datasets/mbb/draft_extension_2022_2025/PASS_A_membership_q16_allt_min20_mg10_9_25_last_ps.csv.gz`, and `sports/scripts/pass_a_empirical_bundle.py::_attach_censor_flag`. No messages were sent to SCOUT, manuscript edits made, or new plot runs performed.
+**Evidence:** [Operating handoff](../../5-Manuscript/03_Data_and_Empirics/notes/20261210_Ch3_NVECTOR_epoch_9_25_exploratory.md), [matching audit](../../5-Manuscript/03_Data_and_Empirics/notes/20261210_Ch3_SCOUT_draft_link_2022_2025.md), `datasets/mbb/draft_extension_2022_2025/cohort_2009_2021_new_positives_through_2025_slim.csv`, `datasets/mbb/draft_extension_2022_2025/PASS_A_membership_q16_allt_min20_mg10_9_25_last_ps.csv.gz`, and `sports/scripts/pass_a_empirical_bundle.py::_attach_censor_flag`. No messages were sent to SCOUT, manuscript edits made, or new plot runs performed.
 
 
 ### 11 December 2026 — Product A: later draft follow-up on the frozen college cohort

@@ -1,0 +1,3247 @@
+Chapter 4 — A model of competitive congestion and advancement
+
+4.1 Individual performance and success in groups
+Individuals develop, work, and demonstrate their capabilities alongside others. Advancement, however, depends
+
+on how their accomplishments are recognized and how opportunities are allocated. Strong peers can accelerate
+
+individual development and performance, but those same peers can also intensify competition for attention,
+
+responsibility, and recognition. The same environment that elevates performance can therefore make
+
+advancement more difficult, with the net effect varying across individuals. We observe the phenomenon that
+
+similar individuals placed in different environments may consequently experience very different chances of
+
+ultimately advancing. We therefore expect advancement to reflect the interaction between individual
+
+performance and the environment in which that performance is developed and evaluated.
+
+What features of an individual’s local environment determine whether that environment ultimately
+
+helps or hinders advancement, and how do those effects interact with individual performance? This
+
+chapter connects the local social environments studied in network science with the allocation of recognition and
+
+advancement studied in the science of success. More specifically, how does the composition of an
+
+individual’s group affect subsequent selection among people with comparable performance?
+
+Scientific teams, organizational military units, and athletic teams provide different settings in which to investigate
+
+this relationship. The phenomenon, rather than any one institutional setting, is the object of the model.
+
+Here, we develop a model of competitive congestion and advancement by starting from the simplest account of
+
+selection and successively introducing features absent from the preceding model, until we have specified a
+
+plausible advancement mechanism. We begin with a naïve benchmark in which individuals are ranked solely by
+
+their performance and the highest-ranked candidates are selected. We then relax the assumption of perfect
+
+selection by introducing stochasticity, allowing higher performance to improve an individual’s chances of
+
+advancement without guaranteeing selection. Next we introduce group composition and ask whether the
+
+presence of strong peers alters competitive standing, even when individual performance is held fixed. We then
+
+consider alternative ways to define peer strength and competitive pressure. We then parameterize this local
+
+competitive mechanism and use Maximum Likelihood Estimation to connect the model to observed data. Finally,
+
+
+
+
+                                                          1
+we introduce a generative assignment mechanism that allows us to construct artificial groups with controlled
+
+levels of sorting and use those groups to examine the model under controlled experimental conditions.
+
+
+
+4.2 Selecting the highest performing individuals
+The simplest model ranks all individuals in the population by performance and selects the top K candidates for a
+
+limited number of advancement opportunities. Consider a population of individuals who perform a task in teams.
+
+Over a period of activity, each accumulates a record of performance. At the end of that period, a decision maker
+
+allocates the available opportunities among the eligible individuals in the population. In our first model, the
+
+decision maker can observe and compare performance perfectly. Everyone is ranked, and the highest-ranked
+
+individuals receive the available places. We call this performance-only, deterministic top- K model the naïve
+
+benchmark. A season followed by an athletic draft offers one concrete illustration.
+
+
+4.2.1 Performance and the selection population
+
+We summarize the record entering selection by A i, the performance characteristic of individual i . A denotes that
+
+characteristic in general. The model takes these values as given at the selection stage; it does not simulate their
+
+accumulation over time. Depending on the application, A i may be a measured performance statistic or a specified
+
+characteristic in a simulation. It need not be innate talent, and a measured value may already reflect earlier
+
+environments. Perfect observation in this naïve benchmark means perfect access to the stipulated A i, rather than
+
+a claim that empirical performance reveals underlying talent without error.
+
+
+Let E be the set of eligible individuals, with |E|= N members. Index groups by j , and let g(i ) identify the group
+
+containing individual i . Group j contains n j individuals, all groups are nonempty, and their sizes sum to N . Here
+
+selection is the measure of individual success and we let K be the number of selection opportunities, with
+
+0 ≤ K ≤ N . The selection fraction K / N describes the selection scarcity: smaller fractions mean fewer
+opportunities relative to the eligible population. We generally study 0 < K < N , because selecting nobody or
+
+everybody leaves no variation in the binary outcome. Fixing K is a modeling assumption; it does not require that
+
+every application have an explicitly announced institutional quota.
+
+
+
+
+                                                           2
+4.2.2 The score and the selection rule
+We now formalize the naïve benchmark by distinguishing two operations: SCORE and SELECT. We distinguish
+
+the score used to summarize the information used to compare candidates from the rule that converts those scores
+
+into advancement outcomes. Write the score as S i. In this simplest model, individual performance is its only
+
+ingredient:
+
+
+                                                    Si = A i .
+                                                                                                                  (4.1)
+
+SELECT then ranks individuals by S i and awards the K available opportunities to the K highest-scoring
+
+candidates. Write S for the collection of all individual scores, and let W K ( S ) denote the resulting set of winners.
+
+If Y i = 1 when individual i is selected and Y i = 0 otherwise, then
+
+
+                                      Y i = 1 {i ∈ W K ( S ) } , ∑ Y i = K .
+                                                                 i∈ E                                             (4.2)
+
+Thus, SCORE establishes competitive standing and SELECT allocates the available opportunities. If multiple
+
+candidates tie at the selection boundary, a predetermined ordering is used to fill the remaining positions so that
+
+exactly K individuals are selected.
+
+
+
+4.3 Allowing uncertainty in selection
+The naïve benchmark assumes that observed performance determines selection perfectly. Real selection processes,
+
+however, contain uncertainty. Evaluators may observe incomplete records, disagree about candidates, consider
+
+factors outside the model, or our model could rely on a performance measure that only imperfectly captures the
+
+qualities relevant to advancement. We therefore replace deterministic ranking with stochastic selection, in which
+
+higher-scoring individuals are more likely, but not guaranteed, to receive one of the available opportunities. We
+
+represent this process using Gibbs-weighted selection without replacement.
+
+
+4.3.1 Gibbs-weighted selection without replacement
+Gibbs weighting gives higher-scoring candidates a greater chance of selection while allowing lower-scoring
+
+candidates to be selected. We first assign each candidate a positive selection weight that increases with their score.
+
+At each draw, a candidate’s probability of being selected is their weight divided by the total weight of everyone in
+
+
+
+
+                                                                 3
+the current eligible pool, including that candidate. After selecting an individual, we remove them from the pool
+
+and repeat the process until all K places are filled.
+
+To specify these weights, we must decide how strongly a score advantage should influence selection. We control
+
+this relationship with a positive parameter called the selection temperature t sel, shared by all candidates. Lower
+
+temperatures give score differences greater influence; higher temperatures make the selection probabilities more
+
+similar. For a candidate with score S i , the Gibbs weight is
+
+                                                            Si
+                                                    ( )
+                                                w =e ,t >0
+                                                           t sel
+                                                   i               sel                                               (4.3)
+
+Each candidate’s score and weight remain fixed throughout selection. As selected individuals leave the pool,
+
+however, the total weight of the current eligible pool changes, so the probabilities are recalculated before each
+
+draw. Let I r denote the individual selected on draw r , and let R r denote the current eligible pool immediately
+
+before that draw:
+
+
+                                   Rr = E ∖ { I 1 , … , I r - 1 } , r = 1 , … , K
+                                                                                                                     (4.4)
+
+For an individual i in the current eligible pool R r , the probability of selection on draw r , conditional on the
+
+previous selections, is
+
+                                                                                        Si
+
+                                                                                 e
+                                                                                   ( ) t sel
+                                  Pr ( I r = i | I 1 ,... , I r - 1 , S ) =                    Sh
+
+                                                                                       e
+                                                                                         ( )   t sel                 (4.5)
+                                                                              ∑
+                                                                              h ∈ Rr
+
+
+
+
+We repeat this draw-and-remove procedure until K distinct individuals have been selected. The final binary
+
+outcome Y i records whether individual i belongs to that selected set:
+
+
+                                   Y i = 1 {i ∈ { I 1 , … , I K } } , ∑ Y i = K
+                                                                         i∈ E                                        (4.6)
+
+
+
+
+                                                                     4
+The probability in Equation (4.5) above describes the chance of being selected in the next draw, not the
+
+individual’s final probability of belonging to the set of K winners. The procedure is a Gibbs-weighted, Plackett–
+
+Luce form of sampling without replacement. [1]
+
+The same set of K winners can be selected in different orders. For any particular ordered sequence, the
+
+probability of that sequence is the product of the successive conditional draw probabilities. The probability of an
+
+unordered set of K winners is the sum of those products over all possible orderings of that set. This distinction
+
+becomes important when we use observed selection outcomes to estimate the model’s parameters in Section 4.8.
+
+
+4.3.2 Selection temperature and limiting behavior
+The Gibbs rule establishes that higher scores are favored, but how much does a given score advantage improve a
+
+candidate’s chance of being selected next? To see how selection temperature controls that relationship, consider
+
+two candidates, i and h, who are both eligible at the same draw. Comparing their selection probabilities reveals
+
+how strongly the score difference matters at a given selection temperature.
+
+
+At draw r, both candidates belong to the current eligible pool R r . Each candidate’s probability of being selected
+
+next is their Gibbs weight divided by the total Gibbs weight of all candidates in R r , including the weights of both
+
+i and h. Let Z r denote this total weight:
+
+                                                                                   Sj
+
+                                                           Zr = ∑              e
+                                                                                 ( )
+                                                                                   t sel
+
+                                                                      j ∈ Rr
+
+
+
+The two selection probabilities therefore share the same denominator Z r . To determine how much more likely
+
+candidate i is to be selected next than candidate h, we divide the probability for i by the probability for h :
+
+
+                                                        S i / t sel
+                                                    e
+        Pr ( I r = i | I 1 ,... I r - 1 , S )           Zr                                 e
+                                                                                             S i / t sel
+                                                                                                                   ( S i - S h ) / t sel
+                                                =       S h / t sel
+                                                                               =             S /t
+                                                                                                           =   e
+        Pr ( I r = h | I 1 ,... I r - 1 , S )       e                                      e   h     sel
+                                                                                                                                           (4.7)
+                                                        Zr
+
+
+
+
+                                                                        5
+The common denominator cancels because both candidates are being compared within the same current eligible
+
+pool. Candidate i is therefore e ( S i - S h ) / t sel times as likely as candidate h to be selected next. Their magnitude of this
+
+advantage depends only on the score difference S i - S h, scaled by the selection temperature.
+
+
+Lower selection temperatures amplify the advantage of a higher score. For any fixed positive score difference, the
+
+probability ratio grows without bound as t sel → 0 , even small score differences produce increasingly large
+
+probability ratios. Stochastic selection therefore approaches the deterministic top- K outcome, provided the K th-
+
+highest score exceeds the next-highest score. If candidates tie at that boundary, the Gibbs rule can select among
+
+them probabilistically rather than reproduce the predetermined tie-breaking order used in the naïve benchmark.
+
+
+Higher selection temperatures weaken the advantage of a higher score. As t sel grows without bound score
+
+differences have progressively less influence, the probability ratio for any two eligible candidates approaches one,
+
+and each draw approaches uniform sampling from the current eligible pool. Across the complete sequence of K
+
+draws, each individual’s probability of receiving one of the available places therefore approaches K/N.
+
+Equation (4.7) above also shows that only relative score differences matter. Adding the same finite
+
+constant to every score leaves those differences, and hence all draw probabilities unchanged. Likewise,
+
+multiplying every score and the temperature by the same positive constant preserves the same
+
+probability ratios. Because the draw probabilities within the current eligible pool must sum to one, the
+
+individual probabilities also remain unchanged. Scores may therefore take any finite real value -
+
+positive, zero or negative; their Gibbs weights remain positive in every case.
+
+Appendix 4A explains how the selection procedure used in some of our earlier simulations differs from the rule
+
+defined here and what those differences mean when interpreting their results.
+
+
+
+4.4 Introducing local competitive congestion
+The selection rules developed so far compare individuals solely through their own performance, yet an
+
+individual’s prospects for advancement may depend on the composition of their group as well. Individuals work
+
+alongside others who may compete for the same opportunities to demonstrate ability, attract attention, and earn
+
+recognition. Two individuals with the same measured performance may therefore face different competitive
+
+
+
+
+                                                                 6
+environments because of who surrounds them. We now ask how these differences in group composition can affect
+
+their standing in selection while holding their measured performance fixed.
+
+Strong peers can both support individual development and intensify competition for advancement. They may
+
+provide opportunities for learning and collaboration while also making it harder for an individual to stand out.
+
+We focus here on this competitive pressure, which we call congestion, while holding the performance values
+
+entering selection fixed. This is a deliberate restriction of the model’s scope. A developmental benefit function
+
+could represent how peers improve performance over time, but we do not include that process in the present
+
+model.
+
+
+We represent congestion by adjusting the score used to compare candidates for selection. Let C i denote the
+
+congestion experienced by individual i . A nonnegative coefficient λ controls how strongly that congestion affects
+
+the individual’s score: larger values assign a greater penalty to the same level of congestion. The adjusted score is
+
+
+                                          Si = A i - λ C i , λ ≥ 0 .
+                                                                                                                    (4.8)
+
+When λ = 0, congestion has no effect and the score reduces to S i = A i. For λ > 0 , two individuals with the same
+
+measured performance receive different scores if they face different levels of congestion: the individual facing
+
+greater congestion receives the lower score. Either selection rule developed in Section 4.3 and the preceding
+
+benchmark can operate on these adjusted scores. Recovering the complete naïve benchmark requires both
+
+performance-only scoring and deterministic top- K selection.
+
+To apply this adjustment, we need to specify how group composition determines congestion. We begin with the
+
+full-group mean performance T j as a simple summary of group strength. We also distinguish this quantity from
+
+the leave-one-out peer mean used in empirical analyses, which excludes the focal individual. We then develop a
+
+more selective measure of roster pressure based on how strongly each group member constitutes a credible
+
+competitor for advancement.
+
+
+4.4.1 A first approximation using average peer performance
+A group’s mean performance provides a simple starting point for describing its competitive environment. If
+
+stronger group members make individual distinction more difficult, their average performance offers an initial
+
+
+
+
+                                                            7
+approximation to congestion. Let T j denote the mean performance of all n j members of group j , including the
+
+focal individual:
+
+
+                                                        1
+                                                T j=            ∑ A.
+                                                        n j h : g (h) = j h                                            (4.9)
+
+
+The sum includes the performance of every member of group j . To identify this mean’s use as the congestion
+
+applied to individual i , we write C Q ,i , where Q labels the group-quality specification. Since g ( i ) identifies the
+
+group containing individual i , we set C i = C Q ,i = T g ( i ). The corresponding selection score is
+
+
+                                                    Si = A i - λ T g (i )
+                                                                                                                      (4.10)
+
+This specification treats congestion as a shared feature of the group. Every member receives the same adjustment,
+
+although their selection scores can differ because their individual performances differ. For positive λ , an individual
+
+in a group with a higher T j receives a lower score than an equally performing individual in a group with a lower
+
+T j.
+
+A group’s overall performance and the performance of an individual’s peers describe related but distinct aspects
+
+of the environment. The full-group mean T j includes the focal individual’s own performance. A leave-one-out
+
+peer mean instead averages only the other members of the group, allowing us to describe the surrounding peers
+
+without directly including the individual’s own performance in that measure.
+
+
+
+
+We denote this leave-one-out mean performance by C LOO ,i . For individual i , we average the performance of the
+
+other members of their group, excluding their own contribution. Since g ( i ) identifies that group and n g ( i ) is its
+
+size, the measure is defined for n g ( i ) > 1 as
+
+
+                                                           1
+                                          C LOO ,i =                    ∑             Ah .
+                                                       ng (i) - 1 h : g (h) = g (i)                                   (4.11)
+                                                                         h≠i
+
+
+
+
+                                                                        8
+The leave-one-out mean describes the performance of the peers surrounding an individual. In empirical plots, it
+
+allows us to compare advancement outcomes across peer environments without including each individual’s own
+
+performance in the environmental average. Its use as a descriptive measure does not require us to use it as the
+
+congestion term in the selection score.
+
+Because each individual is excluded from their own peer average, members of the same group can have different
+
+leave-one-out peer means. For a group containing only one individual, no peer mean exists; the measure is
+
+undefined rather than zero.
+
+Including or excluding the focal individual is therefore a modeling choice, not merely a change in notation. The
+
+symbol T j retains its meaning as the group mean throughout the chapter. Later, that mean will also be used to
+
+measure sorting and, as membership develops during simulated assignment, to define a group’s evolving centroid.
+
+Using mean performance as congestion produces a relative adjustment to selection scores. When performance is
+
+standardized, a group mean can be negative. For positive \lambda, subtracting the resulting negative congestion
+
+term raises the individual’s adjusted score above A i . Nevertheless, an individual in a stronger group receives a
+
+lower score than an equally performing individual in a weaker group. The competitive disadvantage concerns this
+
+comparison across environments; it does not require every group’s adjustment to lower the score below measured
+
+performance.
+
+Average performance provides a broad indication of group strength, but it does not distinguish how that strength
+
+is distributed among members. The same group mean could reflect one exceptional performer among weaker
+
+peers or several strong performers who are plausible candidates for advancement. If congestion depends on the
+
+presence of credible competitors, these groups may create different competitive pressures despite having the same
+
+average performance.
+
+
+4.4.2 From average peers to credible competitors
+An increase in a group member’s performance need not produce an equally meaningful increase in competitive
+
+pressure. Improvement by someone far below the level needed to contend for advancement may raise the group
+
+mean while changing the competitive environment very little. Improvement that brings someone into contention
+
+may have greater consequences for others seeking opportunities and distinction. We therefore refine the
+
+
+
+
+                                                          9
+congestion measure by considering each member’s competitive relevance, rather than using their performance
+
+directly.
+
+We now introduce roster pressure as a third measure of congestion, based on the competitive relevance of a
+
+group’s members. We introduce a common performance threshold θ , around which an individual becomes
+
+competitively relevant. A strict cutoff would treat individuals immediately below and above the threshold very
+
+differently. Instead, we allow relevance to increase smoothly with performance.
+
+
+Let v h denote member h’s degree of competitive relevance. We use the logistic function, denoted by σ , to map
+
+performance relative to θ into a value between zero and one. A positive parameter γ controls the sharpness of the
+
+transition:
+
+
+                                                              1
+                                vh = σ ( γ ( Ah - θ )) =      - γ Ah - θ )
+                                                                             , γ > 0.
+                                                           1+e (                                                (4.12)
+
+
+A member whose performance equals θ has a competitive relevance of one-half. Members sufficiently far below
+
+the threshold have relevance values close to zero, whereas members sufficiently far above it have values close to
+
+one. Larger γ produces a sharper transition around the threshold; smaller γ produces a more gradual one. The
+
+upper bound expresses the assumption that an exceptionally high performance value does not generate an
+
+unlimited contribution to congestion.
+
+
+The quantity v h is a contribution to the congestion measure, not the probability that member h will be selected.
+
+The threshold θ identifies a common region of competitive relevance; it does not depend on whether a particular
+
+peer outperforms the focal individual. Nor is θ automatically the top- K selection cutoff. The threshold governs
+
+which members contribute substantially to local congestion, whereas K determines how many opportunities are
+
+awarded across the selection population. Section 4.5 later examines their distinct roles.
+
+The smooth transition can represent imprecision in where competitive relevance begins, but γ is not itself an
+
+estimated measurement-error variance. The sigmoid determines how each member’s performance contributes to
+
+congestion during the SCORE stage, with γ controlling the sharpness of that transformation. Selection
+
+temperature t sel governs uncertainty in the subsequent SELECT stage. Keeping these two roles explicit allows us
+
+to examine assumptions about competitive relevance separately from assumptions about uncertainty in selection.
+
+
+
+
+                                                             10
+4.4.3 Aggregating competitive relevance into a group adjustment
+We measure a group’s roster pressure by averaging the competitive relevance of all its members. In Section 4.4.1,
+
+the shared measure T j averaged the performance values of all group members. Our refined measure instead
+
+averages their competitive relevance. This allows a group’s congestion to reflect the concentration of plausible
+
+candidates for advancement rather than its average performance alone. Two equally sized groups can have the
+
+same average performance even if one contains a single superstar and the other contains several strong
+
+performers. Their average performance is identical, but the number of credible contenders for advancement, and
+
+therefore the roster pressure represented by our refined measure, can differ.
+
+
+Let C j denote this shared roster pressure for group j . For a group containing n j members, we average the
+
+competitive relevance v h of all its members:
+
+
+                                     1
+                              C j=           ∑ v = 1 ∑ σ [ γ ( Ah - θ )] .
+                                     n j h : g (h) = j h n j h : g (h) = j                                          (4.13)
+
+Dividing by group size makes roster pressure a measure of competitive concentration. Members whose
+
+performance is sufficiently far below θ contribute little to the sum, while those sufficiently far above it contribute
+
+nearly one. When γ is large, C j approximates the proportion of group members whose performance exceeds the
+
+threshold, counting members exactly at the threshold with half weight. Higher roster pressure therefore indicates
+
+that competitive relevance is more concentrated within the group.
+
+This definition makes a specific modeling choice: congestion is a shared feature of the group environment. Every
+
+individual in group j receives the same congestion value, including the contribution from their own performance.
+
+Recall that C i denotes the congestion applied to individual i , and g ( i ) identifies that individual’s group. Under the
+
+refined specification,
+
+
+                                                 C i = C g (i) .
+                                                                                                                    (4.14)
+
+Thus, for any individual belonging to group j , the congestion applied to their score is C j . Their individual score
+
+remains distinct because it also depends on their own performance. Substituting the shared congestion measure
+
+into the SCORE equation (4.8) above gives
+
+
+
+
+                                                              11
+                                          S i = A i - λ C g ( i ) , λ ≥ 0.
+                                                                                                                   (4.15)
+
+The coefficient λ controls the strength of the congestion adjustment. Setting λ = 0 recovers performance-only
+
+scoring; combining that score with deterministic top- K selection recovers the naïve benchmark. At positive λ ,
+
+otherwise equal individuals receive lower scores in groups with greater competitive concentration. The
+
+subsequent SELECT rule converts those scores into outcomes.
+
+
+The distinction between T j and C j is substantive. The former averages performance values A h; the latter measure
+
+roster pressure by averaging their degrees of competitive relevance v h. Groups with the same T j can therefore
+
+have different C j . Likewise, the numerical meaning of λ changes with the congestion measure: a coefficient
+
+multiplying average performance is not directly interchangeable with one multiplying average competitive
+
+relevance. When A is standardized, λ in the refined specification has units of standard deviations of performance
+
+per unit of mean competitive relevance.
+
+
+For finite performance values and finite positive γ , each individual’s competitive relevance v h lies strictly between
+
+zero and one. The group’s roster pressure, C j , is the average of these values and therefore also lies strictly
+
+between zero and one.
+
+Unlike a count of competitors, roster pressure is normalized by the number of members in the group. It measures
+
+the concentration of competitive relevance within the roster, allowing groups of different sizes to be
+
+compared on the same scale. A larger group therefore does not receive a higher roster-pressure value merely
+
+because it contains more people.
+
+Using an average specifies how group size enters the model. When all groups have the same size, the sum and the
+
+average of competitive relevance differ only by a common constant factor. When group sizes differ, using the sum
+
+would assign greater congestion to a larger group with the same average competitive relevance. We use the
+
+average to represent competitive concentration rather than the total amount of competitive relevance.
+
+We also choose to include every member of the group, including the focal individual, in that average. This
+
+makes roster pressure a shared feature of the group: every member helps constitute the competitive environment,
+
+and every member receives the same congestion value C j . Compared with the initial leave-one-out specification,
+
+
+
+
+                                                               12
+the refined measure changes both what we average, from performance to competitive relevance, and whom we
+
+include, from the other members to the entire group. It therefore describes shared roster pressure rather than
+
+pressure exerted exclusively by others.
+
+Finally, the resulting congestion adjustment changes an individual’s standing in selection. A lower adjusted score
+
+S i does not mean that the individual’s recorded performance A i or learning has declined. Competition for
+
+attention, opportunities to stand out, and sponsorship provides possible explanations for why group composition
+
+could affect advancement. The present model represents those effects through the score adjustment; it does not
+
+separately model interpersonal ties or the processes through which attention, recognition, or sponsorship develop.
+
+
+4.4.4 How local composition changes global comparisons
+The group adjustment now connects local structure to the allocation of opportunities across the population. Its
+
+effect is easiest to see by comparing candidates within and across groups. Because C j is shared by all group
+
+members, two members of the same group satisfy
+
+
+                                                 Si - Sh = A i - A h .
+                                                                                                                 (4.16)
+
+Their ordering by A is preserved. Across different groups, however,
+
+
+                                    S i - S h =( A i - A h )- λ(C g(i ) - C g( h ) ).
+                                                                                                                 (4.17)
+
+A candidate with a performance advantage can therefore have a lower adjusted score if their group has
+
+sufficiently greater congestion. For A i > A h and C g(i ) > C g( h ), the scores coincide at
+
+
+                                                         Ai - Ah
+                                                 λ=                      .
+                                                      C g(i ) - C g( h )                                         (4.18)
+
+
+Above that value, their order reverses when the underlying performance and congestion quantities are held fixed.
+
+Under deterministic selection, such a reversal changes outcomes only if it changes membership at the top- K
+
+boundary. Under stochastic selection, altered score differences can change probabilities even before a reversal
+
+occurs. Environmental consequences for advancement therefore depend on both the score adjustment and the
+
+subsequent selection rule.
+
+
+
+
+                                                                  13
+The present model considers a common selection pool containing individuals from multiple groups. This is a
+
+modeling choice, not a claim that advancement decisions are entirely global. In applications such as tenure, local
+
+decisions may coexist with broader comparisons and institutional constraints. Competition for opportunities
+
+within a group is distinct from allocating advancement places within that group. Our congestion term represents
+
+the former, while the selection rule compares candidates across groups.
+
+Our shared congestion penalty affects selection through comparisons across groups. If each group instead had a
+
+fixed number of advancement places reserved for its own members, subtracting the same penalty from every
+
+member would leave its internal rankings and stochastic selection probabilities unchanged. The present
+
+mechanism therefore addresses competition across groups for common advancement opportunities; selection
+
+entirely within groups would require a different or additional mechanism. Appendix 4A.8 provides the derivation.
+
+Summary
+
+Consider N eligible candidates competing for K advancement places across several groups. Each candidate enters
+
+with a measured performance Aᵢ. To characterize the group in which that performance was achieved, we use each
+
+member’s performance to assess how strongly that member competes for distinction. The threshold θ locates the
+
+performance level at which competitive relevance reaches its midpoint, and γ controls how sharply relevance rises
+
+around that level. Averaging these values across the full roster, including the candidate, gives the group’s roster
+
+pressure. We subtract that pressure, scaled by λ, from the candidate’s measured performance to obtain a selection
+
+score. Two candidates with the same performance can therefore enter selection with different scores when they
+
+come from groups with different concentrations of credible competitors. Under deterministic selection, the K
+
+highest scores receive the places. Under stochastic selection, candidates are drawn one at a time, with higher
+
+scores giving a greater chance on each draw, until K distinct candidates have been selected. Setting λ=0 and
+
+awarding the places to the K highest performers recovers the chapter’s opening benchmark.
+
+
+
+4.5 Mathematical behavior and parameter regimes
+Our model captures how roster pressure adjusts individual scores and how those scores determine selection. We
+
+now examine when these adjustments change who advances. Lowering everyone’s score by the same amount
+
+leaves their ranking unchanged. Even when rankings change, the selected group can remain the same: two
+
+individuals might exchange positions while both remain above, or both remain below the cutoff for selection. The
+
+
+
+
+                                                          14
+following subsections examine how the model’s parameters affect competitive relevance, score differences, and
+
+the allocation of selection places.
+
+
+4.5.1 Threshold location and transition sharpness
+
+The threshold θ determines where performance becomes competitively relevant, while γ determines how sharply
+
+relevance changes around that threshold. We can ask: for which individuals does a small increase in performance
+
+produce the largest increase in competitive relevance? To answer, we differentiate v h with respect to A h, holding
+
+θ and γ fixed:
+
+
+Start with the definition of competitive relevance in Equation (4.12) above:
+
+
+                                                                            1
+                                                      vh =                                    .
+                                                                          [ - γ ( Ah - θ )]
+                                                              1+e
+
+We want to know how rapidly competitive relevance changes as an individual’s performance increases,
+
+holding the threshold θ and sharpness parameter γ fixed.
+
+
+First, rewrite the denominator as a negative power:
+
+
+                                                                         [ - γ ( A h - θ ) ] )- 1
+                                                    vh = (1 + e                                     .
+
+Applying the chain rule gives
+
+
+                                      ∂ vh            [ - γ ( A - θ ) ] )- 2 [ - γ ( A - θ ) ]
+                                           = - (1 + e                h
+                                                                            e                  (- γ ) . h
+
+
+                                      ∂ Ah
+
+This reduces to
+
+
+
+                                                  ∂ vh         [- γ ( A - θ)]
+                                                           γe                         h
+
+                                                       =                             .
+                                                  ∂ A h ( 1 + e [ - γ ( A - θ ) ] )2      h
+
+
+
+
+To express this in terms of competitive relevance itself, observe that
+
+
+
+
+                                                                    15
+                                                                  [ - γ ( Ah - θ )]
+                                                              e
+                                                 1 - vh =                                  .
+                                                                      [ - γ ( Ah - θ )]
+                                                            1+e
+
+Consequently,
+
+
+                                                                       [ - γ ( Ah - θ )]
+                                                                   e
+                                             vh (1 - vh) =                                     2
+                                                                                                   ,
+                                                             ( 1 + e[ - γ ( A - θ ) ] )
+                                                                                      h
+
+
+
+
+so we can simplify the derivative to
+
+
+                                            ∂ vh
+                                                 = γ vh (1 - vh) .                                                (4.19)
+                                            ∂ Ah
+
+
+This also explains why the response is strongest at the threshold. Since γ > 0 , the partial
+
+derivative (4.19) above is largest when the product v h ( 1 - v h ) is maximized. To find where the product
+
+is largest, differentiate with respect to v h:
+
+
+                                          d
+                                             [ v (1 - vh) ] = 1 - 2 vh .
+                                         d vh h
+
+Set it equal to zero:
+
+
+                                                                           1
+                                           1 - 2 vh = 0 ⟹ vh =
+                                                                           2
+
+                         d2
+The second derivative          = - 2, so this point is a maximum. Since v h = 1 / 2 when A h = θ , the
+                        d v 2h
+
+sigmoid’s slope is greatest at the threshold.
+
+This derivative measures how rapidly competitive relevance changes as performance increases. It is largest when
+
+v h = 1 / 2, which occurs at A h = θ , and its value there is γ / 4 . Thus, the same small performance increase matters
+
+most for someone near the threshold. Far below or above it, relevance changes relatively little because it is already
+
+close to zero or one.
+
+
+
+
+                                                              16
+This result concerns the individual whose performance contributes to roster pressure. A teammate near the
+
+competitive-relevance threshold produces the largest marginal increase in shared roster pressure when their
+
+performance improves. The individual most vulnerable to losing a selection place may be someone else: a group
+
+member near the selection boundary. The competitive-relevance threshold determines where additional
+
+performance changes roster pressure most strongly; the selection boundary determines which candidates are most
+
+readily displaced by the resulting score changes. Appendix 4A.7 derives this connection.
+
+We can also hold everyone’s performance fixed and change γ . Increasing γ makes the distinction around θ
+
+sharper: competitive relevance rises for individuals above the threshold and falls for those below it. Individuals
+
+exactly at the threshold retain a relevance value of one half. Because a group can contain members on both sides,
+
+increasing γ can raise or lower its average competitive relevance. The direction depends on the performances of
+
+its members. Figure 4-1 below illustrates these two roles separately. In Panel A, increasing γ sharpens the
+
+transition around a fixed threshold. In Panel B, changing θ moves the transition along the performance axis.
+
+Every curve reaches competitive relevance of one half at its threshold.
+
+
+
+
+Figure 4-1. Threshold location and transition sharpness - Competitive relevance v h is plotted against individual
+performance A h. Panel A holds θ = 0 and compares γ = 0.5,2 , and 8 . Panel B holds γ = 2 and compares θ = - 1,0 , and 1.
+The marked points identify A h = θ , where v h = 1 / 2. These illustrative curves describe competitive relevance, not selection
+probabilities.
+
+
+
+
+                                                               17
+The limiting cases clarify what this parameter does. As γ approaches zero, with performance values and θ held
+
+fixed, every individual’s competitive relevance approaches one half. Consequently, every group’s congestion C j
+
+approaches one half, and every individual receives the same score penalty, λ / 2. Subtracting this common amount
+
+preserves all score differences. Both deterministic rankings and stochastic selection probabilities therefore
+
+approach those obtained from performance-only scoring.
+
+As γ becomes very large, the sigmoid approaches a sharp threshold rule. Individuals above θ have relevance
+
+approaching one, those below it have relevance approaching zero, and those exactly at it retain one half. Group
+
+congestion then approaches the fraction of members above the threshold, with half weight assigned to members
+
+exactly at it.
+
+Changing θ can also reduce differences in congestion across groups. If the threshold is sufficiently far below
+
+everyone’s performance, nearly every member has relevance close to one, so every group’s congestion is close to
+
+one. If the threshold is sufficiently far above everyone’s performance, the relevance values, and thus group
+
+congestion, are instead close to zero. In either case, at a fixed finite λ , the resulting penalties become nearly
+
+identical across groups.
+
+These results follow directly from the equations. They show that a positive penalty coefficient alone is insufficient
+
+to change competitive standing: congestion must also differ across groups. Even then, changing score differences
+
+need not change the deterministic winners; the adjustment must affect who falls above or below the selection
+
+cutoff.
+
+
+4.5.2 Penalty strength and score scale
+
+For λ > 0 , the raw penalty on any candidate lies strictly between zero and λ , and a cross-group penalty difference
+
+has magnitude less than λ . At λ = 0, both quantities are zero. Thus a performance advantage greater than λ
+
+cannot be reversed by this raw congestion term alone. The practical influence of λ also depends on the observed
+
+spread of C j . If all groups have nearly equal congestion, the differential penalty may be small even when its
+
+common level is large.
+
+For a fixed population, fixed groups, and a fixed threshold, each score is linear in λ . Pairwise rankings can change
+
+only at crossing values of the form derived in Section 4.4.4. Between crossing values, deterministic top- K
+
+
+
+
+                                                           18
+membership remains unchanged. This explains why numerical scores can change continuously while the selected
+
+set changes in discrete steps. An increase in penalty strength is not itself evidence that more people have changed
+
+selection status. Figure 4-2 below follows nine individuals in three fixed groups as λ increases, with three
+
+selection places available across the entire population. Scores within each group decline at the same rate because
+
+members share the same roster pressure. Crossings between groups can change rankings, but they change the
+
+selected set only when someone gains or loses a place. The lower panel shows that distinction directly.
+
+
+
+
+Figure 4-2. Continuous score changes and discrete changes in selection. Nine illustrative individuals belong to three
+groups of three. Competitive relevance is calculated using θ = 1 and γ = 2, and each group’s roster pressure C j is the mean
+relevance of all its members. Performance, membership, and roster pressure remain fixed while λ varies. Panel A plots
+
+
+
+
+                                                              19
+S i = A i - λ C g ( i ); colors identify groups, and bold segments identify the global top three. Panel B records selection
+membership. At λ ≈ 0.336 , P7 replaces P2. At λ ≈ 0.617 , P4 overtakes P1, but both remain selected. Exact ties favor the
+lower person number. Inputs are illustrative, not fitted estimates.
+
+
+
+
+Here we account for two things changing when A i increases: the individual’s own performance term rises,
+
+and their competitive relevance raises the group’s shared roster pressure.
+
+
+Let j = g ( i ) denote individual i ’s group, with n j members. Our score is
+
+
+                                                          Si = A i - λ C j ,
+
+where
+
+
+                                                    1                       1
+                                             C j=       ∑    vh , vh =                    .
+                                                    n j h∈ j           1+e
+                                                                           [- γ ( A - θ)]
+                                                                                      h
+
+
+
+
+We hold group membership, the other members’ performances, and λ , γ , θ fixed. In particular, we do not
+
+recalculate the threshold as A i changes.
+
+
+First, separate the focal individual’s competitive relevance from everyone else’s:
+
+
+                                                               λ
+                                                  Si = A i -       v +∑ v .
+                                                                  (
+                                                               n j i h∈ j h
+                                                                          h≠i
+                                                                                  )
+Differentiate with respect to A i. The derivative of the first term is one. Within the parentheses, only v i changes:
+
+
+                                                       ∂ Si     λ ∂ vi
+                                                            =1-          .
+                                                       ∂ Ai     n j ∂ Ai
+
+Using the derivative we just established,
+
+
+                                                       ∂ vi
+                                                            = γ vi (1 - vi ) ,
+                                                       ∂ Ai
+
+we obtain
+
+
+
+
+                                                                  20
+                                         ∂ Si      λγ
+                                              = 1 - vi (1 - vi ) .
+                                         ∂ Ai      nj                                                            (4.20)
+
+
+The first term represents the direct gain from higher performance. The second represents the
+
+additional congestion penalty arising because that individual now contributes more competitive
+
+relevance to the group average. Division by n j reflects that one person’s change is spread across the full
+
+roster.
+
+Because
+
+
+                                                                    1
+                                                   vi (1 - vi ) ≤     ,
+                                                                    4
+
+we have
+
+
+                                             ∂ Si      λγ
+                                                  ≥1-      .
+                                             ∂ Ai     4 nj                                                       (4.21)
+
+
+Therefore,
+
+
+                                                 λγ < 4 n j
+                                                                                                                 (4.22)
+
+guarantees that the individual’s adjusted score increases with their performance at every performance level. If this
+
+condition fails, the score does not necessarily decrease; its response depends on the individual’s proximity to the
+
+threshold.
+
+In particular, if λγ exceeds four times the group size, the individual’s own adjusted score decreases for
+
+performance values sufficiently close to θ . This is a property of the full-group scoring specification that should be
+
+considered when choosing or fitting its parameters.
+
+One distinction deserves emphasis: this derivative concerns the individual’s numerical score, not their
+
+within-group rank or selection probability. Every member receives the same congestion subtraction. For a
+
+teammate h ,
+
+
+                                                  Si - Sh = A i - A h .
+
+
+
+
+                                                           21
+Thus, holding A h fixed, an increase in A i always improves i ’s standing relative to that teammate, even in a
+
+parameter regime where i ’s own adjusted score decreases.
+
+
+4.5.3 Scarcity and the selection margin
+We focus on advancement under scarce opportunities, where meeting a qualification standard does not guarantee
+
+selection. An individual may perform well and still fall short because others are competing for the same places.
+
+Our interest is therefore in selection settings where the number of available opportunities helps determine what it
+
+means to be a credible competitor. Settings in which everyone meeting a qualification standard can succeed are
+
+outside the competitive-selection setting emphasized here.
+
+Let N denote the number of individuals competing for K available places. The selection fraction K / N describes
+
+the proportion who can advance. When this fraction is small, selection is more restrictive. Someone who is a
+
+plausible contender when half the population can advance may be a much less plausible contender when only a
+
+few percent can do so. A congestion measure intended to represent relevant competition should reflect this
+
+difference.
+
+The competitive-relevance threshold θ gives us a way to represent this difference. It identifies the performance
+
+level around which individuals become substantially relevant to the competitive field. For the competitive settings
+
+motivating this model, we propose choosing θ in relation to scarcity: holding the performance distribution fixed, a
+
+smaller selection fraction should generally correspond to a higher reference threshold. This is a principle for
+
+specifying the model, rather than a relationship imposed by the equations already introduced. A particular
+
+application must state how its threshold is chosen. The equations permit the threshold and selection fraction to
+
+vary independently, but configurations that substantially misalign them do not represent the competitive setting
+
+motivating the model.
+
+The competitive-relevance threshold θ identifies the performance level around which individuals count strongly
+
+toward roster pressure; it does not determine who ultimately receives a place. The threshold is used first to
+
+calculate competitive relevance and, from it, each group’s roster pressure. Roster pressure then adjusts individual
+
+scores, after which the selection rule allocates the K available places. An individual above θ is therefore not
+
+guaranteed selection, and an individual below it is not automatically excluded. For finite positive γ , competitive
+
+
+
+
+                                                         22
+relevance changes smoothly around the threshold, with larger values of γ producing a sharper transition.
+
+Selection then depends on the adjusted scores and the selection rule.
+
+Scarcity and competitive relevance therefore enter through distinct parameters. The number of places K directly
+
+limits how many individuals advance, while θ determines which performances contribute strongly to roster
+
+pressure. Choosing θ in relation to K / N connects these two parts of the model, but doing so requires an explicit
+
+threshold rule. Figure 4-3 below illustrates one such rule without establishing it as the general specification.
+
+A lower roster-pressure value does not necessarily mean that advancement has become easier. With performances
+
+and γ held fixed, a higher θ lowers each individual’s competitive relevance and thus lowers every group’s mean
+
+roster pressure. When the higher threshold represents more selective opportunities, this reduction means that
+
+fewer individuals count strongly as credible contenders, not that competition for advancement has eased. The
+
+consequences for selection depend on how roster pressure differs across groups and how the resulting score
+
+adjustments affect individuals near the selection boundary.
+
+To isolate the effect of the congestion adjustment, we compare performance-only scoring with congestion-
+
+adjusted scoring while holding the population, group memberships, and number of available places fixed. We
+
+specify θ , γ , and λ for the congestion-adjusted calculation and compare its selected set with the performance-only
+
+benchmark. Under deterministic top- K selection, differences between those sets arise from the score adjustment.
+
+When comparing these differences across levels of scarcity, we must also state whether and how the threshold
+
+changes.
+
+For example, suppose ten places are available and eight individuals are selected under both scoring rules. Two
+
+previously selected individuals lose their places, and two others gain them. We count this as two replaced places.
+
+Let W and W ' denote the sets selected under performance-only and congestion-adjusted scoring, respectively.
+
+Their intersection, W ∩W ' , contains those selected under both rules. Using vertical bars to denote the
+
+cardinality of a set, the number of replaced places is
+
+
+                                           D = K -|W ∩W '|.
+                                                                                                                   (4.23)
+
+For K > 0 , the fraction of available places that change hands is D / K . Reporting both quantities distinguishes the
+
+number of replacements from their importance relative to the available opportunities. Replacing two of ten places
+
+
+
+
+                                                          23
+changes 20 percent of the selected set; replacing three of thirty changes 10 percent. These examples explain the
+
+measures, rather than imply that greater scarcity must produce a larger congestion effect. Greater scarcity does
+
+not necessarily produce a larger congestion effect. Whether it does must be examined under an explicitly stated
+
+rule for choosing the threshold.
+
+Figure 4-3 below illustrates one possible rule for aligning the competitive-relevance threshold with scarcity, using
+
+the same nine individuals under two levels of scarcity. For this example, we set θ at the empirical performance
+
+quantile corresponding to 1 - K / N , so reducing the available places from three to one raises the competitive-
+
+relevance threshold. We then recalculate roster pressure and adjusted scores before selecting the winners. One
+
+place changes hands in each setting, but the identities involved and the fraction of available places replaced differ.
+
+This quantile rule specifies the alignment for this illustration; it is not a general rule adopted for every application.
+
+
+
+
+                                                           24
+Figure 4-3. Scarcity and competitive relevance change together. The same nine individuals compete for three places in
+the left column and one place in the right column. For this illustration, θ is the linearly interpolated empirical ( 1 - K / N ) -
+quantile of performance, while γ = 2 and λ = 2 remain fixed. Upper panels show competitive relevance and the recalculated
+mean roster pressure for each group. Lower panels connect each individual’s performance-only rank to their congestion-
+adjusted rank. Colors identify groups; shaded ranks receive places; filled circles indicate selection. With three places, P7
+replaces P2, giving D = 1 and D / K = 1 / 3 . With one place, P4 replaces P1, giving D = 1 and D / K = 1. This constructed
+example illustrates an aligned threshold rule; it does not establish that greater scarcity necessarily increases the congestion
+effect.
+
+Under stochastic selection, changes in the winners can reflect both the congestion adjustment and selection
+
+randomness. Exactly K individuals still receive places, but their identities can vary even when scores remain
+
+fixed. Assessing congestion in that setting therefore requires comparing selection probabilities or outcomes over
+
+repeated draws, rather than attributing every observed replacement to the score adjustment.
+
+
+
+
+                                                                 25
+4.5.4 Interpreting selection patterns across group environments
+
+A selection curve shows how frequently individuals advance across different group environments, but
+
+it does not by itself explain why those rates differ. To construct such a curve, we group individuals according
+
+to their groups’ average performance and calculate the proportion selected within each interval. Individuals in
+
+higher-performing groups may also have higher individual performance. Their selection rate can therefore be
+
+higher even when roster pressure reduces their scores compared with the performance-only benchmark.
+
+Neither a rising curve nor a downturn establishes the effect of congestion on its own. A rising selection
+
+rate can reflect the concentration of high-performing individuals in stronger groups. In the model, congestion can
+
+contribute to a downturn when differences in roster pressure sufficiently reduce the adjusted scores of individuals
+
+in those groups. Whether that pattern appears depends on the population, group composition, penalty strength,
+
+and available opportunities. Comparisons across levels of scarcity must also state how the competitive-relevance
+
+threshold is chosen, as discussed in Section 4.5.3. Congestion can change who is selected without producing an
+
+inverted-U curve.
+
+To examine the role of group environment more closely, we compare individuals with similar
+
+performance. We divide individuals into performance bands and plot a separate selection curve for each band.
+
+Each curve then asks: among individuals in this performance range, how does the selection rate vary with the
+
+average performance of their groups? These bands narrow the comparison, but they do not hold individual
+
+performance exactly constant. Someone near the upper end of a broad band may still have a substantial advantage
+
+over someone near its lower end. We must therefore examine whether individual performance also varies
+
+systematically across the group environments represented within a band.
+
+The group average used on the horizontal axis is different from the roster pressure used in scoring.
+
+The group mean T j averages members’ performance values. Roster pressure C j instead averages their
+
+competitive relevance after applying the threshold and sigmoid transformation. Two groups can have the same
+
+mean performance but different roster pressure because their members’ performances are distributed differently.
+
+A curve plotted against T j therefore compares selection across groups with different average performance; it does
+
+not directly show how selection varies with C j.
+
+
+
+
+                                                        26
+Individuals whose scores place them near the selection boundary are especially informative because a
+
+congestion adjustment may change whether they advance. Under deterministic selection, those well above
+
+the boundary may retain their places despite a substantial penalty, while those well below it may remain
+
+unselected even with a small penalty. This motivates examining strong performers who are credible contenders
+
+but whose selection is not assured. We refer to this group as the band of excellence. Its location is an empirical or
+
+model-specific question: the relevant performance range depends on scarcity, roster pressure, and the resulting
+
+score distribution. A fixed percentile band should not be assumed to identify these individuals in every setting.
+
+Strong sensitivity in roster pressure does not necessarily produce a change in the selected set. Under deterministic
+
+selection, an affected candidate must cross the selection boundary before their advancement outcome changes.
+
+The teammate generating the largest marginal increase in roster pressure and the player whose place is lost need
+
+not be the same individual. Appendix 4A.7 derives this connection.
+
+A plotted rate is easier to interpret when we know how many individuals and groups support it. If only
+
+a few individuals occupy a particular combination of performance band and group environment, changing one
+
+selection outcome can substantially change the observed rate. A point based on many individuals from a single
+
+group also provides different evidence from one supported by individuals across many groups. We therefore
+
+report both the number of individuals and the number of groups represented. These counts, together with
+
+intervals for which observations are sparse or absent, should be reported whether or not a downturn appears.
+
+These summaries provide complementary views of the model’s behavior. A curve combining all
+
+individuals describes how selection rates vary across group environments. Curves within performance bands
+
+make comparisons among individuals with more similar performance. Holding the population, memberships, and
+
+K fixed while comparing deterministic performance-only and congestion-adjusted selection shows which places
+change hands because of the score adjustment. Under stochastic selection, that comparison must account for
+
+selection randomness, as explained in Section 4.5.3. Together, these views help us assess the mechanism without
+
+requiring a particular curve shape or treating an observed downturn as proof that congestion caused it.
+
+An overall selection curve can conceal patterns within particular performance bands. Figure 4-4 below compares
+
+all eligible basketball players with those in the top 7% of individual performance, using identical peer-performance
+
+intervals. The restricted panel shows a decline in draft frequency at the strongest peer environments, although
+
+
+
+
+                                                          27
+relatively few players occupy those intervals. This comparison illustrates the value of examining performance
+
+bands while retaining information about sample size and uncertainty. It does not establish that congestion caused
+
+the observed pattern.
+
+
+
+
+Figure 4-4 Selection across peer environments for the full basketball cohort and its top performance band. Both
+panels use the 2009–2021 cohort, with one observation per player from their final included season, and identical 16 equal-
+width peer-performance bins. Individual performance is points per minute standardized within season; the right panel includes
+the top 7%. Peer performance averages teammates’ standardized performance, excluding the focal player, using the historical
+winsorization settings. Points show the percentage ever drafted. Error bars are pointwise 95% Wilson intervals without
+adjustment for team clustering. Counts indicate players and distinct team-seasons; open circles mark bins with fewer than 30
+players. The panels use different vertical scales. These are descriptive associations.
+
+We can also examine selection within two differently defined bands of strong individual performance. Figure 4-5
+
+below compares players whose standardized performance lies between two and three standard deviations above
+
+the seasonal mean with players in the top 7% of the eligible performance distribution. Both panels show lower
+
+draft frequencies at the strongest peer environments than in several intermediate environments, although the
+
+estimates have substantial uncertainty. This illustration uses a different population from the preceding figure: it
+
+includes eligible player-seasons from 2011–2021, restricted to teams represented by at least one ever-drafted
+
+player. A player may therefore appear in more than one season. These patterns motivate closer examination of
+
+competition among strong performers; they do not establish a causal effect of congestion.
+
+
+
+
+                                                             28
+Figure 4-5 Draft outcomes across peer environments within two high-performance bands. Individual performance is
+points per minute standardized within season. Panel A includes 425 player-season observations with performance between two
+and three standard deviations above the mean; Panel B includes 1,237 observations in the top 7%. Both use 2011–2021 and
+restrict teams to those represented by at least one ever-drafted player in the source window. The horizontal axis measures
+average teammate performance, excluding the focal player. The vertical axis reports the percentage of observations belonging
+to players who were ever drafted, rather than drafted in that particular season. Panel A uses 16 quantile bins; Panel B uses four
+lower-region bins and seven finer upper-region bins. Their bin boundaries differ. Counts beneath points report player-seasons.
+Error bars show pointwise 95% Wilson intervals without adjustment for repeated players or team clustering; open circles mark
+fewer than 30 observations. The performance bands overlap and are not independent samples.
+
+Selection on fixed basketball rosters
+We returned to the 2009–2021 cohort from Chapter 3 to ask whether the same players would receive the available
+
+places if roster pressure entered the selection decision. Each of the 22,795 candidates appears once, in his final
+
+eligible season, with his observed scoring rate and teammates. We awarded 615 places across the pooled cohort,
+
+matching the total number of recorded draft selections. We followed two groups of scorers particularly closely: the
+
+3,342 players who scored between one and two standard deviations above their season’s mean points per minute
+
+and the 733 who scored between two and three. Within each band, eight equal-width intervals group players by
+
+the average standardized scoring rate of their teammates, excluding the focal player.
+
+We replayed selection first using own performance alone (λ = 0), then applying a roster penalty (λ = 0.5 or 1). The
+
+penalty used the average competitive relevance of the entire team, including the focal player. We set the relevance
+
+midpoint at the 90th percentile of candidate performance, sharpness at γ = 2 and selection temperature at 0.7.
+
+Within each replay, each player received the same random draw under all three rules. Thus a change in the list of
+
+winners can be traced to the change in scoring rule. We repeated this comparison 12,000 times, drawing anew for
+
+each replay.
+
+
+
+                                                               29
+Figure 4-5a. Roster pressure and selection on fixed teams. Upper panels show the observed draft shares and mean
+simulated selection rates. Lower panels give the paired percentage-point change from λ = 0. Counts below each bin give
+observed selections and players. Whiskers are pointwise 95% Wilson intervals for observed shares. Shading gives 95% Monte
+Carlo intervals for simulated means at the stated settings.
+
+Applying the full reference penalty (λ = 1) changed who received an average of 16.39 of the 615 places. Yet the
+
+selection rates of the two strongest-peer groups in the upper scoring band ended almost level (Figure 4-5a). In the
+
+next-to-last bin, the modeled rate fell from 23.33% to 20.36%. In the last bin it fell from 24.40% to 20.26%. Both
+
+groups lost ground. Their final rates describe the difference between two groups, whereas the number of places
+
+changing hands records the consequences for individual players across the whole field.
+
+Selection temperature determines how reliably that score adjustment affects advancement. We held the rosters,
+
+the contender rule and the 615 places fixed and repeated the comparison with pressure off and on at each of three
+
+temperatures (Figure 4-5b). Counting pressure changed about 23 winners at the lowest temperature, 16 at the
+
+reference temperature and 5 at the highest. For the 25 upper-band players in the strongest peer environment, the
+
+corresponding reductions in modeled selection were 11.13, 4.13 and 0.39 percentage points. The same roster
+
+adjustment carried more weight when selection followed scores more closely.
+
+
+
+
+                                                            30
+Figure 4-5b. Sensitivity of the roster penalty to selection temperature. Each curve gives the change in modeled selection
+rate when pressure is introduced (λ = 1 versus λ = 0) at the indicated temperature. Positive values indicate a gain in selection
+probability. Bands, peer bins and player counts are the same as in Figure 4-5a. Shading gives pointwise 95% Monte Carlo
+intervals for the paired means.
+
+Three further comparisons varied one aspect of competition at a time. Each used the same players and teams,
+
+allowing us to trace which changes affected the number of places awarded and which changed how players
+
+competed for them.
+
+
+ Setting varied                Consequence for selection
+ Contender threshold (θ)       Raising the threshold from the 80th to the 98th percentile reduced pressure on
+                               every team. Among 2–3 SD scorers, the modeled selection gap from the weakest to
+                               the strongest peer group narrowed from 6.66 to 2.26 percentage points.
+ Transition sharpness (γ)      With the threshold fixed, moving from γ = 2 to either 0.5 or 8 changed about ten
+                               winners per replay. The last two upper-band peer groups remained within one-third
+                               of a percentage point at all three settings.
+ Places available (K)     At 308, 615 and 1,230 pooled places, pressure changed about 9, 16 and 30 winners,
+                          respectively. The share of places changing hands fell from 2.80% to 2.45% as capacity
+                          expanded.
+The replay demonstrates how the scarcity of distinction can change who advances. Its empirical limit is visible in
+
+the last two peer groups of the upper scoring band. At low temperature, pressure reduced selection for the same
+
+25 players by 11.13 percentage points. With pressure applied to both groups, however, the modeled rate declined
+
+by only 1.20 points from the next-to-last bin to the last. The observed decline was 15.26 points, from 10 selections
+
+among 43 players to 2 among 25. The latter group’s 8% draft share has a 95% interval of 2.2% to 25.0%, and median
+
+
+
+
+                                                               31
+playing time differed between the groups (892 and 340 season minutes). The replay establishes a mechanism that
+
+can change winners. How well it predicts actual selections remains an empirical question.
+
+
+
+4.6 Generating artificial groups with controlled sorting
+So far, we have taken group memberships as given and examined how group composition affects scores and
+
+selection. To investigate this mechanism systematically, we also need to construct populations in which the same
+
+individuals can be arranged into different groups. For example, similar performers might cluster together, or high-
+
+and low-performing individuals might be distributed more evenly across groups. These arrangements create
+
+different competitive environments even though the population’s individual performance values remain
+
+unchanged.
+
+The assignment procedure supplies these artificial environments for simulation. It allows us to vary the tendency
+
+of similar individuals to join the same group while preserving the number of individuals and each group’s roster
+
+capacity. Assignment is therefore a device for studying the consequences of group composition. The scoring and
+
+selection model can also operate on observed groups without generating new memberships.
+
+
+4.6.1 Representing individuals and groups
+The assignment mechanism supplies controlled group memberships for simulation. Observed rosters already We
+
+represent the population as a network containing two kinds of nodes: individuals and groups. A connection
+
+between an individual and a group indicates membership. This is a bipartite network: connections run between the
+
+two kinds of nodes. Each individual belongs to exactly one group during the modeled period.
+
+
+Let J denote the number of groups and n j the specified capacity of group j . These capacities are positive integers
+
+satisfying
+
+                                                J
+
+                                              ∑ nj= N .                                                        (4.24)
+                                               j=1
+
+
+The assignment procedure must therefore give every individual one membership and fill every group to its
+
+specified capacity.
+
+The mechanism used here, referred to as the LG mechanism, combines fixed roster capacities with a preference
+
+based on the individual characteristic A i. Individuals are more likely to join groups whose current members have
+
+
+
+                                                         32
+similar performance. This is attachment based on a characteristic, importantly here metadata, rather than
+
+attachment that rewards a group simply because it already has many members. The remaining capacity of a group
+
+nevertheless matters because individuals must be allocated among a fixed number of available places.
+
+
+4.6.2 Sequential assignment with evolving centroids
+Assignment proceeds one individual at a time. Before anyone is assigned, each group is an empty node with its
+
+full roster capacity available. We give every empty group the same initial reference value, the population mean A .
+
+Once a group receives its first member, that individual’s A i replaces the initial reference value. Thereafter, the
+
+group’s reference value is the mean performance of its current members. We call this evolving mean its centroid.
+
+The assignment procedure proceeds as follows:
+
+    1.   Start with every group empty, with all of its roster places available and the population mean as its initial
+         reference centroid.
+
+    2.   Randomly order the individuals.
+
+    3.   For the next individual, consider the groups with places still available. Give greater weight to groups
+         whose current centroid is closer to that individual’s performance, while also accounting for how many
+         places each group has left.
+
+    4.   Draw one group according to the resulting probabilities and assign the individual to it.
+
+    5.   Reduce the receiving group’s remaining capacity by one and update its centroid to the mean performance
+         of its assigned members.
+
+    6.   Repeat for the next individual until everyone has been assigned.
+
+                                                                                                                       ( m)
+We now construct the probabilities used in the third and fourth steps. Let m index the assignment steps, R j
+
+                                                                    (m)
+denote the number of places remaining in group j , and T j                denote its centroid immediately before step m.
+
+
+First, measure how far the arriving individual’s performance lies from the group’s current centroid. Denote this
+
+                          ( m)
+absolute difference by d ij      :
+
+
+
+                                           d ij( m ) = | A i - T j( m ) | .                                                (4.25)
+
+
+
+
+                                                                 33
+                                                                                                            (m)
+Next, translate that distance into a similarity weight, denoted by w ij                                            . We choose an exponential function that
+
+decreases as distance increases. The nonnegative parameter ρ controls the strength of this preference:
+
+
+                                                                            - ρ d ij( m )
+                                                            w ij( m ) = e                   .                                                           (4.26)
+
+A larger ρ gives a greater relative preference to groups whose current centroid is close to A i . When ρ is zero, all
+
+similarity weights equal one. The exponential form is a modeling choice that specifies how similarity affects
+
+assignment.
+
+We then account for remaining capacity. Giving each available place in group j the same similarity weight makes
+
+the group’s total weight equal to
+
+
+                                                                      R j( m ) w ij( m ) .
+Thus, a group with twice as many available places receives twice the total weight when similarity is the same. This
+
+factor represents opportunities still available in the roster; it does not reward a group for having more members
+
+already assigned.
+
+Finally, divide each group’s weight by the total weight across all groups. This normalization makes the assignment
+
+probabilities sum to one. The index h runs over all groups in the denominator:
+
+
+                                                                                                         - ρ | A i - T j( m ) |
+                                (m)            R j( m ) w ij( m )                           R j( m ) e
+                          pij         =                                 =                                                     (m)   .                   (4.27)
+                                          ∑ R h( m ) w ih( m )                      ∑ R h( m ) e - ρ | A - T |         i     h
+
+
+                                           h                                           h
+
+A full group has no remaining places, so its total weight and assignment probability are zero. At every step before
+
+the final assignment, at least one place remains available, ensuring a positive denominator.
+
+Each assignment changes the receiving group’s centroid. Let q denote the number of members already assigned to
+
+                                                                         old                                                                      old
+that group. For q > 0 , write its current centroid as T j . Its current total performance is therefore q T j . Adding
+
+individual i increases the total by A i and the membership by one:
+
+
+
+                                                            new     q T jold + A i
+                                                       Tj         =                .                                                                    (4.28)
+                                                                       q+1
+
+
+
+
+                                                                                  34
+Rearranging gives
+
+
+                                                                A i - T jold
+                                           T j new = T jold +                .                               (4.29)
+                                                                  q+1
+The centroid therefore moves toward the arriving individual’s performance. For the same difference between the
+
+individual and the current centroid, that movement becomes smaller as the group grows.
+
+The first arrival is treated separately:
+
+
+                                                 new
+                                            Tj         = A i when q = 0.                                     (4.30)
+
+The population mean used to initialize an empty group is only a reference for calculating assignment probabilities.
+
+It is not an additional member and contributes nothing to the updated average. Once assignment is complete, T j
+
+is the mean performance of the group’s n j actual members. Because total capacity equals N , the procedure fills
+
+every group exactly.
+
+Figure 4-6 below follows this procedure for six individuals and two groups. Reading downward, each arrival is
+
+assigned using the capacities and centroids established by the preceding steps. The chosen group then gains one
+
+member and updates its centroid. Once a group fills, subsequent individuals must be assigned to a group with
+
+remaining capacity.
+
+
+
+
+                                                                 35
+Figure 4-6. Sequential assignment with evolving group centroids. Six individuals with performance values
+A i = ( - 1.5 , - 0.9 , - 0.3,0 .3,0 .9,1 .5 ) are assigned to two groups of capacity three using ρ = 2. Both empty groups begin
+with the population mean, A = 0, as their reference centroid. Each row reports the arriving individual, the probabilities
+calculated before assignment, and the group drawn. Group panels show the resulting memberships; shading identifies the
+group receiving the individual. Circles mark individual performance values, and diamonds mark centroids. The first member
+replaces the initial reference; subsequent centroids average actual members only. Full groups have zero assignment probability.
+This is one reproducible random realization using seed 42.
+
+At ρ = 0, the similarity terms all equal one. Assignment probabilities then reduce to remaining group capacity
+
+divided by total remaining capacity. This is equivalent to choosing uniformly among all remaining membership
+
+places. Positive ρ introduces a preference for similar performance, but does not remove randomness. Because each
+
+assignment changes a centroid, the arrival order and earlier random choices can influence subsequent assignments
+
+and the final groups.
+
+
+
+
+                                                              36
+4.6.3 Measuring the sorting that results
+
+The parameter ρ describes the preference used during assignment. It does not directly tell us how strongly
+
+individuals are sorted in the completed groups. To measure the resulting arrangement, we ask how much of the
+
+population’s variation in A lies between groups rather than within them.
+
+If each group contains a broad mixture resembling the population, its mean will be close to the population mean.
+
+If similar performers cluster together, groups will tend to be more internally homogeneous and their means will
+
+differ more from one another.
+
+
+We summarize the resulting sorting using H sort , the fraction of total variation in individual performance that lies
+
+between groups. This measure describes how strongly group membership distinguishes individuals by
+
+performance.
+
+
+                                                       ∑ ( A i - T g ( i ) )2
+                                          H sort = 1 - i                        .
+                                                        ∑ ( A i - A )2                                                   (4.31)
+                                                           i
+
+
+
+Here, g ( i ) identifies the group containing individual i , T g ( i ) is that group’s final mean of A , including individual i
+
+, and A is the population mean of A . Both sums run over all individuals in the population.
+
+The denominator measures total variation around the population mean. The numerator measures the variation
+
+remaining within groups, around their respective means. Subtracting their ratio from one gives the fraction of
+
+total variation accounted for by differences between group means.
+
+To see why Equation (4.31) measures between-group variation, we decompose each individual’s departure from
+
+the population mean into a within-group component and a between-group component. For individual i in group j
+
+,
+
+
+                                              A i - A =( A i - T j )+(T j - A ).
+Squaring both sides gives
+
+
+                              ( A i - A )2 =( A i - T j )2 + 2( A i - T j )(T j - A )+(T j - A )2 .
+Now sum over all members of group j . Because T j - A is the same for every member, we can take it outside the
+
+corresponding sums:
+
+
+
+
+                                                                37
+                  ∑ ( A i - A )2 = ∑ ( A i - T j )2 + 2(T j - A ) ∑ ( A i - T j )+ n j (T j - A )2 .
+                i : g(i )= j                  i : g(i )= j                                              i : g(i )= j
+
+The middle term is zero. By definition, T j is the mean of the group’s performance values, so their deviations from
+
+that mean sum to zero:
+
+
+                                      ∑ ( A i - T j )= ∑ A i - n j T j = n j T j - n j T j = 0.
+                                    i : g(i )= j                        i : g(i )= j
+
+Summing across all groups therefore gives
+
+
+                                                                                                    J
+
+                               ∑ ( A i - A ) = ∑ ( A i - T g(i ) ) + ∑ n j (T j - A )2 .
+                                                   2                                   2
+                                                                                                                           (4.32)
+                               ⏟
+                               i               ⏟
+                                               i                     ⏟
+                                                                     j=1
+                                 total variation             within-group variation             between-group variation
+
+Thus, total variation equals within-group variation plus between-group variation. Substituting Equation (4.32) into
+
+our definition of H sort , provided total variation is positive, gives
+
+
+                                                                                            J
+
+                                                    ∑ ( A i - T g(i ) )2                   ∑ n j (T j - A )2
+                                 H sort = 1 - i                                        = j=1                           .   (4.33)
+                                                                                2                                  2
+                                                       ∑ ( Ai - A )                         ∑ ( Ai - A )
+                                                             i                                  i
+
+This establishes why H sort measures the fraction of performance variation lying between groups. The factor n j
+
+accounts for how many individuals belong to each group.
+
+Provided the population has positive variation in A , the index lies between zero and one. A value of zero means
+
+all group means equal the population mean. A value of one means there is no variation within groups. If everyone
+
+has the same A i , total variation is zero and the index is undefined.
+
+
+Random assignment does not generally produce an index of exactly zero. Even without a similarity preference,
+
+finite groups can differ in their means by chance. Under uniform random allocation of a fixed population into J
+
+nonempty groups with fixed capacities,
+
+
+                                                                                    J -1
+                                                                 E [ H sort ] =          ,
+                                                                                    N -1                                   (4.34)
+
+where E denotes the average over possible random assignments. Equation (4.34) gives the expected reference
+
+value, while repeated random assignments show how much individual realizations can vary around it. Appendix
+
+
+
+
+                                                                                       38
+4A.6 derives this expectation in Equation (4A.19) for uniformly random assignment into nonempty groups with
+
+fixed capacities, including unequal group sizes.
+
+
+We therefore report both the assignment preference ρ and the resulting H sort . The first describes how groups
+
+were generated; the second describes the arrangement that resulted. Their relationship also depends on the
+
+performance distribution, roster capacities, and assignment history. In particular, ρ = 0 should not be equated
+
+with an observed sorting index of zero.
+
+
+4.6.4 Using artificial groups to investigate congestion
+A simulation first assigns individuals to groups, then calculates their scores, and finally applies the selection rule.
+
+This is the chronological ASSIGN → SCORE → SELECT sequence. The chapter introduced scoring and selection
+
+first because they define the advancement mechanism; assignment supplies controlled group environments in
+
+which to examine it.
+
+Different comparisons require different quantities to remain fixed. To examine the effect of the congestion penalty,
+
+we can use exactly the same individuals and memberships under performance-only and congestion-adjusted
+
+scoring. Keeping the selection rule and number of places fixed then isolates the consequences of changing the
+
+scoring rule.
+
+To examine the consequences of sorting, we instead vary ρ while retaining the same individuals, performance
+
+values, and group capacities. The resulting memberships are allowed to change—that is the purpose of the
+
+comparison. Threshold and selection settings remain fixed within a comparison at a given level of scarcity;
+
+comparisons across scarcity levels use the threshold alignment described in Section 4.5.3.
+
+Changing assignment preference can alter which individuals encounter strong peers, the distribution of roster
+
+pressure across groups, and the association between individual performance and group environment. These
+
+changes can affect the selection curves discussed in Section 4.5.4. Recording both realized sorting and selection
+
+outcomes allows us to distinguish how the population was rearranged from what that rearrangement meant for
+
+advancement.
+
+
+
+
+                                                           39
+4.7 What the completed mechanism experiments establish
+The mathematical results identify ways in which local group structure can change selection. The completed
+
+simulations ask how large those changes are in specified populations and whether they appear in selection
+
+profiles across peer environments. We begin by asking whether congestion changes any selected identities, then
+
+examine how penalty strength, sorting, and scarcity affect the result. The empirical source supplies performance
+
+distributions and group capacities; the simulations address the general mechanism rather than recreate all features
+
+of that source institution.
+
+
+4.7.1 Experimental setting and interpretation
+The completed experiments reported here used basketball-derived characteristic distributions and group capacities
+
+for 2014, 2015, and 2016, with 100 paired assignments per season. Individual performance was within-season
+
+standardized points per minute. The score used raw full-group mean congestion, γ = 10 , and a θ fixed at the
+
+season’s 99th performance percentile. The selection rule was deterministic top- K . Thus these experiments
+
+demonstrate behavior of the deterministic member of the model family; they are not results from the unrestricted
+
+stochastic SELECT rule. [14]
+
+The characteristic values came from measured basketball production and should not be relabeled portable or
+
+innate talent. The 2015 working population contained 4,267 players on 351 teams. The same athlete can appear in
+
+more than one year, and repeated assignments do not create independent empirical populations. These are
+
+controlled mechanism experiments, not a held-out prediction exercise or a causal estimate of basketball peer
+
+effects.
+
+
+4.7.2 Congestion can change winners without similarity preference
+
+At approximately 2.7% selection and λ = 1, introducing congestion replaced an average of 1.51–2.21 winners under
+
+ρ = 0, depending on season. Under the preferential-assignment condition, the corresponding averages were 4.25–
+
+5.61. Congestion therefore changed some winners even without a similarity preference in these configurations.
+
+[14]
+
+This answers a narrow necessity question. It does not establish that a pronounced rise-and-fall outcome curve
+
+appears without assortativity, nor that assortativity is universally required for such a curve. Changing selected
+
+
+
+
+                                                         40
+identities and changing curve shape are distinct criteria. The approximately 2.7% setting was a domain-motivated
+
+scenario derived from a career-exit outcome proportion, not a verified annual capacity for every simulated season.
+
+The penalty’s numerical scale helped explain the small initial changes. At λ = 1, its standard deviation was
+
+approximately 0.026–0.033, compared with one for standardized performance. The penalty could rearrange close
+
+competitors while leaving broad performance differences dominant. A coefficient of one therefore did not mean
+
+that congestion and individual performance varied on comparable scales. [15]
+
+
+4.7.3 Penalty strength and the visibility of the tail
+
+Holding ρ = 1 and selection near 10% fixed, the next comparison varied λ across 0, 1, 2, and 4 on the same saved
+
+assignments. At λ = 4 , equal-width peer-quality bins displayed a rise and fall in all three seasons, while quantile-
+
+bin rates continued to rise. The two displays summarized the same selected outcomes. Quantile bins combined a
+
+broad upper-peer-quality region, whereas equal-width bins separated the extreme tail. [16]
+
+In 2015 at λ = 4 , equal-width bins 12–15 had selection rates of approximately 32.3%, 31.8%, 27.8%, and 11.9%. Their
+
+mean populations per assignment fell from about 95 to 32, 11, and 2.4. The last bin averaged only 0.26 players per
+
+assignment. The upper-tail decline was therefore not solely the last bar, but its outermost estimates were
+
+supported by few observations. Figure 4-7 below retains the population-count row so that the visual pattern can
+
+be judged alongside its support.
+
+This comparison also explains why binning is part of the scientific interpretation. An absence of a visible
+
+downturn in a quantile display does not prove an absence of local tail declines. Conversely, a striking sparse bar
+
+does not establish a stable downturn. Empty environments must remain missing support, not be coded as zero
+
+success.
+
+
+
+
+                                                          41
+Figure 4-7. Penalty strength and binning in the 2015 simulation. Rows compare λ = 0, 1, 2, and 4; the final row shows
+mean player counts per assignment. Assignment preference is ρ = 1 and global selection is near 10%. Equal-width bins are at
+left and quantile bins at right. The horizontal variable is leave-one-out mean standardized teammate performance. Rates pool
+selected and eligible counts across 100 assignments. These are simulated outcomes; sparse extreme bins limit interpretation.
+Source [16].
+
+4.7.4 Assignment preference and scarcity
+
+A later comparison held λ = 4 fixed and compared ρ = 1 with ρ = 0.05 at selection fractions of 50% and 1%. It
+
+reused the same saved paired assignments rather than generating new teams for each scarcity level. Lower
+
+
+
+
+                                                             42
+preference substantially flattened the relative selection profile and narrowed the occupied range of peer
+
+environments. The contrast persisted at 1% selection. Figure 4-8 below expresses each bin’s rate relative to the
+
+achieved overall selection rate, making small absolute probabilities visible on a comparable relative scale. [17]
+
+Winner identities supplied a complementary measure. In 2015, changing preference replaced an average of 57.81
+
+of 2,134 winners at 50% selection, or 2.71%. At 1%, it replaced 10.53 of 43 winners, or 24.49%. Across the three
+
+seasons the corresponding changed shares were approximately 2.5–2.7% and 24–27%. Scarcity reduced the
+
+absolute number of changed winners while increasing their share of the selected group in this comparison.
+
+These findings do not support the simple hypothesis that extreme scarcity necessarily makes assignment
+
+preference unimportant. They also do not establish that scarcity explains the observed basketball pattern. The 50%
+
+condition was an exploratory higher-opportunity scenario, not a fitted representation of Army promotion. The
+
+model did not simulate basketball lineups or a five-player court constraint.
+
+
+
+
+                                                          43
+Figure 4-8. Assignment preference under two levels of scarcity in the 2015 simulation. The upper two rows show
+selection near 50%; the lower two show selection near 1%. Red indicates ρ = 1 and teal ρ = 0.05 . The penalty is λ = 4
+throughout. The vertical scale is each bin’s selection rate divided by the achieved overall rate. Crosses indicate unoccupied
+environments. Quantile groups refer to ranks within their respective assignment distributions, not identical individuals or
+identical numerical environments. Source [17].
+
+4.7.5 What remains to be established
+The completed work demonstrates that congestion can change winners without preferential assignment and that
+
+assignment preference can shape both outcome profiles and the identities selected. It also demonstrates sensitivity
+
+to penalty strength, scarcity, and how the peer-quality axis is summarized. These are conditional findings from
+
+declared configurations. They do not prove a universal necessity theorem for assortativity or guarantee a
+
+downturn within every high-performance band.
+
+
+
+
+                                                               44
+The analytic discussion in Section 4.5 explains the roles of γ , θ , λ , K / N , and t sel . The fixed-roster replay in
+
+Section 4.5 follows those changes through to selection within the two observed performance bands. It varies one
+
+setting at a time. Interactions among the parameters and prediction on new observations remain open.
+
+
+
+4.8 The bridge to empirical fitting
+The simulations described above begin with specified parameter values and examine the outcomes they produce.
+
+Empirical fitting approaches the problem from the other direction: given observed performance, group
+
+memberships, and outcomes, which parameter values best account for those observations? We use maximum
+
+likelihood estimation (MLE) to address this question. The method selects parameter values that make the observed
+
+outcomes most probable under a specified probability model.
+
+The completed fitting work used observed basketball rosters, so group membership was an input rather than
+
+something generated through the assignment mechanism. It also used a different outcome model from the
+
+sequential, exact- K selection rule introduced in Section 4.3. We describe that fitted specification explicitly because
+
+its parameter estimates must be interpreted in relation to the probability model that produced them.
+
+
+Each observation describes a player in a particular season. Let s index seasons and let I s denote the set of players
+
+included in season s . For player i , A is is performance measured as points per minute and standardized within that
+
+season. The group identifier g s (i ) specifies the player’s team in that season. The binary outcome Y is equals one if
+
+the player was eventually drafted and zero otherwise. Consequently, a player observed in several seasons can
+
+contribute several observations carrying the same eventual-draft outcome; Y is does not indicate that the player
+
+was drafted during season s .
+
+Congestion was calculated from each observed team roster using the full-group mean of competitive relevance
+
+defined in Section 4.4.3. We write C g s (i ), s ( γ , θ s ) for the congestion assigned to player i in season s . The
+
+parameter γ controls how sharply competitive relevance increases around the threshold, and θ s is the threshold
+
+used for that season. The thresholds were calculated before optimization and then held fixed; congestion was
+
+recalculated as the fitted value of γ changed.
+
+
+
+
+                                                               45
+The fitting procedure combines performance and congestion into an intermediate comparison quantity, denoted
+
+by ηis . Two additional positive parameters govern this calculation. The parameter t MLE divides the performance
+
+term, controlling how strongly performance differences enter the comparison. The coefficient λ MLE controls the
+
+congestion penalty. The subscript identifies these as parameters of the fitting specification, whose numerical
+
+values are not assumed to equal those of the selection model. The fitted comparison quantity is
+
+
+                                              A is
+                                     ηis =            - λ MLE C g (i ), s ( γ , θ s ).
+                                              t MLE                s
+                                                                                                                 (4.35)
+
+
+The procedure then converts these quantities into positive weights by exponentiating them. Within each season, it
+
+divides each player’s weight by the sum of all included players’ weights. This normalization is called a softmax.
+
+Writing pis for the resulting modeled probability of a positive outcome gives
+
+
+                                                  exp( ηis )
+                                      pis =               ,∑ p =1 .
+                                              ∑ exp( ηhs ) i ∈ I is      s                                       (4.36)
+                                              h∈ Is
+
+
+
+To evaluate the parameters, the fitting procedure treats each observed outcome as a Bernoulli observation: a
+
+positive outcome contributes probability pis , while a negative outcome contributes probability 1 - p is . Its working
+
+likelihood multiplies these contributions across all player-season observations. Taking logarithms converts that
+
+product into a sum. Denoting the Bernoulli log-likelihood by l B , the objective is
+
+
+                   l B ( λ MLE , γ , t MLE )= ∑ ∑ [ Y is log pis +(1 - Y is ) log (1 - pis ) ] .
+                                              s   i∈ Is                                                          (4.37)
+
+The joint optimization estimated γ , λ MLE , and t MLE by maximizing this objective. Assignment preference ρ was
+
+outside the outcome fit because observed team memberships were held fixed. The saved estimates were
+
+                            ^ = 1.3024 , and t^ MLE = 1.0699. These estimates belong to the Bernoulli fitting
+approximately γ^ = 19.5723, λ MLE
+
+
+specification described here. They were not obtained by fitting the exact- K selection model. Appendix 4A
+
+provides the sample description, numerical implementation details, and supporting source record. [4–9]
+
+Three interpretation issues are consequential. First, the probabilities sum to one within a season, so the working
+
+Bernoulli model implies one expected positive outcome per season before numerical clipping. Second, the
+
+
+
+
+                                                                    46
+historical observations are player-season rows with eventual-draft labels, so a person’s positive outcome can occur
+
+on multiple rows; these are not independent annual selection events merely because the likelihood multiplies their
+
+contributions. Third, the threshold used observed positive-label counts in preprocessing. These issues must be
+
+addressed before the fitted probabilities are treated as calibrated individual advancement probabilities or the
+
+parameters are interpreted as those of an annual fixed-capacity process.
+
+
+There is also a coefficient-scale distinction: dividing A alone by t MLE is not the same as dividing A - λC by
+
+temperature while retaining the same numerical λ . An algebraic reparameterization can match logits for fixed
+
+congestion, but it does not turn the Bernoulli likelihood into the likelihood of exact- K selection. No completed
+
+exact- K refit has been established in the verified record. [11, 12]
+
+The model chapter therefore establishes a mechanism, its mathematical consequences, and the behavior
+
+demonstrated by completed simulations. The subsequent empirical treatment must align the eligible population,
+
+outcome timing, congestion definition, and selection likelihood before drawing substantive conclusions from fitted
+
+parameters. The detailed fitting record is retained below to make that bridge explicit and auditable, while keeping
+
+the chapter’s main argument centered on competitive congestion and advancement.
+
+MOD-09 · Open dissertation prediction test. Does roster pressure improve prediction of actual draft 
+
+selections beyond own performance alone? Define the eligible pool, capacity and evaluation measure in advance.
+
+Estimate the performance-only and roster-adjusted models on training data using selection without replacement.
+
+Compare their predicted inclusion probabilities on the same held-out players or cohorts with complete draft 
+
+follow-up. Record where the test will be reported. The replay in Section 4.5 demonstrates the mechanism under
+
+specified settings.
+
+
+
+Appendix 4A Technical qualifications and the historical fitting record
+
+4A.1 The intended stochastic rule and legacy software
+The stochastic selection rule in Section 4.3 accepts any finite score, including negative scores, and selects exactly
+
+K individuals. A negative score still produces a positive exponential weight. Adding the same constant to every
+score leaves the selection probabilities unchanged because it preserves all score differences.
+
+
+
+
+                                                           47
+The selection function used in some earlier simulations includes additional operations. It first replaces negative
+
+scores with zero. It then limits the number selected to the smaller of K and the number of strictly positive scores;
+
+if no score is positive, it selects nobody. The function also substitutes deterministic selection when the
+
+temperature is very small or when the numerical weights cannot support the stochastic calculation. These
+
+operations mean that runs using this function may differ from the mathematical rule in Section 4.3. In particular,
+
+they may select fewer than K individuals. Replacing negative scores with zero can also change relative selection
+
+probabilities by erasing differences among those scores. [3]
+
+The limit on the number selected does not, by itself, exclude every person whose score was replaced with zero.
+
+When the function performs stochastic sampling, those individuals still receive positive exponential weights and
+
+may be selected.
+
+These differences matter when interpreting figures and results from earlier simulations. Before presenting a
+
+historical result as an example of the rule in Section 4.3, we must identify the selection function and code version
+
+used, determine whether any of these additional operations affected the run, and check whether implementing the
+
+stated rule changes the result. That verification remains open for the earlier stochastic simulations.
+
+
+4A.2 Differences between the stated selection rule and earlier implementations
+
+For season s , let I s denote the player-season observations entering the likelihood. The measured performance
+
+quantity A is was points per minute standardized within season by the analysis pipeline. The binary outcome Y is
+
+indicated whether the player was ever drafted. The fitting panel retained all eligible player-season observations
+
+rather than restricting outcomes to one final-season observation per athlete. Accordingly, the same eventual draft 
+
+outcome could appear on several rows belonging to one player. These are the observational units of the historical
+
+fit; they should not be described as independent annual draft decisions or as distinct draft selections merely
+
+because the likelihood multiplies contributions across rows. A revision intended to model annual selection would
+
+need to establish a corresponding eligible population and outcome timing. [5]
+
+Congestion was computed on the observed team-season rosters using the full-group definition introduced in
+
+Section 4.4.3. Let g s (i ) identify individual i ’s group in season s , and let n js be the number of individuals included
+
+in group j for that season. Thus, the fitted congestion term was
+
+
+
+
+                                                            48
+                                               1                                                         1
+                         C js ( γ , θ s ) =            ∑           σ ( γ ( A hs - θ s ) ) , σ ( x ) =
+                                              n js h : g ( h ) = j
+                                                         s
+                                                                                                      1 + e(- x )     (4A.1)
+
+
+The mean included the focal player as well as the other retained members of the group. In the code this quantity
+
+was stored as poolcsmoothteam and was often denoted LC in development documents. Here C js denotes the
+
+shared congestion of group j in season s ; the effective congestion applied to individual i is therefore C g s (i ), s. This
+
+congestion quantity differs from the leave-one-out peer-quality mean used on some HERO horizontal axes. A plot
+
+conditioned on peer quality and a likelihood using congestion can coexist, but the two quantities must remain
+
+identified separately when interpreting an empirical comparison. [6]
+
+The intermediate quantity supplied to the probability calculation, called the board logit in the implementation,
+
+was
+
+
+                                                        A is
+                                          ηis =                 - λ MLE C g (i ), s ( γ , θ s )
+                                                     t MLE                         s
+                                                                                                                      (4A.2)
+
+
+The script converted these quantities to probabilities by applying a softmax function within each season:
+
+                                                                     ηis
+                                                              e( )
+                                                 pis =               , ∑ pis = 1
+                                                             ∑ e( η ) i ∈ Ihs
+                                                                                       s                              (4A.3)
+                                                             h∈ Is
+
+
+
+The softmax specifies the probabilities; the Bernoulli model specifies how those probabilities contribute to the
+
+likelihood of the observed binary outcomes. The historical likelihood and log-likelihood were
+
+                                                                                           Y is    1 - Y is
+                               L B ( λ MLE , γ , t MLE )= ∏ ∏ pis (1 - pis )                                  ,
+                                                                           s    i∈ Is
+
+
+                                                                                                                      (4A.4)
+                   l B ( λ MLE , γ , t MLE )= ∑ ∑ [ Y is log pis +(1 - Y is ) log (1 - pis )].
+                                                    s    i∈ Is
+
+
+
+For numerical evaluation, the implementation clipped each probability to the interval [ 10 - 15 ,1 - 10- 15 ] before
+
+taking logarithms. It minimized the negative log-likelihood using L-BFGS-B over the logarithms of the positive
+
+parameters λ MLE , γ , and t MLE . Congestion was recomputed as γ changed during joint optimization. A separate
+
+option held γ fixed and optimized the other two parameters. Reported overlap between the highest-probability
+
+observations and positive outcomes was a diagnostic, not the objective being optimized. [4]
+
+
+
+
+                                                                                  49
+4A.3 Normalization and threshold construction
+
+We can ask how many positive outcomes this probability model expects in a season. Write E [ ⋅ ] for an expected
+
+value under the model, and let A and g denote the observed performance values and group memberships. Before
+
+numerical clipping, and conditional on these inputs and the fixed season threshold θ s, the working Bernoulli
+
+model satisfies
+
+
+                                   E ∑ Y is | A , g , θ s = ∑ pis = 1
+                                      [   i∈ Is                          ]    i∈ Is                             (4A.5)
+
+The code did not multiply the probabilities by the observed number of positive outcomes, fit a season intercept to
+
+that count, or condition the likelihood on selecting exactly K s individuals. This is the historical working Bernoulli
+
+specification, but its normalization does not match a season containing many observed positive outcomes.
+
+Consequently, the saved probabilities should not be presented as validated individual draft probabilities. What
+
+remains to be established is whether this objective is defensible as a working calibration criterion for the intended
+
+scientific comparison, or whether a different outcome likelihood and observational unit are required. Neither a
+
+satisfactory ranking diagnostic nor a successful optimizer convergence message resolves that question.
+
+
+The viability threshold θ s was calculated separately for each season and then held fixed during optimization. It
+
+was chosen from the season’s observed performance distribution. Let Q q denote its empirical q -quantile—the
+
+performance value marking approximately the fraction q of observations at or below it. The preprocessing routine
+
+counted positive draft labels among that season’s observations with measured performance and defined
+
+K Ys = max (1 , ∑ Y is ). With N s denoting the number of observations in that preprocessing population, the
+                  i
+
+
+threshold was set to
+
+
+                                                  θ s = Q 1 - K / N ( { A is } )
+                                                                Y
+                                                                s    s
+                                                                                                                (4A.6)
+
+The superscript Y distinguishes this count of positive labels from a separately established institutional capacity.
+
+Because the labels describe eventual drafting on player-season rows, their season total is not automatically the
+
+number drafted in that calendar year. Thus, the outcome count affected the fit indirectly through the construction
+
+
+
+
+                                                                         50
+of congestion, even though the Bernoulli likelihood imposed no fixed-capacity constraint. The interpretation and
+
+timing of this threshold must be revisited if the outcome population is changed. [7]
+
+Assignment preference ρ was outside the outcome likelihood because team membership was observed and held
+
+fixed. A separate calibration compared simulated and empirical values of the sorting statistic H sort . The saved
+
+longitudinal result selected ρ = 0 , at the lower boundary of the assignment calibration. The empirical mean
+
+sorting statistic remained below the simulated mean at that boundary, so this result does not establish that actual
+
+team assignment was random. It describes the closest setting reported for that calibration. The Gibbs selection
+
+temperature was also treated separately: it was swept in simulation, with a replay starting value of one, rather
+
+than jointly estimated as part of an exact- K likelihood. [1, 8]
+
+
+4A.4 Saved estimates and parameter transfer
+
+A hat denotes an estimated parameter value; for example, γ^ is the estimate of γ obtained by fitting the model. The
+
+joint fitting artifact saved on 28 August 2026 reports
+
+
+γ^ = 19.57233208, λ^ MLE = 1.30243058, t^ MLE = 1.06989673,
+
+with log-likelihood -8865.70116079, 46 , 306 player-season observations, and 1 , 133 positive outcome flags
+
+across 11 season batches. The optimizer reported convergence. These are historical point estimates, not evidence
+
+by themselves of precise identification, causal effects, or a validated generative selection model. [9]
+
+The run’s analysis-window documentation is internally inconsistent. Its filename, saved metadata, and campaign
+
+description identify 2009–2021. However, the inspected panel loader constructs a 2011–2021 panel before applying
+
+the requested window, which is consistent with the saved total of 11 seasons. We therefore report both the
+
+recorded 2009–2021 run label and the implemented 2011–2021 restriction rather than asserting that the fit
+
+contains all thirteen seasons. Confirmation of the original run’s input seasons and code version remains necessary
+
+to finalize its sample description. An earlier 2013–2021 fit, with γ = 18 fixed, instead reported
+
+λ^ MLE = 2.57150065 and t^ MLE = 1.06556159. Those estimates belong to a different fitting specification and
+
+should not be merged with the later joint estimates. [5, 9, 10]
+
+
+
+
+                                                          51
+There is a further distinction between the scale of the fitted logit and the score used in the generative model. In
+
+the fitting code, temperature divides measured performance alone; in stochastic SELECT it divides the entire
+
+score. Algebraically,
+
+
+                                   Ai                         A i - t MLE λ MLE C g(i )
+                                          - λ MLE C g(i ) =
+                                  t MLE                                 t MLE                                           (4A.7)
+
+
+For fixed congestion values, reproducing those same logits with a score of the chapter’s form would require a
+
+score coefficient λ = t MLE λ MLE and, for the Gibbs weights, t sel = t MLE . Equation (4A.7) clarifies the change of
+
+parameter scale; it is not a historical decision to equate the two temperatures or evidence that their likelihoods are
+
+equivalent. Even ranking by the fitted probabilities need not agree with ranking by A i - λ MLE C g(i ) when the
+
+numerical penalty coefficient is transferred unchanged. [4, 11]
+
+An exact- K fit would evaluate the probability of the observed selected set under the without-replacement process.
+
+If selection order is unobserved, that probability sums over the possible orders of the selected individuals. It is not
+
+the product of the independent Bernoulli contributions used above. Development documents considered such a
+
+likelihood, but explicitly retained Bernoulli estimation for the completed fitting procedure. No completed exact- K
+
+refit has been established in the verified record. [2, 12]
+
+The empirical bridge consequently remains a separate methodological task. Before treating the historical estimates
+
+as fitted parameters of deterministic top- K or stochastic exact- K selection, the analysis must align the outcome
+
+population and timing, the congestion definition and scale, the selection implementation, and the probability
+
+model used for estimation. A refit or an explicit justification for using the earlier estimates is still required. This
+
+distinction allows the completed fitting work and mechanism experiments to be documented together while
+
+preserving the limits of what their combination currently establishes. [13]
+
+
+4A.5 Alternative congestion specifications
+After introducing the two mean-performance benchmarks, the main chapter uses refined full-group congestion
+
+C i = C g(i ), a common threshold, raw congestion, and global selection. A leave-one-out version changes the
+
+congestion quantity assigned to each individual. A sum in place of the mean changes the role of group size.
+
+Scaling congestion changes the units of λ . Moving the threshold with K couples competitive relevance to the
+
+
+
+
+                                                                  52
+outcome capacity, whereas holding it fixed permits those quantities to be varied independently. These choices
+
+require explicit identification wherever their results are compared.
+
+The full-group measure in Section 4.4.3 deliberately includes the focal individual. To make the alternative explicit,
+
+suppose individual i belongs to group j , so g(i )= j , and n j > 1. Excluding that individual’s competitive
+
+relevance would give
+
+
+                                        1                       n C -v
+                                                  ∑         vh = j j i .
+                                      n j - 1 h : g( h )= j      nj-1                                             (4A.8)
+                                               h≠i
+
+
+
+Here C j is the full-group mean of competitive relevance and v i is the focal individual’s relevance. The numerator
+
+removes v i from the group total, and the denominator counts the remaining members. This alternative can give
+
+different congestion values to members of the same group. It also differs from C LOO ,i in Section 4.4.1, which
+
+averages other members’ performance values A h, rather than their competitive relevance v h. The refined model
+
+retains the full-group mean as a measure of shared roster pressure; this leave-one-out alternative is recorded here
+
+to clarify that modeling choice.
+
+Earlier implementations explored some of these alternatives. Their existence does not make them interchangeable
+
+versions of a single numerical result. The completed experiments in Section 4.7 used the raw full-group mean with
+
+a fixed percentile threshold, while the historical fit used season-specific thresholds constructed from outcome
+
+counts. The specification, input population, and selection rule must accompany each result; development
+
+chronology alone cannot establish equivalence.
+
+
+4A.6 Expected sorting under random assignment
+Random assignment can produce differences between group means even when assignment does not favor similar
+
+individuals. We derive the expected value of H sort under this reference case.
+
+
+Consider a fixed population of N > 1 individuals with performance values A i , divided into J nonempty groups
+
+with fixed sizes n j , where
+
+                                                       J
+
+                                                     ∑ nj= N .
+                                                      j=1
+
+
+
+
+                                                            53
+Every allocation consistent with these group sizes is equally likely. The group sizes need not be equal.
+
+Let A denote the population mean, and define the population variance using denominator N :
+
+
+                                                           N
+                                                       1
+                                             σ A2 =      ∑   ( A i - A )2 .                                       (4A.9)
+                                                       N i=1
+                2
+We assume σ A > 0. Performance values remain fixed throughout the calculation; the randomness comes entirely
+
+from group membership.
+
+We first calculate how much a randomly formed group’s mean varies around the population mean. Write
+
+
+                                                       xi = Ai - A .                                             (4A.10)
+These centered performance values satisfy
+
+
+                                        N                    N
+
+                                       ∑ x i = 0 , ∑ x i2 = N σ A 2 .                                            (4A.11)
+                                       i=1                  i=1
+
+For a particular group j , let I ij equal one if individual i is assigned to that group and zero otherwise. Its mean
+
+therefore satisfies
+
+
+                                                                  N
+                                                       1
+                                              T j - A = ∑ I ij x i .                                             (4A.12)
+                                                       n j i=1
+Under uniform random assignment, each individual has probability n j divided by N of belonging to group j . For
+
+two distinct individuals i and h, the probability that both belong to that group is obtained by first assigning one
+
+and then the other:
+
+
+                                                nj                           nj nj-1
+                                  E [ I ij ]=      ,      E [ I ij I hj ]=           .                           (4A.13)
+                                                N                            N N -1
+Here, expectation denotes the average over possible random assignments. Squaring Equation (4A.12) and taking
+
+its expectation gives
+
+
+                                             1 nj          n ( n - 1)
+                        E [(T j - A )2 ]=        [ ∑ x i2 + j j       ∑ x x ].                                   (4A.14)
+                                               2
+                                             nj N i        N ( N - 1) i ≠ h i h
+The second sum includes all ordered pairs of distinct individuals.
+
+
+
+
+                                                                      54
+The cross-products simplify because the centered performance values sum to zero. Specifically,
+
+                                                                 2
+                                            0 =( ∑ x i ) = ∑ x i2 + ∑ x i x h ,
+                                                    i                    i       i≠h
+
+so
+
+
+                                             ∑ x i x h = - ∑ x i2 .                                         (4A.15)
+                                              i≠h                    i
+
+Substituting Equations (4A.15) and (4A.11) yields
+
+
+                                                    1                n ( n - 1) 2
+                            E [(T j - A )2 ]=          2
+                                                         [ n j σ A2 - j j      σA ]
+                                                    nj                 N -1
+                                                                                                            (4A.16)
+                                                   N -nj
+                                              =              σ A2 .
+                                                n j ( N - 1)
+We can now calculate the expected between-group variation. Multiplying by group size and summing over groups
+
+gives
+
+
+                                       J                                     J
+                                                                             N -nj 2
+                                 E [ ∑ n j (T j - A )2 ]= ∑                        σA
+                                      j=1                                j=1 N - 1
+                                                                                                            (4A.17)
+                                      JN - ∑ n j
+                                                                     N ( J - 1) 2
+                                  =           j
+                                                         σ A2 =                σA .
+                                           N -1                       N -1
+This step uses linearity of expectation. It does not require the group means to be independent.
+
+The sorting measure is
+
+
+                                                        ∑ n j (T j - A )2
+                                                         j
+                                           H sort =                              .                          (4A.18)
+                                                         ∑ ( A i - A )2
+                                                             i
+                                                             2
+Its denominator is the fixed quantity N times σ A . Consequently,
+
+
+                                               N ( J - 1) 2
+                                                           σA
+                                                N -1            J -1                                        (4A.19)
+                                 E [ H sort ]=           2
+                                                              =      .
+                                                   N σA         N -1
+This result gives the sorting expected from random allocation alone. For fixed N and J , it holds even when group
+
+sizes differ. It is an expected reference value, not a minimum: an individual random allocation can produce a value
+
+
+
+
+                                                                      55
+above or below it. Comparing an observed value with this expectation helps distinguish sorting beyond the
+
+random baseline, but assessing how unusual that value is requires the distribution across random assignments.
+
+
+4A.7 From competitive relevance to selection outcomes
+We trace a small performance improvement by one individual through competitive relevance, roster pressure,
+
+scores, and selection. Let h belong to group j , containing n j individuals. Hold group membership, everyone else’s
+
+performance, θ , γ , λ , and K fixed, with γ positive and λ nonnegative. For stochastic selection, also hold the
+
+positive temperature t sel fixed. In particular, the threshold is not recalculated as performance changes. These are
+
+local sensitivities of the stated model, not causal estimates from observed data.
+
+First, performance changes the improving individual’s competitive relevance. Using the sigmoid derivative
+
+established in Section 4.5.1,
+
+
+                                              1                    ∂ vh                                        (4A.20)
+                                vh =                           ,        = γ v h (1 - v h ).
+                                        1+e
+                                              - γ ( Ah - θ )
+                                                                   ∂ Ah
+The product is at most one quarter and reaches that value when v h equals one half, or A h equals θ . Thus the
+
+greatest marginal change in competitive relevance is γ divided by four. This identifies the performance level of the
+
+individual generating additional pressure; it does not yet identify whose selection outcome changes.
+
+Second, the change enters shared roster pressure. Group size is fixed, and only one term in the average changes:
+
+
+                                1                        ∂ C j 1 ∂ vh γ                                        (4A.21)
+                         Cj=       ∑v ,                       =       = v (1 - v h ).
+                                nj k∈ j k                ∂ Ah n j ∂ Ah n j h
+Averaging spreads one individual’s increased competitive relevance across the full roster. Its largest marginal
+
+effect on roster pressure is therefore γ divided by four times the group size.
+
+Third, a teammate’s score falls even though that teammate’s own performance is unchanged. For another member
+
+i of group j ,
+
+
+                                          ∂ Si      ∂C j    λγ                                                 (4A.22)
+                   Si = A i - λ C j ,          =- λ      = - v h (1 - v h ),                  i≠h.
+                                          ∂ Ah      ∂ Ah    nj
+For positive λ , this adverse score response is greatest in magnitude when the improving teammate is at the
+
+competitive-relevance threshold:
+
+
+
+                                                                      56
+                               ∂ Si    λγ                                                                           (4A.23)
+                                    =-                when A h = θ ,              i≠h.
+                               ∂ Ah 4 n j
+The improving individual also receives the shared penalty, but gains directly from their own performance.
+
+Differentiating their score gives
+
+
+                                           ∂ Sh      λγ                                                             (4A.24)
+                                                = 1 - v h (1 - v h ).
+                                           ∂ Ah      nj
+The score increases everywhere if the product of λ and γ is less than four times group size. If the product exceeds
+
+that value, the score decreases near the threshold. At equality, the derivative is zero at the threshold and positive
+
+elsewhere. This qualification concerns the numerical score. Standing relative to each unchanged teammate still
+
+improves because the common penalty cancels:
+
+
+                                                                ∂( S h - S i )                                      (4A.25)
+                                    Sh - Si = A h - A i ,                      = 1.
+                                                                  ∂ Ah
+Fourth, cross-group score changes can alter deterministic selection. Let q belong to a different group, whose
+
+performances and roster pressure remain fixed. The score gap between teammate i and outside candidate q is
+
+
+                                     S i - S q =( A i - A q )- λ(C j - C g( q ) ).                                  (4A.26)
+
+If the improvement raises group j ’s roster pressure by an amount denoted by ΔC , the gap falls by λ times ΔC .
+
+An outside candidate overtakes i when that reduction exceeds their initial positive score gap; equality requires the
+
+stated tie convention. An overtake changes the selected set only if it crosses the top- K boundary. Exchanges of
+
+rank entirely inside or outside the selected set do not change who advances. The improving individual’s own
+
+changing score can also affect the boundary, so a pairwise overtake alone does not establish loss of a place.
+
+Fifth, stochastic selection translates the same score gap into relative chances on a particular draw. Let the
+
+conditioning symbol denote the same previous draws and the same set of remaining candidates in each
+
+probability. Both i and q must still be available. Write the ratio of their conditional draw probabilities as R :
+
+
+                                                                       Si - S q
+                                            Pr ( I r = i | ·)    t                                                  (4A.27)
+                                         R=                   =e   .      sel
+
+
+                                            Pr ( I r = q | ·)
+
+
+
+
+                                                                57
+Only the difference in scores enters this ratio because the common normalization cancels. Denote the ratio before
+
+the performance improvement by R old and afterward by R new . Since both compared individuals’ own
+
+performances are fixed, their score gap changes solely through roster pressure:
+
+
+                                                        - λΔC
+                                               R new    t                                                        (4A.28)
+                                                     =e     sel
+                                                                  .
+                                               R old
+Thus an increase in roster pressure lowers the unchanged teammate’s relative chance against an unchanged
+
+outside candidate. A larger congestion coefficient strengthens this response; a larger selection temperature
+
+weakens it. The local sensitivity of the natural logarithm of the ratio is
+
+
+                                      ∂ ln R      λγ                                                             (4A.29)
+                                             =-          v (1 - v h ).
+                                       ∂ Ah     n j t sel h
+For positive λ , the magnitude of this log-ratio sensitivity is greatest when the improving teammate’s performance
+
+equals θ . This is a statement about relative chances on a specified draw, not the derivative of the final probability
+
+of inclusion among all K winners. Final inclusion depends on the subsequent sequence of draws and the
+
+candidates remaining at each step.
+
+The distinction is therefore between the source of additional pressure and the individual affected by it. A
+
+teammate near the competitive-relevance threshold generates the greatest marginal increase in shared roster
+
+pressure. Under deterministic selection, a member near the adjusted-score boundary can lose a place following a
+
+sufficiently small adverse change. These may be different individuals. Relating the two boundaries requires an
+
+explicit threshold rule and the resulting distribution of adjusted scores; it does not follow from the sigmoid
+
+derivative alone.
+
+
+4A.8 Why a shared penalty cancels under local selection
+To establish the scope of the shared congestion mechanism, we temporarily consider a different selection rule.
+
+Suppose each group has a fixed number of advancement places reserved for its own members and selects
+
+exclusively within that group. This is a hypothetical alternative to the global selection model in the main text.
+
+Group memberships, performances, and congestion values remain fixed throughout selection.
+
+
+
+
+                                                            58
+For deterministic selection, subtracting the same quantity from every candidate’s score preserves their ranking.
+
+For stochastic selection, the same cancellation occurs in the probabilities. Recall I r denotes the individual selected
+
+on draw r . Let R j denote the candidates remaining in group j at draw r , and let t sel > 0 denote selection
+
+temperature. Because every candidate in this group receives the same congestion penalty,
+
+
+                                                                                                           ( A i - λ C j ) / t sel
+                                                                                                       e
+                  Pr ( I r = i | previous draws within group j )=
+                                                                                                    ∑ e( A - λ C ) / t
+                                                                                                                     h        j      sel
+
+
+                                                                                                    h∈ Rj
+
+                                                         - λ C j / t sel        A i / t sel
+                                                     e                     e
+                                           =       - λ C j / t sel                                                                            (4A.30)
+                                               e                     ∑ eA /t            h     sel
+
+
+                                                                     h∈ Rj
+
+                                                                  A i / t sel
+                                                              e
+                                                   =                                    .
+                                                         ∑ eA /t           h      sel
+
+
+                                                        h∈ Rj
+
+Thus, the shared penalty changes neither the within-group ranking nor the probability distribution over winners
+
+under a fixed local quota. Across groups, however, congestion values can differ, so the penalty generally cannot be
+
+canceled from the common selection rule.
+
+A model in which each group independently selects a fixed number of its own members is another possible
+
+formulation. For congestion to affect selection under that rule, however, it would require a mechanism beyond the
+
+shared group penalty used here. We do not pursue that formulation in the present model.
+
+
+
+
+HERE’s Stuff that goes somewhere in an appendix:
+
+The sum includes every member of i ’s group except i . In this specification, we set C i = C LOO ,i , giving
+
+
+                                               S i = A i - λ C LOO ,i                                                                      (4.31)
+
+
+The leave-one-out mean can be calculated directly from the full-group mean. To see this, consider individual i in
+
+group j , with n j > 1. Multiplying the group mean by the number of members recovers the group’s total
+
+performance:
+
+
+
+
+                                                                                59
+                                                  njT j=              ∑ Ah .
+                                                                   h : g( h )= j
+
+Subtracting the focal individual’s performance leaves the total for everyone else:
+
+
+                                                  ∑                Ah = n j T j - Ai .
+                                           h : g( h )= j , h ≠ i
+
+There are n j minus one remaining members. Dividing their total performance by that number gives
+
+
+                                                          n j T j - Ai
+                                          C LOO ,i =                   .                                           (4.32)
+                                                             nj-1
+We can also write this relationship as
+
+
+                                                                   T j - Ai
+                                         C LOO ,i = T j +                   .                                      (4.33)
+                                                                    nj-1
+This form makes the difference between the two measures explicit. Excluding an individual whose performance
+
+exceeds the group mean lowers the peer average. Excluding someone below the group mean raises it. For a fixed
+
+difference between individual performance and the group mean, the effect of exclusion is larger in smaller groups.
+
+
+
+
+Appendix 4B Sources for the equations and completed results
+The following notes identify the repository sources supporting the implementation and empirical statements in
+
+this chapter. They are a reproducibility record rather than an external literature bibliography. Algebraic
+
+deductions are stated and explained in the main text; they are not new simulation results. Final dissertation
+
+preparation will require stable bibliographic citations for the general network and choice-model literature in
+
+addition to these project records.
+
+[1] The stochastic replay decision and distinction between temperatures are documented in
+
+MBB_empirical_roster_select_replay.md, lines 370–418 and 454–462. The direct user instruction is preserved in
+
+.specstory/history/2026-06-11_08-19-11-0400-compass.md, line 331818, with the subsequent implementation
+
+authorization at line 332351. The lock was for empirical-roster replay; it does not retroactively change earlier
+
+deterministic runs.
+
+
+
+
+                                                                     60
+[2] PD20_softmax_K_winners_explainer.md, lines 190–199, describes the observed-set likelihood for sequential
+
+proportional sampling. PD20_notes.md, lines 121–127, identifies the weighted without-replacement procedure as
+
+Plackett–Luce.
+
+[3] sports/tier1_pool_assignment.py, lines 1111–1128 and 1131–1215, defines the shared helper. Score clipping
+
+occurs at line 1159; the positive-score cap at lines 1161–1165; deterministic fallback branches at lines 1193–1197
+
+and 1203–1209; weighted sampling without replacement at line 1212. This caveat concerns the inspected helper
+
+and runs invoking it, not every SELECT implementation in the repository.
+
+[4] sports/scripts/pd21_draft_bernoulli_mle.py, lines 111–191 and 327–409, implements fixed-roster congestion,
+
+the exact board logits, softmax, the numerically clipped Bernoulli objective, and joint optimization. LOG_EPS is
+
+defined at line 60; the logit temperature guard is at line 164. The fixed-gamma optimization option and main
+
+dispatch are in the same script. No fitting code was run for this draft.
+
+[5] ASSORT_20260927_SCOUT_response_selection_population_and_reigning_alignment.md, lines 94–115,
+
+documents all-player-season rows and repeated ever-drafted labels. The loader is
+
+sports/scripts/grandchild_selection_inverted_u_diagnostic.py, lines 89–122. It sets within-season standardized
+
+points per minute and fixes the initial panel bounds from FULL_PANEL_SEASON_MIN = 2011 and
+
+FULL_PANEL_SEASON_MAX = 2021 at lines 46–47. The later requested-window filter cannot restore excluded
+
+2009–2010 rows. Historical input-season provenance remains to be confirmed rather than inferred solely from a
+
+filename.
+
+[6] sports/tier1_pool_assignment.py, lines 772–781 and 870–912, implements logistic viability and full-team mean
+
+congestion. It clips the logistic argument to -500, 500 for numerical stability. The distinction from the leave-one-
+
+out HERO axis also appears in MBB_empirical_roster_select_replay.md, lines 464–471.
+
+[7] sports/scripts/grandchild_selection_inverted_u_diagnostic.py, lines 139–158, specifies the season threshold,
+
+positive-outcome count, and max(1, count) guard. The MLE script invokes this routine before attaching
+
+congestion. This is a preprocessing rule, not a free threshold estimated by the optimizer.
+
+[8] REIGNING_PD21_rho_hsort_calibrate_2009_2021_mg10_min20_09_21_fit_bracket.json, lines 332–345, reports
+
+longitudinal rho = 0, simulated mean H_sort = 0.0823114512, and empirical mean H_sort = 0.0644102092. These
+
+are assignment-calibration results, not output-likelihood estimates.
+
+
+
+
+                                                          61
+[9] REIGNING_PD21_draft_bernoulli_mle_2009_2021_mg10_min20_09_21.json, lines 2–21 and 76–85, supplies the
+
+date, window label, counts, estimates, objective value, and convergence flag. Full stored estimates are gamma =
+
+19.572332081866243, lambda = 1.3024305834948529, t = 1.0698967300656186, and log-likelihood =
+
+-8865.70116078651. The campaign label is also in calibration/manifest.json.
+
+sports/scripts/reigning_hero_calibration.py, lines 40–41 and 82–99, requests the 2009–2021 window. Read these
+
+alongside note [5] when describing the effective sample.
+
+[10] PD21_draft_bernoulli_mle_2013_2021.json, lines 2–21, records the fixed-gamma fit: gamma = 18, lambda =
+
+2.571500648851351, t = 1.065561586816066, 38,123 rows, 882 positive flags, and nine seasons. The older
+
+PD21_draft_bernoulli_mle_2011_2021.json records a grid-best point with gamma = 10 fixed, lambda = 2, t = 1, and
+
+bfgs = null; it must not be substituted for the later joint estimate.
+
+[11] MBB_empirical_roster_select_replay.md, lines 374–387, explicitly distinguishes A/t - lambda L_C from the
+
+Gibbs weight exp(S/t). The coefficient identity in the chapter explains that mismatch algebraically; no equivalence
+
+of Bernoulli and exact- K likelihoods is asserted.
+
+[12] MLE_basics.md, lines 208, 244–250, and 420–426, states that empirical fitting ended with the Bernoulli
+
+optimization, with no Phase B re-estimation, while describing exact- K estimation as an alternative. The later
+
+replay lock in note [1] kept that fitting procedure unchanged.
+
+[13] VECTOR_PD44_Dissertation_Work_Map_and_Model_Chapter_Outline.md, lines 197–201, requires an
+
+equivalence argument or justified approximation before claiming parameter transfer and flags implementation
+
+verification. The present account includes explicit descriptions of the verified mismatches without resolving them
+
+by assumption.
+
+[14] ASSORT_20260927_three_season_mechanism_v1_report.md and
+
+ASSORT_20260927_selection_rate_comparison_v1_report.md, under assort_analysis/docs/results, document the
+
+fixed populations, 100 paired assignments per season, score settings, and winner changes. The consolidated
+
+account is ASSORT_20260928_Alex_Rehearsal_Stop_the_Presses_to_Three_Questions.md, Sections 6–8, under
+
+assort_analysis/docs/briefings. These are deterministic mechanism simulations.
+
+[15] ASSORT_20260927_penalty_magnitude_v1_report.md documents the raw penalty scale relative to
+
+standardized individual performance. Numerical values quoted in Section 4.7 are taken from the completed report.
+
+
+
+
+                                                            62
+[16] ASSORT_20260927_penalty_bars_v1_report.md records the λ = 0, 1, 2, 4 comparison and the bin-support
+
+qualification. Figure 4-7 above is the saved 2015_penalty_bars.png under assort_analysis/outputs/penalty_bars_v1.
+
+The report identifies its specification, code, bin summaries, and execution record.
+
+[17] ASSORT_20260927_rho_scarcity_v1_report.md records the paired ρ = 1 versus 0.05 comparison at 50% and
+
+1% selection, including changed-winner counts and their denominators. Figure 4-8 above is the saved
+
+2015_relative.png under assort_analysis/outputs/rho_scarcity_v1. The report links the saved rates, population
+
+support, identity summaries, and run record.
+
+
+
+
+                                                         63
+

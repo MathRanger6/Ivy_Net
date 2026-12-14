@@ -1,0 +1,21 @@
+{
+  "quantile_reference": "all 22795 final-season candidates, linear quantiles",
+  "theta_percentile": 90,
+  "theta": 1.4380214456240026,
+  "lambda_value": 1,
+  "gammas": [
+    0.5,
+    2.0,
+    8.0
+  ],
+  "temperature": 0.7,
+  "k": 615,
+  "reps": 12000,
+  "seed": 20261214,
+  "previous_binwise_pressure_and_rate_match_tolerance": 1e-13,
+  "inputs": {
+    "jazz_night/04_canonical_naive/canonical_player_membership.csv.gz": "a94cbc1b136eb924241bf3d93c56e44ff39aa18e5eabd3c3d13cccbcacaf598a",
+    "manuscript_figures/section_4_5/roster_pressure_comparison/cache/all.pkl": "896037cb40bc1dd1c6743806a86484b092e9c1d8de206e767429876c3689f838",
+    "jazz_night/MBB-TOP7-01_top7_pair/bands_1_2_vs_2_3_EW8_membership.csv.gz": "8cc0107cdd497c793b6b1bc1e27956b304650b162167949bfede576aaf3437f8"
+  }
+}

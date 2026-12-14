@@ -1,0 +1,21 @@
+{
+  "source": "../20261214_lambda/candidate_inputs.csv.gz",
+  "input_sha256": "0d6a589f24ae72720b05d0900496e4caf8ea83670d74fbb438ab1eda4d9b50b8",
+  "capacity": 615,
+  "lambda_values": [
+    0,
+    1
+  ],
+  "theta": 1.4380214456240026,
+  "gamma": 2,
+  "temperatures": [
+    0.25,
+    0.7,
+    2.5
+  ],
+  "seed": 20261214,
+  "repetitions": 12000,
+  "pairing": "Same candidate-specific shocks across both arms and all temperatures in a repetition",
+  "interval": "Pointwise normal 95% Monte Carlo interval for the mean of paired replays",
+  "validation": "At T=0.7 reproduced the capacity run at K=615 for all numeric bin statistics within 1e-11 and prior turnover mean and bounds within 1e-12"
+}

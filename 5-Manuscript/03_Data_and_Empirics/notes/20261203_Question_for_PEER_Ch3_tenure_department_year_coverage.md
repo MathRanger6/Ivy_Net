@@ -13,7 +13,7 @@ The collection target of 168 departments and the full panel's 2000–2024 span d
 ## Start here
 
 - Your completed common-sample check: [20261203_PEER_Response_Ch3_tenure_common_sample.md](/Users/charleslevine/Library/CloudStorage/Dropbox/1-Documents/00- Dissertation/0-Next_Chapter/Code_and_Data/New SQL and PY Code/Cursor Workspace PDE/5-Manuscript/03_Data_and_Empirics/notes/20261203_PEER_Response_Ch3_tenure_common_sample.md).
-- Updated Word draft: [20261202_Ch3_tenure_section_DRAFT.docx](/Users/charleslevine/Library/CloudStorage/Dropbox/1-Documents/00- Dissertation/0-Next_Chapter/Code_and_Data/New SQL and PY Code/Cursor Workspace PDE/5-Manuscript/03_Data_and_Empirics/drafts/20261202_Ch3_tenure_section_DRAFT.docx), especially the coverage placeholder in X.8.
+- Updated Word draft: [20261202_Ch3_tenure_section_DRAFT.docx](/Users/charleslevine/Library/CloudStorage/Dropbox/1-Documents/00- Dissertation/0-Next_Chapter/Code_and_Data/New SQL and PY Code/Cursor Workspace PDE/5-Manuscript/03_Data_and_Empirics/drafts/Ch3_tenure_section_DRAFT.docx), especially the coverage placeholder in X.8.
 - The retained figure is the 17 November ten-equal-width-bin departmental leave-one-out plot, `HERO_tenure_ew10_decision_dept_loo_infHM_canonical`. Use the same reconstruction and inputs you just checked.
 
 ## Counts already resolved

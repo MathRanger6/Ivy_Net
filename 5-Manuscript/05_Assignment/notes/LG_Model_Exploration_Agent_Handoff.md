@@ -1,6 +1,6 @@
 # LG exploration implementation handoff
 
-Prepared 6 October 2026. For the advisor-facing overview, read `LG_Model_Exploration_Executive_Summary.docx`. For the full specification, read `LG_Model_Exploration_for_Alex.docx` (six-page detail retained for Charles; native editable Word equations). That document contains the agreed design and the explanatory text for Alex. Charles's original `LG Model exploration.docx` remains unchanged. No new experiments, simulation code, jobs, or fits were run to prepare this package.
+Prepared 6 October 2026. For the advisor-facing overview, read `Ch5_LG_Model_Exploration_Executive_Summary.docx`. For the full specification, read `Ch5_LG_Model_Exploration_for_Alex.docx` (six-page detail retained for Charles; native editable Word equations). That document contains the agreed design and the explanatory text for Alex. Charles's original `Ch5_LG Model exploration.docx` remains unchanged. No new experiments, simulation code, jobs, or fits were run to prepare this package.
 
 ## Defining model distinction
 

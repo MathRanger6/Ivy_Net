@@ -1,16 +1,14 @@
 CHAPTER 3 — CURRENT WORKING DRAFTS
-Updated 2 December 2026
+Updated 14 December 2026
 
 Edit and print the five Word documents in this folder:
-20261202_Ch3_chapter_synopsis_DRAFT.docx
-20261202_Ch3_army_section_DRAFT.docx
-20261202_Ch3_basketball_section_DRAFT.docx
-20261202_Ch3_tenure_section_DRAFT.docx
-20261202_Ch3_romania_section_DRAFT.docx
+Ch3_chapter_synopsis_DRAFT.docx
+Ch3_army_section_DRAFT.docx
+Ch3_basketball_section_DRAFT.docx
+Ch3_tenure_section_DRAFT.docx
+Ch3_romania_section_DRAFT.docx
 
-The four domain copies contain the restored explanations approved on 2 December.
-They are exact copies of the saved working Word files: text, formatting, comments,
-figures, and tracked changes were not altered during this reorganization.
+The five working copies keep the same names across revisions. The 2 December filenames marked the date the restored copies became the working set.
 
 OLDER MATERIAL
 army_older_drafts/

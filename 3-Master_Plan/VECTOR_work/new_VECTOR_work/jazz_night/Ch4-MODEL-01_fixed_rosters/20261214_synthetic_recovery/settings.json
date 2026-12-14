@@ -1,0 +1,32 @@
+{
+  "root_seed": 1094612,
+  "N": 22795,
+  "gamma": 2,
+  "theta": "90th percentile, frozen chapter value on basketball inputs",
+  "T": 0.7,
+  "repetitions": 200,
+  "designs": [
+    [
+      "Synthetic, 20%",
+      4559
+    ],
+    [
+      "Synthetic, 2.7%",
+      615
+    ],
+    [
+      "Basketball inputs, 2.7%",
+      615
+    ]
+  ],
+  "truth": [
+    0,
+    1
+  ],
+  "critical_one_sided_LR": 2.705543454095412,
+  "basketball_columns": [
+    "perf",
+    "rp_shared"
+  ],
+  "source_sha256": "0d6a589f24ae72720b05d0900496e4caf8ea83670d74fbb438ab1eda4d9b50b8"
+}

@@ -208,7 +208,7 @@ This revision uses local code and saved records, not a new analysis of Army data
 - [Current Army helper](../../talent/talent_pipeline/add_cum_oer_metrics_mod_working.py) and [config](../../talent/talent_pipeline/pipeline_config.py).
 - [March exported helper](../../talent/Army_AWS_download/TALENT_NET_export_20260320-1000/add_cum_oer_metrics_mod_working.py) and [April exported helper](../../talent/Army_AWS_download/TALENT_NET_export_20260421-0802/add_cum_oer_metrics_mod_working.py).
 - [Army HERO plotting script](../../talent/re_entry/army_hero_slide_plot.py), [plot provenance audit](ARMY_PLOT_PROVENANCE_AUDIT.md), [column inventory](../../talent/documents/512_520_CELL_COLUMN_INVENTORY.md) and [Chapter 3 working record](_DISPOSABLE_Ch3_data_empirics_thread.md).
-- [Saved model chapter](../../5-Manuscript/04_Model/drafts/Model_Chapter_Shared_Working_Draft.docx), especially the competitive-relevance and roster-pressure definitions.
+- [Saved model chapter](../../5-Manuscript/04_Model/drafts/Ch4_Model_Shared_Working_Draft.docx), especially the competitive-relevance and roster-pressure definitions.
 - [Basketball roster-pressure calculation](../VECTOR_work/new_VECTOR_work/manuscript_figures/section_4_5/roster_pressure_comparison/roster_pressure_analysis.py), function add_roster_pressure, and [sports pool helper](../../sports/tier1_pool_assignment.py), function add_team_pool_columns.
 - [Canonical basketball HERO provenance](HEROs_and_PASSes/pass_a/HERO_q16_allt_min20_mg10_9_21_last_ps_provenance.json).
 - [Tenure HERO provenance](HEROs_and_PASSes/tenure_sandbox/hero/HERO_tenure_q16_decision_dept_loo_infHM_provenance.json).

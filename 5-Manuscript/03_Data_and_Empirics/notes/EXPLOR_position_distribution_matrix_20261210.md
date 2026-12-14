@@ -117,4 +117,4 @@ This matrix run is the **canonical labeled bundle** for scope × metric explorat
 
 - Within-season **$z$** histograms for pooled PPM in this bundle (user: **raw only**).
 - **0-minute** games / DNP overlays for PPM denominators.
-- Game-level LOO teammate scatter (see [`20261209_EXPLOR_game_ppm_vs_same_game_LOO_teammate_ppm.md`](20261209_EXPLOR_game_ppm_vs_same_game_LOO_teammate_ppm.md)).
+- Game-level LOO teammate scatter (see [`20261209_Ch3_EXPLOR_game_ppm_vs_same_game_LOO_teammate_ppm.md`](20261209_Ch3_EXPLOR_game_ppm_vs_same_game_LOO_teammate_ppm.md)).

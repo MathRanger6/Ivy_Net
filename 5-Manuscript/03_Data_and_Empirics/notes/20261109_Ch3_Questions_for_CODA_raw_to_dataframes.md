@@ -1,6 +1,6 @@
 # Questions for CODA: from raw Army data to the analysis dataframes
 
-> **Current checklist (4 December 2026):** [20261204_CODA_Army_Open_Questions_Checklist.md](</Users/charleslevine/Library/CloudStorage/Dropbox/1-Documents/00- Dissertation/0-Next_Chapter/Code_and_Data/New SQL and PY Code/Cursor Workspace PDE/5-Manuscript/03_Data_and_Empirics/notes/20261204_CODA_Army_Open_Questions_Checklist.md>). Use that consolidated list for remaining CODA questions, including the December 3 additions. This document is retained as the historical interview and question record.
+> **Current checklist (4 December 2026):** [20261204_Ch3_CODA_Army_Open_Questions_Checklist.md](</Users/charleslevine/Library/CloudStorage/Dropbox/1-Documents/00- Dissertation/0-Next_Chapter/Code_and_Data/New SQL and PY Code/Cursor Workspace PDE/5-Manuscript/03_Data_and_Empirics/notes/20261204_Ch3_CODA_Army_Open_Questions_Checklist.md>). Use that consolidated list for remaining CODA questions, including the December 3 additions. This document is retained as the historical interview and question record.
 
 Charles | DRAFT for Charles to approve before sending | 9 November 2026
 
@@ -174,7 +174,7 @@ The dissertation's observed promotion outcome remains effective promotion to maj
 3. Keep promotable captains distinct from officers who have actually pinned on major. Establish whether promotable status is available in the data; do not infer it from course attendance or job alone.
 4. Obtain applicable dated guidance and additional practitioner accounts on box-check profiles and enumeration, including any exceptions. The current evidence is a reported conversation and Charles's explanation.
 
-**Related current/planned pool specification:** [19 November senior-rater pool note](20261119_Army_SNR_peer_pools_current_and_planned.md).
+**Related current/planned pool specification:** [19 November senior-rater pool note](20261119_Ch3_Army_SNR_peer_pools_current_and_planned.md).
 
 
 ## 19 November 2026 — Army Word draft integration and selected pool definition

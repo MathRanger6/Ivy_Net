@@ -32,7 +32,7 @@ Section 9 explains how to handle a new research question that arises while writi
 
 **Exploratory 16-bin result, 10 December.** The [1–2 versus 2–3 SD comparison](../../../3-Master_Plan/VECTOR_work/new_VECTOR_work/jazz_night/MBB-TOP7-01_top7_pair/bands_1_2_vs_2_3_EW16.png) now uses the exact same 16 equal-width LOO peer intervals for both groups. The lower band's last three rates are 17.6%, 13.3%, and 14.6%; it does not reproduce the upper band's sharp terminal drop. Counts and uncertainty remain visible, and own-score composition still varies within each band. This extends the exploratory evidence without locking a band. The [branch record](../../../3-Master_Plan/Branch_Documents/MBB-TOP7-01_top7_naive_HERO_pair.md) preserves the question, methods, counts, interpretation, and earlier versions.
 
-**Dissertation comparison, 14 December.** Figure X.5 uses eight equal-width teammate-performance bins for both scoring bands on the 2009–2021 final-season sample. In the highest teammate-performance bin for the 2–3 band, 2 of 25 players were drafted. The 95% interval of 2.2%–25.0% describes the uncertainty around that bin’s 8% draft share. [Basketball draft, X.7](../drafts/20261202_Ch3_basketball_section_DRAFT.docx)
+**Dissertation comparison, 14 December.** Figure X.5 uses eight equal-width teammate-performance bins for both scoring bands on the 2009–2021 final-season sample. In the highest teammate-performance bin for the 2–3 band, 2 of 25 players were drafted. The 95% interval of 2.2%–25.0% describes the uncertainty around that bin’s 8% draft share. [Basketball draft, X.7](../drafts/Ch3_basketball_section_DRAFT.docx)
 
 **5. Fit and evaluate the model.** Later ask whether the model explains these relationships and estimates where peer sensitivity is greatest. A relevance threshold, performance-band borders, and an empirical peak need not be the same quantity. Predictive claims require evaluation beyond reproducing the data used to fit the model.
 
@@ -134,7 +134,7 @@ Then resolve, in order:
 ### What belongs in the dissertation now
 The retained historical November 16 B2 figure must be described using its actual historical construction. Later fixes cannot be attributed to it without a rebuild. Detailed provenance can remain in the future-paper work, but a membership error that materially changes what a dissertation figure measures is an essential issue, not optional polish.
 
-For Chapter 3, CODA’s historical-run checks are ARM-A4 and ARM-A5. The moving-rater audit and alternative pool definitions are filed under ARM-B45 for publication. ARM-B6 covers cumulative exposure. [Army evidence checklist](20261204_CODA_Army_Open_Questions_Checklist.md)
+For Chapter 3, CODA’s historical-run checks are ARM-A4 and ARM-A5. The moving-rater audit and alternative pool definitions are filed under ARM-B45 for publication. ARM-B6 covers cumulative exposure. [Army evidence checklist](20261204_Ch3_CODA_Army_Open_Questions_Checklist.md)
 
 <!-- PAGEBREAK -->
 
@@ -172,11 +172,11 @@ Keep explanations of work in the dissertation. Keep exploration history and unre
 Repository root: **Cursor Workspace PDE**. This chapter guide and its open-work checklist live together in `5-Manuscript/03_Data_and_Empirics/notes/`.
 
 - [Jazz-night progression](../../../3-Master_Plan/VECTOR_work/new_VECTOR_work/jazz_night/JN_progression.md) and [experimental walkthrough](../../../3-Master_Plan/VECTOR_work/new_VECTOR_work/jazz_night/Jazz_Night_Experimental_Walkthrough.md).
-- [Chapter 3 synopsis](../drafts/20261202_Ch3_chapter_synopsis_DRAFT.docx).
+- [Chapter 3 synopsis](../drafts/Ch3_chapter_synopsis_DRAFT.docx).
 - [Historical basketball mosaic map](../../../3-Master_Plan/re_entry/HEROs_and_PASSes/sports_sandbox/data_story/README.md).
 - [SCOUT December 3 basketball evidence check](20261203_SCOUT_Response_Ch3_basketball_evidence_check.md).
-- [Current Army checklist](20261204_CODA_Army_Open_Questions_Checklist.md).
-- Supplied PDFs in `Desktop/Stuff I've Tried/`: `20261209_EXPLOR_game_ppm_vs_same_game_LOO_teammate_ppm.pdf`; `EXPLOR_pass_a_sensitivity_20261210.pdf`; `EXPLOR_position_distribution_matrix_20261210.pdf`. Reviewed as exploratory reports; numerical outputs not rerun for this guide.
+- [Current Army checklist](20261204_Ch3_CODA_Army_Open_Questions_Checklist.md).
+- Supplied PDFs in `Desktop/Stuff I've Tried/`: `20261209_Ch3_EXPLOR_game_ppm_vs_same_game_LOO_teammate_ppm.pdf`; `EXPLOR_pass_a_sensitivity_20261210.pdf`; `EXPLOR_position_distribution_matrix_20261210.pdf`. Reviewed as exploratory reports; numerical outputs not rerun for this guide.
 
 **Change record - December 10:** Consolidated the chapter map, five-step high-performance progression, plot roles, metric/time choices, three exploration reports, and proposed Army three-month check. No manuscript, pipeline, figure, threshold, or historical lock changed.
 

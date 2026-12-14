@@ -19,7 +19,7 @@ Do not treat an intended workflow as proof that it was executed. If an answer ca
 
 ## Read these first
 
-- Current basketball Word draft: [20261202_Ch3_basketball_section_DRAFT.docx](/Users/charleslevine/Library/CloudStorage/Dropbox/1-Documents/00- Dissertation/0-Next_Chapter/Code_and_Data/New SQL and PY Code/Cursor Workspace PDE/5-Manuscript/03_Data_and_Empirics/drafts/20261202_Ch3_basketball_section_DRAFT.docx).
+- Current basketball Word draft: [20261202_Ch3_basketball_section_DRAFT.docx](/Users/charleslevine/Library/CloudStorage/Dropbox/1-Documents/00- Dissertation/0-Next_Chapter/Code_and_Data/New SQL and PY Code/Cursor Workspace PDE/5-Manuscript/03_Data_and_Empirics/drafts/Ch3_basketball_section_DRAFT.docx).
 - Your earlier response: [20261113_SCOUT_Response_Ch3_basketball.md](/Users/charleslevine/Library/CloudStorage/Dropbox/1-Documents/00- Dissertation/0-Next_Chapter/Code_and_Data/New SQL and PY Code/Cursor Workspace PDE/5-Manuscript/03_Data_and_Empirics/notes/20261113_SCOUT_Response_Ch3_basketball.md).
 - Canonical own-performance reproduction: [provenance.json](/Users/charleslevine/Library/CloudStorage/Dropbox/1-Documents/00- Dissertation/0-Next_Chapter/Code_and_Data/New SQL and PY Code/Cursor Workspace PDE/3-Master_Plan/re_entry/jazz_night/04_canonical_naive/provenance.json).
 - Canonical B2 run: [EW10 provenance](/Users/charleslevine/Library/CloudStorage/Dropbox/1-Documents/00- Dissertation/0-Next_Chapter/Code_and_Data/New SQL and PY Code/Cursor Workspace PDE/3-Master_Plan/re_entry/HEROs_and_PASSes/sports_sandbox/b13_sports_heroes/HERO_ew10_allt_min20_mg10_9_21_last_ps_b13_parity_ew10_loo_lastps_ever_provenance.json).

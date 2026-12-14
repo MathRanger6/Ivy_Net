@@ -63,4 +63,4 @@ HERO runners default to ``/home/user/data/active_pipeline/df_pipeline_11_cox_ana
 
 ## Definition
 
-`5-Manuscript/03_Data_and_Empirics/notes/20261117_CODA_Army_cumulative_peer_B123_DEFINITION_DRAFT.md`
+`5-Manuscript/03_Data_and_Empirics/notes/20261117_Ch3_CODA_Army_cumulative_peer_B123_DEFINITION_DRAFT.md`

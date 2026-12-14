@@ -1,0 +1,33 @@
+{
+  "theta": 1.4380214456240026,
+  "gamma": 2,
+  "temperature": 0.7,
+  "lambda_values": [
+    0.0,
+    0.5,
+    1.0
+  ],
+  "repetitions": 12000,
+  "seed": 20261214,
+  "candidate_count": 22795,
+  "selection_capacity": 615,
+  "roster_rows": 54582,
+  "roster_count": 4534,
+  "pressure_quantiles": {
+    "0.0": 0.026458243204361576,
+    "0.1": 0.08096435349866213,
+    "0.5": 0.13428692938066294,
+    "0.9": 0.2045741138663293,
+    "1.0": 0.3963894090920545
+  },
+  "baseline_max_abs_z": 2.1420359316799424,
+  "baseline_max_abs_pp": 0.012701754386000574,
+  "sources": {
+    "jazz_night/04_canonical_naive/canonical_player_membership.csv.gz": "a94cbc1b136eb924241bf3d93c56e44ff39aa18e5eabd3c3d13cccbcacaf598a",
+    "manuscript_figures/section_4_5/roster_pressure_comparison/cache/all.pkl": "896037cb40bc1dd1c6743806a86484b092e9c1d8de206e767429876c3689f838",
+    "jazz_night/08_JN03_stochastic_gibbs/gibbs_t_sweep_bin_rates.csv": "a86242407c9a9460308e2754e39e8eb3e2a2f09d2dafafb6ecaa7e7517d41f08",
+    "jazz_night/MBB-TOP7-01_top7_pair/bands_1_2_vs_2_3_EW8_membership.csv.gz": "8cc0107cdd497c793b6b1bc1e27956b304650b162167949bfede576aaf3437f8",
+    "jazz_night/MBB-TOP7-01_top7_pair/bands_1_2_vs_2_3_EW8_counts.csv": "3324b0da5f119d6b73f6aa9e4d1839853caf084791543ba218391e551df9ee5f",
+    "jazz_night/MBB-TOP7-01_top7_pair/bands_1_2_vs_2_3_EW8_provenance.json": "24e0f881f8da47792e00216447c55c2d7eb59d772aaf6d7212ab1e6fcb44e602"
+  }
+}
