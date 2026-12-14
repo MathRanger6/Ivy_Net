@@ -1,8 +1,91 @@
-# Current Army questions for CODA — Chapter 3 and future paper
+# Army proofreader checklist
 
-**Updated: 7 December 2026 | Prepared for Charles to share with CODA**
+Current as of 14 December 2026. The IDs match the notes printed beside the relevant passages in Word. When an item closes, record the evidence or decision here and retire its Word note.
 
-This is the current, consolidated checklist. It reconciles the running November questions, the preserved future-paper record, and the accepted text and open placeholders in the Army Word draft, including the December 3 additions. Earlier notes remain historical evidence; they are not separate current task lists.
+## Required for dissertation
+
+- [ ] **ARM-A5** (X.3, Code and evidence). For the 16 November figure, verify the evaluation overlap rule, membership date, focal and peer rank dates, peer score timing, exclusions and standardization. Use the historical input to establish which officers could enter a group.  
+  **Done when** — Trace membership and score timing to the historical input and code.  
+  **Evidence** — A5. See the CODA detail below.
+
+- [ ] **ARM-A2** (X.4, Code and evidence). The intended rule required component 1 throughout observed captain service. Locate the actual component screen for the November input, reconcile the earlier code review, and verify how Active Guard Reserve cases were coded. Document any discrepancy.  
+  **Done when** — Identify the historical component fields, mappings and eligibility screen.  
+  **Evidence** — A2. See the CODA detail below.
+
+- [ ] **ARM-A1** (X.4, Evidence). The run selected year groups 2002–2011 with the calendar filter off. Recover its input and configuration, actual observation dates, captain-entry restrictions and occupational code mappings. Use these to describe available follow-up.  
+  **Done when** — Save the historical settings and observed endpoints.  
+  **Evidence** — A1, A6. See the CODA detail below.
+
+- [ ] **ARM-A6** (X.4, Data verification). Of 39,517 officers entering the figure filters, 37,169 had usable evaluations and 16,416 remained after the pool threshold. Recover the promotion count and percentage from the saved bin table, verify how each threshold of three counts officers, and report available major upstream counts.  
+  **Done when** — Reconcile the numerator and denominator to the exported bins and verify the threshold convention.  
+  **Evidence** — A5–A6. See the CODA detail below.
+
+- [ ] **ARM-A4** (X.5, Code and evidence). Verify which completed senior-rater reports entered the focal and peer top-box ratios in November. Check the lieutenant-to-captain boundary, missing box checks, distinct reports, weighting, minimum coverage and effective dates.  
+  **Done when** — Document the eligible reports and both ratios’ numerator and denominator.  
+  **Evidence** — A4. See the CODA detail below.
+
+- [ ] **ARM-A3** (X.5, Code and evidence). Verify how the November input selects the terminal observation and counts effective promotion to major in component 1. Check promotions after a component change and reconcile the coded outcome with the intended treatment of departures and still-serving officers.  
+  **Done when** — Trace the effective promotion and component through to the historical terminal outcome.  
+  **Evidence** — A3. See the CODA detail below.
+
+- [ ] **ARM-A7** (X.7, Figure and coding). Figure A is pending. Plot own top-box performance for the same officers, terminal observations and outcomes as Figure B. Check own-score availability for all 16,416. If any are missing, present the pair on the common sample and document its counts and uncertainty.  
+  **Done when** — Save the matched pair, membership reconciliation, bin counts and promotion counts.  
+  **Evidence** — A7. See the CODA detail below.
+
+- [ ] **ARM-A8** (X.7, Analysis and figure). Compare recorded promotion across peer environments within bands of own top-box performance. Keep peer rosters fixed when selecting officers. Document band choices, timing, exclusions, officer and group counts, and uncertainty. Report the observed pattern in either direction.  
+  **Done when** — Present the conditional comparison with verified counts and uncertainty.  
+  **Evidence** — A8. See the CODA detail below.
+
+## Decision for Charles and Alex
+
+- [ ] **ARM-A9H** (X.3, Decision). Figure B covers the broader eligible population. Decide whether the dissertation will also report an operational-unit comparison. If retained, document that comparison’s hierarchy vintages, assignment rule and missing affiliations.  
+  **Done when** — Record the decision and verify any selected comparison.  
+  **Evidence** — A9, B3. See the CODA detail below.
+
+- [ ] **ARM-A9S** (X.5, Decision). Decide where substantive survival results belong in the dissertation. If retained, identify the run, event, censoring, covariate timing and any competing events, and add a cross-reference to the results.  
+  **Done when** — Record placement and verify any survival results cited.  
+  **Evidence** — A9. See the CODA detail below.
+
+- [ ] **ARM-D1** (X.5, Decision). Decide whether the available follow-up warrants a sensitivity comparison excluding the 2010 and 2011 year groups. If requested, repeat the November specification for 2002–2009 and report how the sample and result change.  
+  **Done when** — Record the decision and any requested sensitivity results.  
+  **Evidence** — A1, B7. See the CODA detail below.
+
+## Future paper — beyond dissertation scope
+
+- [ ] **ARM-B1** (X.3, Research). The proposal gives approximate source populations. For the paper, reconcile table sizes, snapshot dates, SQL extracts and linkage checks against the underlying records.  
+  **Done when** — Archive population and table counts with extract dates.  
+  **Evidence** — B1. See the CODA detail below.
+
+- [ ] **ARM-B3** (X.3, Research). For publication, catalogue the historical unit corrections, fallback assignments and unmatched affiliations by year.  
+  **Done when** — Archive the crosswalk exceptions by year.  
+  **Evidence** — B3. See the CODA detail below.
+
+- [ ] **ARM-B45** (X.3, Research and coding). For publication, trace promotions during open reports and senior raters who changed assignments. Compare alternative pool definitions and inspect unusually large groups.  
+  **Done when** — Quantify affected records and compare alternative peer memberships.  
+  **Evidence** — B4–B5. See the CODA detail below.
+
+- [ ] **ARM-B2** (X.4, Research). The draft describes how suspicious careers were inspected. For the paper, reconstruct the gap durations, inspection records and exclusions by rule before attaching exact frequencies to those checks.  
+  **Done when** — Link each exclusion rule to code, examples and a count.  
+  **Evidence** — B2. See the CODA detail below.
+
+- [ ] **ARM-B6** (X.5, Research and coding). Figure B measures the terminal peer environment. For the paper, verify how cumulative exposure weights successive observations and investigate alternative peer measures, including roster pressure.  
+  **Done when** — Trace a cumulative score across observations and record the alternative definitions tested.  
+  **Evidence** — B6. See the CODA detail below.
+
+- [ ] **ARM-B7** (X.6, Research and coding). For publication, compare historical and corrected constructions, test sensitivity to pool rules and sparse bins, and develop fuller survival and exit diagnostics.  
+  **Done when** — Archive the sensitivity specifications and results.  
+  **Evidence** — B7. See the CODA detail below.
+
+## Evidence already in hand
+
+- [x] The supplied settings identify year groups 2002–2011, a disabled calendar-date filter and a broad eligible cohort.
+- [x] The historical plotting record establishes the plotting-stage counts. ARM-A6 tracks the remaining numerator and threshold checks.
+
+[Earlier pipeline review](20261109_CODA_Response_Ch3_raw_to_dataframes.md) and [senior-rater pool construction notes](20261119_Army_SNR_peer_pools_current_and_planned.md). The bin table to retrieve on Vantage is ARMY_HERO_b2_fwd_z_ew10_full_run1.csv.
+
+## CODA technical questions retained from 7 December
+
+Use the scope labels above when planning dissertation work. The original item numbers below remain available for CODA’s replies.
 
 **Purpose:** finish a defensible dissertation account without requiring the entire publication audit first. Preserve explanations of the work. Resolve facts that determine what the retained figures measure, and defer detailed reconstruction and robustness work where it does not change those claims. If a deferred check reveals a material contradiction in a dissertation result, bring that specific issue back to Part A.
 

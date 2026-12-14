@@ -1,5 +1,7 @@
 # Manuscript work — start here
 
+Start with the [Dissertation Desk Guide](Dissertation_Desk_Guide.md) for the chapter-by-chapter writing status and where to resume.
+
 **Updated: 27 October 2026.** This is the front door to our manuscript work in `new_VECTOR_work`. You do not need to work through the folder’s older files to find the current story.
 
 ## Where we are now

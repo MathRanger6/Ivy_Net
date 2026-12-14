@@ -1,5 +1,7 @@
 # 5-Manuscript — dissertation product (canonical)
 
+Start with the [Dissertation Desk Guide](00_Project_wide/Dissertation_Desk_Guide.md) for the chapter-by-chapter writing status and where to resume.
+
 **Rule (Charles, 2026-11-09):** Anything that is part of the **dissertation manuscript**—chapter drafts, executive summaries, chapter notes for FOUNDY/CODA, sources for a chapter, formatting templates—**lives here**. Do not create new chapter prose or chapter-bound Word masters under `3-Master_Plan/VECTOR_work/new_VECTOR_work/`.
 
 **Engineering and analysis** (notebooks, pipelines, large figure builds, `education_analysis/`, `lg_exploration/`, etc.) stay in `3-Master_Plan/VECTOR_work/new_VECTOR_work/` with pointer READMEs from the matching chapter folder here.

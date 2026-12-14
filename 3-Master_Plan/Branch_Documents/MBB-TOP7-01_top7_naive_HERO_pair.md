@@ -49,7 +49,7 @@
 **Previous exploration update — 11 December 2026:** The lower four-band comparison (0.5–2.5 SD) is now documented at 8, 10, 12 and 16 equal-width peer bins, together with its LOO pool-size check. See the dated sections at the end of this record. All versions remain preserved; these are exploratory additions, with no manuscript or canonical-setting changes.
 
 
-**Started and updated:** 10 December 2026. **Owner:** NVECTOR with Charles. **Priority:** One bounded check, B1 in the [desk guide](../VECTOR_work/new_VECTOR_work/Dissertation_Desk_Guide.md). **Status:** Matched top-7% naive/HERO pair created and checked; ready for Charles to review, not locked. The missing naive companion now exists. No manuscript changed.
+**Started and updated:** 10 December 2026. **Owner:** NVECTOR with Charles. **Priority:** One bounded check, B1 in the [Chapter 3 desk guide](../../5-Manuscript/03_Data_and_Empirics/notes/Chapter_3_Desk_Guide.md). **Status:** Matched top-7% naive/HERO pair created and checked; ready for Charles to review, not locked. The missing naive companion now exists. No manuscript changed.
 
 ### The question and why we are asking it
 

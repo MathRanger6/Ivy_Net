@@ -1,4 +1,43 @@
-# Basketball evidence update and pending decisions
+# Basketball proofreader checklist
+
+Current as of 14 December 2026. The IDs match the notes printed beside the relevant passages in Word. When an item closes, record the evidence or decision here and retire its Word note.
+
+## Required for dissertation
+
+- [ ] **MBB-01** (X.3, Documentation). The draft register was obtained from Matt OP on Kaggle, whose release credits Basketball-Reference. Complete the Chicago 16 author-date citations for the register, ESPN box scores and the collection tools used.  
+  **Done when** — Verify the citations and bibliography in the assembled chapter.  
+  **Evidence** — Source register and SCOUT evidence. See the linked records below.
+
+- [ ] **MBB-05** (X.5, Editorial). At chapter assembly, assign the position-comparison figure its final number and check its caption and cross-references against the assembled figure sequence.  
+  **Done when** — Replace X.X and verify the figure references at assembly.  
+  **Evidence** — Position comparison and chapter figure sequence. See the linked records below.
+
+## Decision for Charles and Alex
+
+- [ ] **MBB-03** (X.4, Decision). The main sample flow is established. Decide whether the dissertation also needs the count before the 20-minute floor, a fuller accounting of missing measures and multiple-team cases, or an individual-record check against the original full-sample peer figure. Record the decision and any additional counts requested.  
+  **Done when** — Record the scope decision and any requested additional counts.  
+  **Evidence** — Sample flow and historical figure records. See the linked records below.
+
+## Future paper — beyond dissertation scope
+
+- [ ] **MBB-02** (X.3, Research). All 174 linked draftees absent from the final sample have been accounted for. For the paper, reconstruct the extent of manual review and evaluate linkage errors. The nine surviving candidate labels establish a documented minimum.  
+  **Done when** — Archive the review evidence and document the audit coverage.  
+  **Evidence** — SCOUT evidence and manual-review record. See the linked records below.
+
+- [ ] **MBB-04** (X.7, Research and coding). The dissertation reports the final-season comparison through 2021. For the paper, pursue the game histories, opportunity and peer exposure over time, player profiles from principal component analysis, and extended draft follow-up. The exploration records preserve the analyses already tried.  
+  **Done when** — Identify the analyses selected for publication and verify the reported results against the exploration records.  
+  **Evidence** — TOP7 and PCA branch records. See the linked records below.
+
+## Completed in the dissertation draft
+
+- [x] The 174 linked players absent from the analytical sample are accounted for.
+- [x] The top-7% figure pair uses the same 1,596 players (Figure X.3).
+- [x] Figure X.4 shows where draftees fall across the scoring distribution. Figure X.5 reports the eight-bin comparison within the 1–2 and 2–3 standard-deviation bands.
+- [x] The position comparison is present. MBB-05 concerns final numbering.
+
+[Data sources](20261113_MBB_DATA_SOURCES_register.md), [SCOUT evidence](20261203_SCOUT_Response_Ch3_basketball_evidence_check.md), [position comparison](20261209_PEER_Response_Ch3_PPM_by_position.md), [top-7% exploration](../../../3-Master_Plan/Branch_Documents/MBB-TOP7-01_top7_naive_HERO_pair.md), and [player-profile exploration](../../../3-Master_Plan/Branch_Documents/MBB-PCA-01_player_profiles.md).
+
+## Evidence history from 3 December
 
 **Date:** 3 December 2026  
 **Working document:** `../drafts/20261202_Ch3_basketball_section_DRAFT.docx`  
@@ -41,15 +80,15 @@ The nine saved review labels show that manual review occurred. They do not estab
 
 Charles recalled that, with a final-sample recorded draft share of approximately 2.7%, examining the top 7% of own performance prevented the much larger population of low-draft-probability players from obscuring meaningful shape in the peer-environment plot.
 
-This is a rationale for a high-performer descriptive slice. It neither defines draft locks nor establishes equal own performance within the slice. The choice remains open for discussion. No existing plot was replaced, no new band was chosen, and no new analysis was run in this editing task.
+This is a rationale for a high-performer descriptive slice. It neither defines draft locks nor establishes equal own performance within the slice. The choice was still open on 3 December. No existing plot was replaced, no new band was chosen, and no new analysis was run in this editing task.
 
-The dissertation still requires the same-performance/different-peers comparison. Its strong placeholder remains in the draft. A broad high-performer plot and a narrower conditional comparison can serve different explanatory purposes; neither should be substituted for the other without discussion.
+On 3 December the draft carried a placeholder for the required same-performance/different-peers comparison. Figure X.5 now supplies that comparison. A broad high-performer plot and a narrower conditional comparison can serve different explanatory purposes; neither should be substituted for the other without discussion.
 
-## What remains open
+## Items open on 3 December
 
 - Player-team-season count before the minute restriction and remaining sample-flow details.
 - Complete historical row-level validation of the B2 measures.
-- Final band definitions and figure for the required conditional comparison.
+- Final band definitions and the conditional figure were pending on 3 December and have since been completed.
 - Citation completion through Zotero; no bibliographic fields were changed.
 
 The full linkage-error audit and broader robustness experiments remain future-paper work. The current draft's descriptions of peer construction and outcome coverage already agree with the detailed SCOUT findings and were preserved. SCOUT's closing filter-order sentence is internally inconsistent; his detailed account and the inspected aggregation code support applying the game and minute restrictions before the canonical peer calculation.
