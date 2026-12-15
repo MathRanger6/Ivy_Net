@@ -1,0 +1,74 @@
+<!doctype html><meta charset="utf-8"><base href="file:///Users/charleslevine/Library/CloudStorage/Dropbox/1-Documents/00-%20Dissertation/0-Next_Chapter/Code_and_Data/New%20SQL%20and%20PY%20Code/Cursor%20Workspace%20PDE/5-Manuscript/04_Model/notes/"><title>Chapter 4 checklist</title><style>
+@page {size:letter; margin: .67in .7in .72in;
+ @bottom-left {content: 'Chapter 4 checklist';font:9pt Arial;color:#415362}
+ @bottom-right {content:counter(page) ' / ' counter(pages);font:9pt Arial;color:#415362}}
+body {margin:0; color:#182735; font:11.5pt/1.35 Georgia,serif; overflow-wrap:anywhere}
+h1,h2,h3,h4,h5 {font-family:Arial,sans-serif;line-height:1.16;break-after:avoid;break-inside:avoid;color:#142f46}
+h1 {font-size:19pt;margin:0 0 10pt} h2{font-size:14pt;border-bottom:1px solid #b2c1cb;padding-bottom:4pt}
+h3{font-size:12pt} p,ul,ol {margin:0 0 7pt;orphans:2;widows:2}
+li {margin:0 0 6pt} ul,ol {padding-left:18pt} li.task-list-item {list-style:none}
+input[type=checkbox] {margin-left:-16pt;accent-color:#234964} a {color:#164c67;text-decoration:none}
+table {border-collapse:collapse;width:100%;font:10.5pt/1.3 Arial;margin:8pt 0 12pt}
+thead {display:table-header-group;break-after:avoid} th,td {padding:5pt;text-align:left;vertical-align:top;border-bottom:1px solid #b5c5cd}
+th {background:#e3ebf1} tr,figure,blockquote{break-inside:avoid}
+code,pre {font-size:9pt;white-space:pre-wrap;overflow-wrap:anywhere} img {max-height:7.75in;max-width:100%;object-fit:contain}
+figure {margin:10pt 0;text-align:center} figcaption {font:10pt Arial}
+li{break-inside:avoid} table{table-layout:fixed} colgroup{display:none} th:first-child{width:23%} body{font-size:11pt;line-height:1.28} table{font-size:10.25pt;line-height:1.24} td,th{padding:4pt} h2{margin:12pt 0 6pt}li{margin-bottom:4pt} p{margin-bottom:5pt}</style><h1 id="chapter-4-open-work-checklist">Chapter 4 open-work checklist</h1>
+<p>14 December 2026 · <a href="Chapter_4_Desk_Guide.md">Chapter 4 desk guide</a> · <a href="../drafts/Ch4_Model_Shared_Working_Draft.docx">Working Word draft</a> · <a href="../../00_Project_wide/Dissertation_Desk_Guide.md">Dissertation overview</a></p>
+<p>Read this checklist alongside the printed Word draft. Each open ID has the same scope and action in both places. When a decision closes, record the outcome here and update its Word note. The <a href="Chapter_4_Desk_Guide.md">desk guide</a> gives placement recommendations. The <a href="../../../3-Master_Plan/Branch_Documents/Ch4-MODEL-01_fixed_rosters_and_selection.md">branch record</a> preserves experiments, including the planned Vantage run.</p>
+<h2 id="required-for-dissertation">Required for dissertation</h2>
+<ul class="task-list">
+<li><p><label><input type="checkbox" /><strong>MOD-03 · Peer measure.</strong> §4.4, Summary. Check that the text, equations and captions use the same definitions. The Chapter 3 peer axis averages other players’ scoring. The model averages competitive relevance across the full roster, including the focal player. Show how equal team means can conceal different numbers of contenders.</label></p></li>
+<li><p><label><input type="checkbox" /><strong>MOD-05 · Evidence for retained figures.</strong> Appendix 4A, historical Figure 4-5. For each historical panel kept in the chapter, verify the cohort, unit of observation, selection rule and counts in the strongest-peer bins. Figure 4-5 uses repeated player-seasons and only teams with a recorded draftee. Figures 4-5a and 4-5b use one final-season record per player.</label></p></li>
+<li><p><label><input type="checkbox" /><strong>MOD-06 · Historical fit.</strong> Appendix 4A.4, saved estimates. Confirm the effective seasons and code version for the historical fit against the original run input. The saved run label says 2009–2021, while the inspected loader and the eleven season batches point to 2011–2021.</label></p>
+<ul class="task-list">
+<li><label><input type="checkbox" checked="" />§4.8 explains the change of method in one paragraph. Appendix 4A.2–4A.4 contains the player-season outcome definition, full likelihood, normalization, threshold construction, estimates and coefficient-scale interpretation.</label></li>
+</ul></li>
+<li><p><label><input type="checkbox" /><strong>MOD-11 · Final reading copy and sources.</strong> Appendix 4B, source register. After the figure decisions, reconcile equation and figure numbering, cross-references, captions and source citations. Add scholarly sources for the choice and assignment models. Preserve the repository references for reproducibility.</label></p>
+<ul class="task-list">
+<li><label><input type="checkbox" />Verify the §4.6 pointer against the final Levine–Gates section in Chapter 5.</label></li>
+</ul></li>
+</ul>
+<h2 id="decision-for-charles-and-alex">Decision for Charles and Alex</h2>
+<ul class="task-list">
+<li><p><label><input type="checkbox" /><strong>MOD-07 · Claim about roster pressure.</strong> §4.4, Summary. Decide whether the equal-mean example is sufficient for the dissertation’s claim about how pressure works. A claim of better prediction requires a comparison on the same held-out outcomes. Figure 4-10 reports the basketball result.</label></p></li>
+<li><p><label><input type="checkbox" /><strong>MOD-09 · Predicting the contender threshold.</strong> §4.8, after Figure 4-10. Figure 4-10 uses the training 90th percentile for θ. Decide whether estimating θ or predicting it from scarcity belongs in the dissertation. If retained, specify the quantity to predict and an independent test. The location of a peak in draft rates is a different quantity.</label></p>
+<ul class="task-list">
+<li><label><input type="checkbox" checked="" /><strong>Held-out basketball prediction test.</strong> §4.8 and Figure 4-10 report the exact-K training fit and chronological evaluation. The fitted penalty was zero. Own scoring and the penalty model gave identical predictions for all 4,961 primary test players. <a href="../../../3-Master_Plan/Branch_Documents/Ch4-MODEL-01_fixed_rosters_and_selection.md#first-held-out-test-on-recorded-nba-draft-outcomes">Fit, figure and validation record</a></label></li>
+</ul></li>
+<li><p><label><input type="checkbox" /><strong>MOD-13 · Army replication on Vantage.</strong> §4.8, after Figure 4-10. Decide whether replication belongs in the dissertation or the future paper. Check captain senior-rater pool membership across changes of command, then test recovery of known penalties on those pools before fitting actual promotions.</label></p>
+<ul class="task-list">
+<li><label><input type="checkbox" /><strong>Validate pool membership.</strong> Trace ordinary, oversized and change-of-command cases. Check captain grade, dates and assignments for mixing across a senior rater’s successive jobs.</label></li>
+<li><label><input type="checkbox" /><strong>Run known-answer recovery on the verified pools.</strong> Simulate zero and positive pressure at Army cohort capacities. Record false alarms, detection and uncertainty before interpreting an observed promotion fit.</label></li>
+<li><label><input type="checkbox" /><strong>Evaluate held-out promotions.</strong> Fix a common pre-promotion prediction date, guard against retrospectively attached OER information, and compare own top-box history with own history plus pressure on later, fully followed year groups.</label></li>
+</ul></li>
+</ul>
+<h2 id="future-paper-beyond-dissertation-scope">Future paper — beyond dissertation scope</h2>
+<ul class="task-list">
+<li><label><input type="checkbox" /><strong>MOD-12 · Additional robustness tests.</strong> §4.7, conclusion. For publication, examine interactions among the model settings and alternative definitions of pressure. Record the roster, scoring rule, capacity and outcome for each comparison.</label></li>
+</ul>
+<h2 id="completed-in-the-working-draft">Completed in the working draft</h2>
+<ul class="task-list">
+<li><p><label><input type="checkbox" checked="" /><strong>MOD-10 · Group formation.</strong> Section 4.6 keeps Figure 4-6, explains the six-player draw and distinguishes preference for similarity from the sorting that results. Section 4.6.4 introduces the two comparisons in §4.7. Appendix 4A.6 retains the random-assignment derivation. The <a href="Ch4_to_Ch5_Assignment_Math.md">Levine–Gates handoff</a> preserves the assignment equations and variance decomposition for Chapter 5. Integration in Chapter 5 is separate from this placement decision.</label></p></li>
+<li><p><label><input type="checkbox" checked="" /><strong>MOD-08 · Main-text figures.</strong> The corrected JN-03 v2 comparison closes §4.3.2 and leads into roster pressure. The bars and curves use the frozen cohort and the saved simulation results. The individual placement decisions follow below.</label></p></li>
+<li><p><label><input type="checkbox" checked="" /><strong>MOD-14 · Placement of the leave-one-out derivation.</strong> §4.4.1 defines the peer mean and links to the full derivation in Appendix 4A.5, alongside the alternative congestion specifications.</label></p></li>
+<li><p><label><input type="checkbox" checked="" /><strong>MOD-01 · Full model summary.</strong> The end of §4.4 follows one candidate from measured performance through shared pressure and adjusted score to selection.</label></p></li>
+<li><p><label><input type="checkbox" checked="" /><strong>MOD-02 · Chapter roadmap.</strong> §4.1 now introduces fixed rosters, artificial assignment, recovery and the held-out test in reading order. The observed and deterministic benchmarks now appear together in §4.3.2.</label></p></li>
+<li><p><label><input type="checkbox" checked="" /><strong>MOD-04 · Worked selection comparison.</strong> Figure 4-2 follows nine fixed candidates through a change in standing. Figures 4-5a and 4-5b follow the consequences on observed rosters. The sensitivities distinguish who advances from the shape of a binned curve.</label></p></li>
+<li><p><label><input type="checkbox" checked="" /><strong>MOD-08 · Figure 4-3 placement.</strong> §4.5.3 points to the joint capacity–threshold comparison in Appendix 4A.7. Figure 4-2 remains the main-text nine-candidate example.</label></p></li>
+<li><p><label><input type="checkbox" checked="" /><strong>MOD-08 · Figure 4-4 replaced.</strong> §4.5 refers to Chapter 3 basketball Figures X.2 and X.3 for the observed comparisons and introduces the fixed-roster question in Figure 4-5a.</label></p></li>
+<li><p><label><input type="checkbox" checked="" /><strong>MOD-08 · Historical Figure 4-5 placement.</strong> The player-season figure and its caption are in Appendix 4A. Figures 4-5a and 4-5b remain in §4.5.</label></p></li>
+</ul>
+<h2 id="basketball-data-scope">Basketball data scope</h2>
+<p>The fixed-roster figures use 22,795 players from 2009–2021 and 615 draft selections recorded through 2021. For Figure 4-10, the same college records were linked to draft outcomes through 2025, yielding 688 selections across the full cohort before training and test restrictions. The separate 2009–2025 college sample contains 28,355 players and 795 recorded selections. Its recent final seasons have incomplete draft follow-up. A rerun on the expanded college seasons is an optional extension under MOD-12. If pursued, specify how recent players with incomplete follow-up enter the comparison. <a href="../../03_Data_and_Empirics/notes/20261210_Ch3_NVECTOR_epoch_9_25_exploratory.md">Expanded-sample handoff</a></p>
+<ul class="task-list">
+<li><p><label><input type="checkbox" checked="" /><strong>MOD-08 · Figure 4-7 placement.</strong> The 2015 simulated binning comparison, counts and caption are in Appendix 4A. Section 4.7 retains one sentence on the visible downturn and the sparse last bin.</label></p></li>
+<li><p><label><input type="checkbox" checked="" /><strong>MOD-08 · Figure 4-8 placement.</strong> Appendix 4A holds the figure, caption and detailed simulation comparison. Section 4.7.4 retains the average changes in winner identity at the two capacities in 2015.</label></p></li>
+</ul>
+<h2 id="evidence-already-in-hand">Evidence already in hand</h2>
+<ul class="task-list">
+<li><label><input type="checkbox" checked="" />§§4.2–4.3 define scoring separately from selection, include the candidate in the current draw’s denominator, and distinguish that draw’s probability from final inclusion. An older comment about the denominator can be reviewed against the present wording.</label></li>
+<li><label><input type="checkbox" checked="" />§4.5 derives a sufficient condition for the adjusted score to increase with own performance under the shared full-roster specification. Appendix 4A.8 explains why a shared penalty cancels when places are allocated solely within each group.</label></li>
+<li><label><input type="checkbox" checked="" />§4.7 reports deterministic 2014–2016 simulations, including changes in winner identities with zero similarity preference. Those runs supply evidence for the declared settings. The stochastic, fixed-roster comparison now appears in §4.5 with Figures 4-5a and 4-5b, alongside the threshold, sharpness and capacity sensitivities.</label></li>
+<li><label><input type="checkbox" checked="" />JN-01 and JN-02 have recorded acceptance. JN-03 v2 corrected score clipping. The corrected figure is included in §4.3.2 (MOD-08 complete). The source notes distinguish the historical Bernoulli estimates from a fit of selection without replacement. <a href="../../../3-Master_Plan/VECTOR_work/new_VECTOR_work/jazz_night/JN_progression.md">Development record</a> · <a href="Ch4_COMPASS_to_VECTOR_MLE_Bernoulli_response.md">Fitting specifications</a></label></li>
+</ul>

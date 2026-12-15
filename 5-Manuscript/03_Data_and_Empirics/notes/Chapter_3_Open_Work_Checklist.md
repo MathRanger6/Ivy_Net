@@ -77,6 +77,7 @@ Each open item has the same ID, scope label and action as its printed Word note.
 
 - [ ] **MBB-02** (X.3, Research). All 174 linked draftees absent from the final sample have been accounted for. For the paper, reconstruct the extent of manual review and evaluate linkage errors. The nine surviving candidate labels establish a documented minimum.
 - [ ] **MBB-04** (X.7, Research and coding). The dissertation reports the final-season comparison through 2021. For the paper, pursue the game histories, opportunity and peer exposure over time, player profiles from principal component analysis, and extended draft follow-up. The exploration records preserve the analyses already tried.
+  - [ ] **Only if we adopt a game-level measure.** Revisit the performance and teammate definitions in Chapters 3 and 4 together. The current comparison uses total points divided by total minutes on the retained team in the player’s final eligible observed season. A simple average of game scoring rates gives each game equal weight. Specify the game weights, time window and standardization group before switching. See [MOD-12 in the Chapter 4 checklist](../../04_Model/notes/Chapter_4_Open_Work_Checklist.md).
 
 ### Tenure
 

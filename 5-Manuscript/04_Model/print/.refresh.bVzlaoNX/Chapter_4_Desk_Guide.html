@@ -1,0 +1,109 @@
+<!doctype html><meta charset="utf-8"><base href="file:///Users/charleslevine/Library/CloudStorage/Dropbox/1-Documents/00-%20Dissertation/0-Next_Chapter/Code_and_Data/New%20SQL%20and%20PY%20Code/Cursor%20Workspace%20PDE/5-Manuscript/04_Model/notes/"><title>Chapter 4 desk guide</title><style>
+@page {size:letter; margin: .67in .7in .72in;
+ @bottom-left {content: 'Chapter 4 desk guide';font:9pt Arial;color:#415362}
+ @bottom-right {content:counter(page) ' / ' counter(pages);font:9pt Arial;color:#415362}}
+body {margin:0; color:#182735; font:11.5pt/1.35 Georgia,serif; overflow-wrap:anywhere}
+h1,h2,h3,h4,h5 {font-family:Arial,sans-serif;line-height:1.16;break-after:avoid;break-inside:avoid;color:#142f46}
+h1 {font-size:19pt;margin:0 0 10pt} h2{font-size:14pt;border-bottom:1px solid #b2c1cb;padding-bottom:4pt}
+h3{font-size:12pt} p,ul,ol {margin:0 0 7pt;orphans:2;widows:2}
+li {margin:0 0 6pt} ul,ol {padding-left:18pt} li.task-list-item {list-style:none}
+input[type=checkbox] {margin-left:-16pt;accent-color:#234964} a {color:#164c67;text-decoration:none}
+table {border-collapse:collapse;width:100%;font:10.5pt/1.3 Arial;margin:8pt 0 12pt}
+thead {display:table-header-group;break-after:avoid} th,td {padding:5pt;text-align:left;vertical-align:top;border-bottom:1px solid #b5c5cd}
+th {background:#e3ebf1} tr,figure,blockquote{break-inside:avoid}
+code,pre {font-size:9pt;white-space:pre-wrap;overflow-wrap:anywhere} img {max-height:7.75in;max-width:100%;object-fit:contain}
+figure {margin:10pt 0;text-align:center} figcaption {font:10pt Arial}
+li{break-inside:avoid} table{table-layout:fixed} colgroup{display:none} th:first-child{width:23%} body{font-size:11pt;line-height:1.28} table{font-size:10.25pt;line-height:1.24} td,th{padding:4pt} h2{margin:12pt 0 6pt}</style><h1 id="chapter-4-desk-guide-competitive-congestion-and-advancement">Chapter 4 desk guide — Competitive congestion and advancement</h1>
+<p>14 December 2026 · <a href="../../00_Project_wide/Dissertation_Desk_Guide.md">Dissertation overview</a> · <a href="../drafts/Ch4_Model_Shared_Working_Draft.docx">Working Word draft</a> · <a href="Chapter_4_Open_Work_Checklist.md">Open-work checklist</a> · <a href="../../../3-Master_Plan/Branch_Documents/Ch4-MODEL-01_fixed_rosters_and_selection.md">Experiment branch record</a></p>
+<p><strong>Where to resume with Alex.</strong> Read Figure 4-2, then Figures 4-5a and 4-10. They answer three different questions. Can a strong roster change who wins a place? How much does that happen under the model on the basketball teams we observed? Does adding roster pressure help predict who actually gets drafted? The performance-only selection figure now closes §4.3.2 (MOD-08 complete). The historical fit now occupies one paragraph in §4.8. Figure 4-6 now connects the six-player assignment to the experiments in §4.7. On the next read, check whether the distinction between average teammate performance and roster pressure is clear in §4.4 and the figures (MOD-03). The §4.4 summary and the first held-out prediction test are complete.</p>
+<p>Use the <strong>Word draft</strong> for the reader’s argument and the printed proofreader notes. The <strong>checklist</strong> has one entry per open MOD ID, its scope and location. Update the note and checklist together when a decision is made. The <strong>branch record</strong> preserves what prompted each test, how it ran, the figures, and what we learned. This guide explains which evidence carries the chapter.</p>
+<h2 id="the-argument-in-reading-order">The argument in reading order</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Where</th>
+<th>What the reader learns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>§§4.1–4.3 · Start with performance</td>
+<td>Ranking strictly by measured performance gives all the places to the highest scorers. Selection with uncertainty still favors strong performers while allowing other candidates to advance. One draw differs from inclusion among the final K winners.</td>
+</tr>
+<tr>
+<td>§4.4 · Define competition for distinction</td>
+<td>Two teams can have similar average scores but different concentrations of credible contenders. θ locates the midpoint of competitive relevance and γ sets how quickly relevance rises. Averaging relevance across the full roster gives a shared pressure. λ controls how much it reduces each member’s score. The selection rule then compares scores across groups for K common places. The summary walks through this sequence.</td>
+</tr>
+<tr>
+<td>§4.5 · Show the mechanism, then its scale</td>
+<td>In the nine-player example a small change in relative standing can cost a candidate the last place. On fixed basketball teams, changing only the penalty moved an average of 16.39 of 615 places at the reference settings. The rates for the last two peer bins nevertheless ended nearly level. Both bins could lose places to players elsewhere. The replay follows the same 1–2 and 2–3 SD scorers and separates modeled changes from observed draft shares.</td>
+</tr>
+<tr>
+<td>§§4.6–4.7 · Ask whether sorting is necessary</td>
+<td>Artificial assignment changes who plays together while keeping individual scores and team capacities fixed. In the configurations tested, pressure replaced some winners even with zero preference for similar teammates. Winner replacement can occur without a visible downturn in a binned curve. In §4.7 the contender threshold stays at the season’s 99th percentile even when the number of advancement places changes.</td>
+</tr>
+<tr>
+<td>§4.8 · Test detection, then prediction</td>
+<td>At 2.7% selection the known penalty was detected in 200 of 200 simulated drafts on manufactured teams and 110 of 200 on basketball inputs. The basketball rosters offered less variation in pressure. On actual outcomes the training fit chose a penalty of zero. Adding pressure gave identical predictions for the 4,961 later players. This limits the predictive claim for these cohorts. It leaves the mechanism’s existence in other settings open.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="which-basketball-data-are-in-the-figures">Which basketball data are in the figures?</h2>
+<p>The fixed-roster figures use 22,795 players from 2009–2021 and 615 draft selections recorded through 2021. For Figure 4-10, the same college records were linked to draft outcomes through 2025, yielding 688 selections across the full cohort before training and test restrictions. The separate 2009–2025 college sample contains 28,355 players and 795 recorded selections. Its recent final seasons have incomplete draft follow-up. The expanded college sample is available for a later sensitivity comparison. <a href="../../03_Data_and_Empirics/notes/20261210_Ch3_NVECTOR_epoch_9_25_exploratory.md">Expanded-sample handoff</a></p>
+<p><strong>Leave-one-out derivation.</strong> Section 4.4.1 defines the peer mean and links to Appendix 4A.5. The derivation there shows how subtracting the focal person’s performance from the group total and dividing by the remaining headcount gives the peer mean. MOD-14 is closed.</p>
+<h2 id="figure-and-back-matter-decisions-for-the-reading-copy">Figure and back-matter decisions for the reading copy</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Material</th>
+<th>Recommendation and reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>§4.3, JN-01/02 and JN-03 v2</td>
+<td>The main text presents the corrected stochastic illustration alongside the observed and deterministic benchmarks. On the saved comparison, 387 of 615 actual draftees fell outside the highest of 16 scoring groups. This gives the reader a concrete reason to introduce uncertainty. <a href="../../../3-Master_Plan/VECTOR_work/new_VECTOR_work/jazz_night/JN_progression.md">Figure progression</a></td>
+</tr>
+<tr>
+<td>Figures 4-1 and 4-2</td>
+<td>Keep 4-2 as the main worked example. Keep 4-1 if readers need the visual explanation of θ and γ before following the nine candidates.</td>
+</tr>
+<tr>
+<td>Figures 4-3 and 4-4</td>
+<td>Figure 4-3 is in Appendix 4A.7, with a pointer in §4.5.3. It shows how reducing capacity from three places to one and raising the contender threshold together change the nine-candidate example. The former Figure 4-4 has been replaced by a reference to Chapter 3 basketball Figures X.2 (full cohort) and X.3 (top 7%).</td>
+</tr>
+<tr>
+<td>Figures 4-5, 4-5a and 4-5b</td>
+<td>Historical <strong>4-5</strong> is in Appendix 4A with its sample definition and caption. Section 4.5 proceeds from the Chapter 3 observations to <strong>4-5a</strong> (fixed-roster pressure comparison) and <strong>4-5b</strong> (temperature) on the original 22,795-player cohort.</td>
+</tr>
+<tr>
+<td>Figure 4-6 and §§4.6–4.7</td>
+<td>Follow P6 into Group 2, then see how it fills. Exchanging P1 and P6 would reduce the share of performance variation between teams from about 77% to about 1%. Section 4.7 first changes the penalty on fixed teams, then changes who plays together under a fixed scoring rule. The <a href="Ch4_to_Ch5_Assignment_Math.md">Levine–Gates handoff</a> preserves the mathematical details for Chapter 5. MOD-10 is closed.</td>
+</tr>
+<tr>
+<td>Figures 4-7 and 4-8</td>
+<td>Figure 4-7 is in Appendix 4A with its bin definitions, counts and caption. Section 4.7 explains how the apparent downturn depends on grouping and on the sparse last bin. Figure 4-8 follows in Appendix 4A. Section 4.7.4 retains the 2015 comparison. Changing assignment preference replaced about 58 of 2,134 winners on average at 50% selection and about 11 of 43 at 1% selection.</td>
+</tr>
+<tr>
+<td>§4.8 and Figures 4-9 and 4-10</td>
+<td>Keep both figures together. The recovery test shows what signal the design can detect. The held-out test reports what it predicted from actual records. The main text explains why the early fit led to a change of method. Appendix 4A.2–4A.4 gives the likelihood, normalization and coefficients. Verification of the historical run’s effective seasons remains open under MOD-06.</td>
+</tr>
+<tr>
+<td>Appendix 4A</td>
+<td>Retain derivations cited by the argument, especially why a common group penalty cancels if winners are chosen entirely within each group. Collect historical implementation differences with the old fit. Move speculative alternatives to the publication record if no retained dissertation claim depends on them.</td>
+</tr>
+<tr>
+<td>Appendix 4B</td>
+<td>The file names, line numbers and implementation notes are valuable provenance. Preserve a working source register. Before the reading copy, decide which reproducibility entries need an appendix and replace editorial reminders with reader-facing citations.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Still open.</strong> Charles and Alex decide whether predicting θ is a dissertation claim (MOD-09) and where the Army replication belongs (MOD-13). The fixed-roster experiments and basketball prediction already reported can be read on their own. Use the <a href="Chapter_4_Open_Work_Checklist.md">checklist</a> for the remaining verification and the <a href="../../../3-Master_Plan/Branch_Documents/Ch4-MODEL-01_fixed_rosters_and_selection.md">branch record</a> for the Army pool checks and recovery sequence.</p>
