@@ -197,3 +197,6 @@ hierarchy_data/**/*.zip
 
 # OpenAlex author JSON downloaded for the medium-match hand check.
 tenure/OpenAlexData/
+
+# The NVECTOR LLM Agent's scratch folders for making imagges of the Word document pages
+3-Master_Plan/VECTOR_work/new_VECTOR_work/scratch_tmp/
