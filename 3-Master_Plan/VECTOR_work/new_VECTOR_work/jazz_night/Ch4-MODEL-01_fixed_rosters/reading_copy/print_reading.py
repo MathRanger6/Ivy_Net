@@ -2,6 +2,7 @@
 After a question, edit the reading source once. Run this with an empty staging folder.
 Compare the staged Word file to the working copy for hand edits before replacing it.
 Only the block between the two reading-copy markers can be updated automatically.
+Formula blocks use Pandoc (PATH or the sports_net environment) for editable Word math.
 The dated Army predictions are separate and never regenerated here.
 """
 from pathlib import Path
@@ -13,7 +14,9 @@ from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.opc.constants import RELATIONSHIP_TYPE as RT
 from docx.text.run import Run
-import argparse,re
+import argparse,re,shutil,subprocess
+from copy import deepcopy
+from io import BytesIO
 ap=argparse.ArgumentParser()
 ap.add_argument('source',type=Path)
 ap.add_argument('stage',type=Path)
@@ -61,6 +64,45 @@ hp=sec.header.paragraphs[0];hp.style='Normal';hp.paragraph_format.tab_stops.add_
 f(hp,"CHAPTER 4     SCARCITY OF DISTINCTION",9,True,teal);f(hp,"\t"+p.splitlines()[3].replace('Last updated ',''),10)
 fp=sec.footer.paragraphs[0];fp.style='Normal';fp.paragraph_format.tab_stops.add_tab_stop(Inches(6.5),T.RIGHT)
 f(fp,"Charles Levine     "+title,10);f(fp,"\t",10);pagefield(fp,"PAGE");f(fp," of ");pagefield(fp,'NUMPAGES')
+def equation_templates(markdown):
+    """Translate the source formulas to editable Word math in a single Pandoc call."""
+    # Existing Greek letters and K keep the original text styles. The formula rows
+    # and indexed symbols use Word math, including subscripts and stacked fractions.
+    formulas = list(dict.fromkeys(re.findall(r'\$\$[^$]+\$\$|\$[^$\n]+\$', markdown)))
+    formulas = list(dict.fromkeys(part for txt in formulas for part in math_parts(txt)
+                                   if part not in simple_symbols))
+    if not formulas:
+        return {}
+    pandoc = shutil.which('pandoc') or '/opt/anaconda3/envs/sports_net/bin/pandoc'
+    code = '\n\n'.join('$'+s+'$' for s in formulas)
+    data = subprocess.run([pandoc,'-f','markdown+tex_math_dollars','-t','docx'],
+                          input=code.encode('utf-8'), stdout=subprocess.PIPE, check=True)
+    parts = Document(BytesIO(data.stdout)).element.body.xpath('.//m:oMath')
+    if len(parts) != len(formulas):
+        raise ValueError('Check the number of equations converted by Pandoc.')
+    for eq in parts:
+        for run in eq.iter(qn('m:r')):
+            pr = run.find(qn('w:rPr'))
+            if pr is None:
+                pr=OxmlElement('w:rPr')
+                run.insert(1 if run.find(qn('m:rPr')) is not None else 0,pr)
+            for el in list(pr):
+                if el.tag in (qn('w:rFonts'),qn('w:sz'),qn('w:szCs')):
+                    pr.remove(el)
+            w(pr,'rFonts',ascii='Cambria Math',hAnsi='Cambria Math',cs='Cambria Math')
+            w(pr,'sz',val=22)
+            w(pr,'szCs',val=22)
+    return dict(zip(formulas,parts))
+
+def math_parts(block):
+    # Separating the expressions keeps Word and LibreOffice from collapsing
+    # the spaces between independently editable formulas on the same line.
+    return [s.strip() for s in block.strip('$').split(r'\qquad')]
+
+simple_symbols = {r'\theta':'θ',r'\lambda':'λ',r'\gamma':'γ','K':'K'}
+equations = equation_templates(p)
+
+
 def inline(pa,txt,sz=12,clr='000000',bold=False):
     for val in re.split(r'(\*\*[^*]+\*\*|\[[^\]]+\]\([^)]+\)|\$[^$]+\$)',txt):
         if not val:continue
@@ -71,19 +113,23 @@ def inline(pa,txt,sz=12,clr='000000',bold=False):
             tag.set(qn('r:id'),pa.part.relate_to(ref,RT.HYPERLINK,is_external=True))
             r=f(pa,lab,sz,bold,teal);r.underline=True;tag.append(r._r);pa._p.append(tag)
         elif val.startswith('$'):
-            label={r'\theta':'θ',r'\lambda':'λ',r'\gamma':'γ','K':'K'}[val[1:-1]]
+            if val[1:-1] in equations:
+                pa._p.append(deepcopy(equations[val[1:-1]]))
+                continue
+            label=simple_symbols[val[1:-1]]
             r=f(pa,label,sz,bold,clr);r.italic=True
         else:f(pa,val,sz,bold,clr)
 def table(txt):
     rows=[[c.strip() for c in l.strip('|').split('|')] for l in txt.splitlines()]
     align=[v.endswith(':') for v in rows[1]]
     key=rows[0][0]
-    widths={'Stage':[1.15,2.05,3.30],'Quantity':[1.55,4.95],'Draft rule':[1.91,4.59],
+    widths={'Stage':[1.15,2.05,3.30],'Quantity':[1.52,4.98],'SCORE':[.78,1.67,4.05],'Draft rule':[1.91,4.59],
             'What the model had to estimate':[4.95,1.55],'Purpose':[2.44,1.70,.89,1.47]}[key]
     tab=doc.add_table(rows=len(rows)-1,cols=len(widths));tab.autofit=False;tab.alignment=TA.CENTER
     for c,width in zip(tab.columns,widths):c.width=Inches(width)
     pad=w(tab._tbl.tblPr,'tblCellMar')
-    for k,v in [('top',64),('bottom',64),('left',90),('right',90)]:w(pad,k,w=v,type="dxa")
+    gap=38 if key in ('Quantity','SCORE') else 64
+    for k,v in [('top',gap),('bottom',gap),('left',90),('right',90)]:w(pad,k,w=v,type="dxa")
     for i,rr in enumerate([rows[0]]+rows[2:]):
         row=tab.rows[i];rp=row._tr.get_or_add_trPr();w(rp,'cantSplit')
         if i==0:w(rp,'tblHeader')
@@ -103,6 +149,13 @@ for txt in re.split(r'\n\n+',p):
         f(pa,"Chapter 4 in plain English",12,True,teal)
     elif txt.startswith('## '):
         pa=doc.add_paragraph(txt[3:],style="Heading 1")
+    elif txt.startswith('$$'):
+        pa=doc.add_paragraph()
+        pa.alignment=PA.CENTER
+        pa.paragraph_format.line_spacing=1.0
+        for idx,expr in enumerate(math_parts(txt)):
+            if idx: f(pa,'\u2003'*3,12)
+            pa._p.append(deepcopy(equations[expr]))
     elif txt.startswith('|'):table(txt)
     elif txt.startswith('- '):
         for item in txt.splitlines():

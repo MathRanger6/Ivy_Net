@@ -31,19 +31,35 @@ Opportunity matters before any of these comparisons. Ten points in five minutes 
 
 ## 2. What did we build, and why?
 
-We built a model in which we could change one feature of selection at a time. First describe the group and measure who counts as a serious contender. **SCORE** then assigns a score to each individual. **SELECT** uses those scores to allocate a limited number of places. A change in score matters to advancement only if it changes who gets a place.
+We vary one feature at a time. **SCORE** assigns scores and **SELECT** awards places. A change in score can alter a player’s chances without changing who advances.
 
 | Quantity | The question it answers |
 |---|---|
-| Threshold $\theta$ | Around what level of performance does someone begin to count heavily as a contender? At the threshold the weight is one half. |
-| Sharpness $\gamma$ | How quickly does the weight rise as performance crosses that threshold? A larger value makes the transition more abrupt. |
-| Penalty $\lambda$ | How much does pressure subtract from the person’s own performance when we calculate a selection score? |
-| Capacity $K$ | How many people can advance in the modeled competition? |
-| Selection temperature | How reliably does a higher score translate into selection? Low temperature strongly favors the highest scores. Higher temperatures make a given score gap less decisive. |
+| Threshold $\theta$ | At what performance level does a player’s contender weight reach ½? |
+| Sharpness $\gamma$ | How fast does the weight rise near $\theta$? A larger $\gamma$ makes it rise faster. |
+| Penalty $\lambda$ | How much does each unit of roster pressure reduce a player’s score? |
+| Capacity $K$ | How many places are available? |
+| Temperature $t_{\mathrm{sel}}$ | How strongly does SELECT favor higher scores? Higher temperatures leave more to chance without telling us why outcomes vary. |
 
-We used three rules. **M0** uses own performance alone. **M1** subtracts a penalty based on the whole team’s average contender weight, including the player. **M2** removes that player and averages only the other eligible teammates’ weights. This is leave-one-out, or LOO. Both pressure measures use the same definition of a contender. Neither is simply the teammates’ average scoring rate.
+**Who counts?** For each player $h$, we convert his scoring rate $A_h$ (points per minute standardized within season) into a contender weight $v_h$. On team $j$, $C_j$ averages those weights over all $n_j$ eligible players. Excluding player $i$ gives the leave-one-out (LOO) average $L_i$.
 
-For intuition, start with performance of 1.50 and pressure of 0.20. A penalty strength of one gives a score of 1.30. A penalty strength of zero leaves the score at 1.50 even on a very strong roster. Temperature now governs how heavily SELECT favors a higher score. It allows for variation in selection that our scores leave unexplained. It cannot tell us which considerations produced that variation.
+$$
+v_h=\frac{1}{1+\exp[-\gamma(A_h-\theta)]}\qquad C_j=\frac{1}{n_j}\sum_{h\in j}v_h\qquad L_i=\frac{n_j C_j-v_i}{n_j-1}
+$$
+
+| SCORE | Selection score | Whose contender weights count? |
+|---|---|---|
+| M0 | $S_i=A_i$ | None. We use the player’s own scoring rate alone. |
+| M1 | $S_i=A_i-\lambda C_j$ | All eligible players on the team, including player $i$. |
+| M2 | $S_i=A_i-\lambda L_i$ | Only player $i$’s eligible teammates. |
+
+With performance of 1.50 and pressure of 0.20, setting $\lambda=1$ gives a score of $1.50-1(0.20)=1.30$. At $\lambda=0$, the same player keeps his score of 1.50.
+
+**SELECT.** Player $i$’s chance $p_i$ of winning the **next place** is his selection weight $w_i$ divided by the total weight of everyone still eligible across all teams ($R$). We remove the winner and repeat until we fill all $K$ places.
+
+$$
+w_i=\exp(S_i/t_{\mathrm{sel}})\qquad p_i=\frac{w_i}{\sum_{h\in R}w_h}
+$$
 
 ## 3. Can we detect something we know exists?
 
