@@ -1,6 +1,6 @@
 # Chapter 4 open-work checklist
 
-14 December 2026 · [Chapter 4 desk guide](Chapter_4_Desk_Guide.md) · [Working Word draft](../drafts/Ch4_Model_Shared_Working_Draft.docx) · [Dissertation overview](../../00_Project_wide/Dissertation_Desk_Guide.md)
+17 December 2026 · [Chapter 4 desk guide](Chapter_4_Desk_Guide.md) · [Working Word draft](../drafts/Ch4_Model_Shared_Working_Draft.docx) · [Dissertation overview](../../00_Project_wide/Dissertation_Desk_Guide.md)
 
 Read this checklist alongside the printed Word draft. Each open ID has the same scope and action in both places. When a decision closes, record the outcome here and update its Word note. The [desk guide](Chapter_4_Desk_Guide.md) gives placement recommendations. The [branch record](../../../3-Master_Plan/Branch_Documents/Ch4-MODEL-01_fixed_rosters_and_selection.md) preserves experiments, including the planned Vantage run.
 
@@ -24,8 +24,11 @@ Read this checklist alongside the printed Word draft. Each open ID has the same 
   - [x] **Held-out basketball prediction test.** §4.8 and Figure 4-10 report the exact-K training fit and chronological evaluation. The fitted penalty was zero. Own scoring and the penalty model gave identical predictions for all 4,961 primary test players. [Fit, figure and validation record](../../../3-Master_Plan/Branch_Documents/Ch4-MODEL-01_fixed_rosters_and_selection.md#first-held-out-test-on-recorded-nba-draft-outcomes)
 
 - [ ] **MOD-13 · Army replication on Vantage.** §4.8, after Figure 4-10. Decide whether replication belongs in the dissertation or the future paper. Check captain senior-rater pool membership across changes of command, then test recovery of known penalties on those pools before fitting actual promotions.
+  - [x] **Record two predictions before testing.** On 17 December 2026 we specified [R1, next senior-rater recognition, and A1, effective promotion to major](../../../3-Master_Plan/Branch_Documents/20261217_Ch4_Army_Predictions_MOD-13.md). The [plain-English explanation](../../../3-Master_Plan/re_entry/Ch4_Now_Lets_Back_Way_Up.md) records why the distinction matters.
+  - [ ] **Confirm the proposed timing and split with future outcomes masked.** Verify coverage for each endpoint and record any changes as a dated amendment before fitting.
   - [ ] **Validate pool membership.** Trace ordinary, oversized and change-of-command cases. Check captain grade, dates and assignments for mixing across a senior rater’s successive jobs.
-  - [ ] **Run known-answer recovery on the verified pools.** Simulate zero and positive pressure at Army cohort capacities. Record false alarms, detection and uncertainty before interpreting an observed promotion fit.
+  - [ ] **Run known-answer recovery on the verified pools.** Simulate zero and positive pressure on verified groups for both outcomes. Record false alarms, detection and uncertainty before interpreting an observed promotion fit.
+  - [ ] **Evaluate next-report recognition.** Compare own history with pressure models on the same captains with observable reports. Show missing reports separately. Keep this report out of the original promotion forecast.
   - [ ] **Evaluate held-out promotions.** Fix a common pre-promotion prediction date, guard against retrospectively attached OER information, and compare own top-box history with own history plus pressure on later, fully followed year groups.
 
 ## Future paper — beyond dissertation scope

@@ -1,0 +1,51 @@
+{
+  "population": 22795,
+  "capacity": 615,
+  "T": 0.7,
+  "gamma": 2.0,
+  "theta": 1.4380214456240026,
+  "truth": [
+    "none",
+    "full",
+    "loo"
+  ],
+  "lambda_truth": [
+    0,
+    1,
+    1
+  ],
+  "seed": 1094612,
+  "seed_sequence": "root, stream (2 paired replays / 3 null calibration), replication",
+  "repetitions": 2000,
+  "calibration": 3999,
+  "order_statistic_1based": 3800,
+  "alpha": 0.05,
+  "check": {
+    "roster_rows": 54582,
+    "team_seasons": 4534,
+    "represented_rosters": 4508,
+    "n_min": 8,
+    "n_max": 19,
+    "sd_full": 0.04942243416277984,
+    "sd_loo": 0.052145198897220656,
+    "pressure_correlation": 0.9287295216522978,
+    "max_abs_error": {
+      "perf_x": 4.440892098500626e-16,
+      "f": 0.0,
+      "l": 1.1102230246251565e-16,
+      "direct_exclusion": 1.6653345369377348e-16
+    }
+  },
+  "numpy": "2.4.6",
+  "pandas": "3.0.6",
+  "scipy": "1.17.1",
+  "files": {
+    "../20261214_lambda/candidate_inputs.csv.gz": "0d6a589f24ae72720b05d0900496e4caf8ea83670d74fbb438ab1eda4d9b50b8",
+    "../../../manuscript_figures/section_4_5/roster_pressure_comparison/cache/all.pkl": "896037cb40bc1dd1c6743806a86484b092e9c1d8de206e767429876c3689f838",
+    "../20261214_synthetic_recovery/run.py": "7a2ed71e8feddd0430b0601b2316ddb9c6f1cba8ef4cdc03b111a6d5766cab10",
+    "../20261214_synthetic_recovery/replications.csv": "ca98313b46b8221b2da55b3fc9a2325102e475080ac4ec8832f1d90db9e6dc6d",
+    "../20261214_lambda/settings.json": "075ef17f1446225a3dc9d42ffbb6cd1ae7e2b244591204e36748472772adc496",
+    "design.md": "380409d5ee8810123b11bd732670d7bca4755d3b587363518229a932479233d6",
+    "run.py": "b329c8a085fecc80e50adf984d6eef87b91c8caced69ea5d420b4bdc5220ba9e"
+  }
+}

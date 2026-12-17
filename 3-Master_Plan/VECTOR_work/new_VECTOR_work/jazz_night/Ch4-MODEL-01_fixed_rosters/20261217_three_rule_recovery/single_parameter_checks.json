@@ -1,0 +1,8 @@
+{
+  "inputs": {
+    "run.py": "b329c8a085fecc80e50adf984d6eef87b91c8caced69ea5d420b4bdc5220ba9e",
+    "settings.json": "a5581202556af5334f50711803695cf36f52d5f13208257570ceaca0cdbdd24c",
+    "replays.csv": "39e12ec59eb6c446bed7302cb878d76399c3f812e0891e446d1d5d1d2c7cb299",
+    "isolate.py": "1d546210d815a3afbc3cc73c5cc0062d1742640b54f2499d2d2882b4dc0e4ad0"
+  }
+}

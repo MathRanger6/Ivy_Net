@@ -1,0 +1,33 @@
+{
+  "train_n": 7423,
+  "train_selected": 235,
+  "train_rate": 0.031658359153980874,
+  "theta_train": 1.4797078851622525,
+  "gamma": 2.0,
+  "pressure_sd_train": {
+    "pressure": 0.04800441780557719,
+    "loo_pressure": 0.050439496722031664
+  },
+  "prior_draftees_excluded": 0,
+  "min_selection_lag": 0,
+  "max_selection_lag": 4,
+  "mc_batches": 20,
+  "draws_per_batch": 500,
+  "marginal_seed": "314159 + season",
+  "bootstrap_school_reps": 6000,
+  "bootstrap_seed": 12386,
+  "files": {
+    "3-Master_Plan/VECTOR_work/new_VECTOR_work/jazz_night/Ch4-MODEL-01_fixed_rosters/20261214_lambda/candidate_inputs.csv.gz": "0d6a589f24ae72720b05d0900496e4caf8ea83670d74fbb438ab1eda4d9b50b8",
+    "datasets/mbb/draft_extension_2022_2025/athlete_id_draft_lookup_proposed_through_2025.csv": "88476c2a822a59490f33fe73b962c16e6c15f858c6f9d33e95d39af1de89a7c4",
+    "3-Master_Plan/VECTOR_work/new_VECTOR_work/manuscript_figures/section_4_5/roster_pressure_comparison/cache/all.pkl": "896037cb40bc1dd1c6743806a86484b092e9c1d8de206e767429876c3689f838",
+    "3-Master_Plan/VECTOR_work/new_VECTOR_work/jazz_night/Ch4-MODEL-01_fixed_rosters/20261214_synthetic_recovery/run.py": "7a2ed71e8feddd0430b0601b2316ddb9c6f1cba8ef4cdc03b111a6d5766cab10",
+    "3-Master_Plan/VECTOR_work/new_VECTOR_work/manuscript_figures/section_4_5/roster_pressure_comparison/roster_pressure_analysis.py": "22a830a0f922ac15e0558e54d6f4c61c6321f9786d0bcd4cf60eb437c00f5d39",
+    "3-Master_Plan/VECTOR_work/new_VECTOR_work/jazz_night/Ch4-MODEL-01_fixed_rosters/20261217_observed_loo/design.md": "efb67608f705b80ab9352210c5588ba8ecf8117a3fc24eb725da3e70176f2944",
+    "3-Master_Plan/VECTOR_work/new_VECTOR_work/jazz_night/Ch4-MODEL-01_fixed_rosters/20261217_observed_loo/run.py": "bd76f03df232b1dd1f4a6f57033ce6fbc16012456212b2eb9782053385881773",
+    "3-Master_Plan/VECTOR_work/new_VECTOR_work/jazz_night/Ch4-MODEL-01_fixed_rosters/20261214_observed_holdout/run.py": "e41a4d69ea63b36dac9be3eca6f972533268307c96cf6d1397736cd24ed12d97",
+    "3-Master_Plan/VECTOR_work/new_VECTOR_work/jazz_night/Ch4-MODEL-01_fixed_rosters/20261214_observed_holdout/settings.json": "4b4547b859897686c27de0bce9e08fadc0a7b3f5584fc90277fe5f6d015a7726",
+    "3-Master_Plan/VECTOR_work/new_VECTOR_work/jazz_night/Ch4-MODEL-01_fixed_rosters/20261214_observed_holdout/heldout_predictions.csv.gz": "ef4cbdf073ca218c62ad3181ee05c860ab9b626205936a44a87bd6c12a6606f0",
+    "3-Master_Plan/VECTOR_work/new_VECTOR_work/jazz_night/Ch4-MODEL-01_fixed_rosters/20261214_observed_holdout/fits.csv": "30c2ff32cfd0dc1cf515d05eb48505e071980c356d79e0ca033ac52176e7c58b",
+    "3-Master_Plan/VECTOR_work/new_VECTOR_work/jazz_night/Ch4-MODEL-01_fixed_rosters/20261214_observed_holdout/cohort_scores.csv": "2bbf78ad44303724a4994c1aab262757dfc16fd46eb06076b64f054b8dca0e93"
+  }
+}

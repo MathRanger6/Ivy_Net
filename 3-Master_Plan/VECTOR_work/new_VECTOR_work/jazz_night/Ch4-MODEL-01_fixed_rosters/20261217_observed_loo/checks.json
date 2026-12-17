@@ -1,0 +1,23 @@
+{
+  "heldout_keys_and_outcomes_match": true,
+  "heldout_n": 9233,
+  "original_forecast_capacities_match": true,
+  "max_abs_difference_from_dec14": {
+    "perf": 0.0,
+    "pressure": 0.0,
+    "p_own": 0.0,
+    "p_full": 0.0,
+    "p_full_signed": 0.0
+  },
+  "disjoint_training_and_test_ids": true,
+  "roster_rows": 54582,
+  "unique_team_seasons": 4534,
+  "direct_check_players": 22795,
+  "max_abs_direct_pressure_error": {
+    "pressure": 1.1102230246251565e-16,
+    "loo_pressure": 1.6653345369377348e-16
+  },
+  "min_roster_n": 8,
+  "max_monotone_full_penalty": 16.0,
+  "integration_loglik_check": "32 vs 64 nodes within 1e-7 per cohort at fitted coefficients"
+}

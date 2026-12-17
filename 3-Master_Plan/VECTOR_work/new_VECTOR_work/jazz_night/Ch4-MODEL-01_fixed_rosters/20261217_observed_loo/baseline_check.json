@@ -1,0 +1,29 @@
+{
+  "purpose": "Descriptive follow-up on the fixed forecasts. No coefficient changes or new validation sample.",
+  "n": 4961,
+  "drafted": 150,
+  "training_rate": 0.031658359153980874,
+  "training_rate_brier": 0.029323657117304853,
+  "own_brier": 0.028328530623320882,
+  "gain_over_constant": 0.000995126493983977,
+  "school_bootstrap_95": [
+    -0.0008553034762159122,
+    0.0030015217210917875
+  ],
+  "gain_by_season": {
+    "2018": -0.0010381650857350486,
+    "2019": 0.001921802004792545,
+    "2020": 0.0020413173015991016
+  },
+  "schools": 354,
+  "seed": 12386,
+  "draws": 6000,
+  "own_score_training_p80": 0.9609755297505143,
+  "above_cutoff": {
+    "n": 932,
+    "drafted": 107,
+    "observed": 0.1148068669527897,
+    "mean_forecast": 0.11607248946241398,
+    "sum_forecast": 108.17956017896984
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "season": 2020,
+  "roster_size": 12,
+  "reference_n": 189,
+  "selection_rule": "Median standardized performance among players on 12-player teams in [1,2) SD in 2018\u20132020",
+  "perf": 1.3366455017484309,
+  "competitive_relevance": 0.42895285189156807,
+  "pressure": 0.1381769792533086,
+  "loo_pressure": 0.11174280901346685,
+  "p_own": 0.06814449675772949,
+  "p_full": 0.06814449675772949,
+  "p_loo": 0.06814449675772949
+}

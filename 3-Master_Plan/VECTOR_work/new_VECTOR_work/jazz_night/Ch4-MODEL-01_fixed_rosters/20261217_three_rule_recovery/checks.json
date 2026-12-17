@@ -1,0 +1,14 @@
+{
+  "cutoff": 2.9366192495690484,
+  "calibration_above": 199,
+  "null_calibration_n": 3999,
+  "first_200_full_only": {
+    "full": 110,
+    "none": 9
+  },
+  "max_error_in_original_positive_LR": 1.546140993013978e-11,
+  "max_shared_penalty": 2.8538080763313154,
+  "two_pressure_ties_after_detection": 0,
+  "reps_per_rule": 2000,
+  "mc_notes": "Wilson intervals for rates and normal Monte Carlo intervals for means, conditional on fixed inputs and calibration cutoff."
+}

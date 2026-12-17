@@ -1,12 +1,20 @@
 # Chapter 4 exploration 01 — When does roster pressure change who advances?
 
+**17 December 2026 · Start here.** [Now, let’s back way up](#now-lets-back-way-up) · [Print the Word copy](../re_entry/Ch4_Now_Lets_Back_Way_Up.docx) · [Running explanation](../re_entry/Ch4_Now_Lets_Back_Way_Up.md) · [Two Army predictions](#two-predictions-for-army-captains) · [Dated plan](20261217_Ch4_Army_Predictions_MOD-13.md)
+
+**17 December 2026 · Recorded outcomes.** [Does leaving the player out improve draft predictions?](#does-leaving-the-player-out-improve-draft-predictions) · [Figure](../VECTOR_work/new_VECTOR_work/jazz_night/Ch4-MODEL-01_fixed_rosters/20261217_observed_loo/observed_loo_comparison.png) · [Paired results](../VECTOR_work/new_VECTOR_work/jazz_night/Ch4-MODEL-01_fixed_rosters/20261217_observed_loo/paired_scores.csv)
+
+**17 December 2026 · Simulated outcomes.** [Can the winners reveal which pressure rule we used?](#can-the-winners-reveal-which-pressure-rule-we-used) · [Three-rule comparison](../VECTOR_work/new_VECTOR_work/jazz_night/Ch4-MODEL-01_fixed_rosters/20261217_three_rule_recovery/three_rule_recovery.png) · [Temperature check](../VECTOR_work/new_VECTOR_work/jazz_night/Ch4-MODEL-01_fixed_rosters/20261217_three_rule_recovery/temperature_diagnostic.png)
+
+**17 December 2026** · [Who counts toward roster pressure?](#who-counts-toward-roster-pressure) · [Two-page brief for Alex](../../5-Manuscript/04_Model/notes/20261217_Ch4_Roster_Pressure_for_Alex.pdf)
+
 **Start here for the five-run rollup.** [What we learned, what belongs in Chapter 4, and what to test next](#five-experiments-on-scarcity-of-distinction).
 
 [Planned Army replication on Vantage](#planned-army-replication-on-vantage).
 
 [How to interpret the 2.7% draft rate before prediction](#what-basketball-can-tell-us-before-the-prediction-test).
 
-**14 December 2026. Latest result:** [First held-out test on recorded NBA draft outcomes](#first-held-out-test-on-recorded-nba-draft-outcomes). **Earlier recovery test:** [Synthetic recovery before fitting basketball outcomes](#synthetic-recovery-before-fitting-basketball-outcomes). **Earlier temperature comparison:** [Selection temperature on fixed rosters](../VECTOR_work/new_VECTOR_work/jazz_night/Ch4-MODEL-01_fixed_rosters/20261214_temperature/selection_temperature_EW8.png). **Earlier capacity comparison:** [Capacity, replacements and where losses fall](#14-december-2026--completed-capacity-comparison). **Earlier sharpness sweep:** [Contender sharpness, pressure and selection](../VECTOR_work/new_VECTOR_work/jazz_night/Ch4-MODEL-01_fixed_rosters/20261214_gamma/pressure_selection_gamma_EW8.png). **Earlier threshold sweep:** [Pressure and selection under three contender thresholds](../VECTOR_work/new_VECTOR_work/jazz_night/Ch4-MODEL-01_fixed_rosters/20261214_theta/pressure_selection_theta_EW8.png). **Earlier fixed-roster λ comparison:** [Read the results and figure](#14-december-2026--completed-fixed-roster-λ-comparison).
+**14 December 2026. Recorded outcomes.** [First held-out test on recorded NBA draft outcomes](#first-held-out-test-on-recorded-nba-draft-outcomes). **Earlier recovery test:** [Synthetic recovery before fitting basketball outcomes](#synthetic-recovery-before-fitting-basketball-outcomes). **Earlier temperature comparison:** [Selection temperature on fixed rosters](../VECTOR_work/new_VECTOR_work/jazz_night/Ch4-MODEL-01_fixed_rosters/20261214_temperature/selection_temperature_EW8.png). **Earlier capacity comparison:** [Capacity, replacements and where losses fall](#14-december-2026--completed-capacity-comparison). **Earlier sharpness sweep:** [Contender sharpness, pressure and selection](../VECTOR_work/new_VECTOR_work/jazz_night/Ch4-MODEL-01_fixed_rosters/20261214_gamma/pressure_selection_gamma_EW8.png). **Earlier threshold sweep:** [Pressure and selection under three contender thresholds](../VECTOR_work/new_VECTOR_work/jazz_night/Ch4-MODEL-01_fixed_rosters/20261214_theta/pressure_selection_theta_EW8.png). **Earlier fixed-roster λ comparison:** [Read the results and figure](#14-december-2026--completed-fixed-roster-λ-comparison).
 
 Charles and Alex want to follow the model all the way from a candidate’s performance to one of the available places. Two equally strong players can occupy quite different rosters. How much does that difference matter when the same people compete for the same places? We began by tracing what last week’s basketball work could already tell us. The most important discovery in the older model files was that we have already varied the penalty, simulated selection on real teams, and even compared the names of winners. Each answered a different part of the question.
 
@@ -352,6 +360,8 @@ We followed the same 22,795 basketball players on their actual rosters. We looke
 
 ## Planned Army replication on Vantage
 
+**17 December update.** The plan now separates [recognition and advancement](#two-predictions-for-army-captains). The original sequence below records where we started. [Version 1 of the two proposed tests](20261217_Ch4_Army_Predictions_MOD-13.md)
+
 **14 December 2026 · MOD-13 · Planned.** Among active-component captains with comparable evaluation histories, does knowing the strength of the other captains in their senior-rating environment improve prediction of who later pins on major on active duty? Basketball gave us a plausible comparison group in the players who shared a team. In the Army, the senior rater assesses officers by grade, and those assessments become part of the record considered for promotion. This makes the Army a particularly informative setting for studying scarcity of distinction. It also raises a question of timing. Some of the competition we hope to measure may already have shaped the evaluations in the officer’s record.
 
 1. **Check who actually shared a senior-rating environment.** On Vantage, reconstruct one ordinary captain pool, an oversized pool and a change-of-command case from the underlying evaluation and snapshot records. Check the identities of the rated officers, their grade at the focal evaluation’s closing date, the rating periods and the senior rater’s assignments. The Brown–Davis example explains why. A brigade’s company commanders can remain peers when Brown hands command to Davis. Looking backward using Davis’s identifier alone can also bring in captains from his previous division staff assignment. Confirm which officers the code includes and why. Use unit and assignment histories to diagnose a possible mismatch; the OER identifies the senior rater. Record any ambiguous cases and how often the issue affects pool membership. The return point is a documented pool rule we can defend and reproduce. [Existing Army questions for CODA](../../5-Manuscript/03_Data_and_Empirics/notes/20261204_Ch3_CODA_Army_Open_Questions_Checklist.md)
@@ -361,3 +371,356 @@ We followed the same 22,795 basketball players on their actual rosters. We looke
 **How to interpret the eventual result.** The prediction test asks what peer information adds once we already know a captain’s evaluation record. If the officer’s peers influenced which top boxes the officer received, some of their influence is already in that baseline. A tie in predictive accuracy would therefore leave open an important question about how the record itself was formed.
 
 **Scope.** The replication is planned. Charles and Alex can decide whether the eventual result belongs in the dissertation or the future paper. [Chapter 4 checklist, MOD-13](../../5-Manuscript/04_Model/notes/Chapter_4_Open_Work_Checklist.md)
+
+## Who counts toward roster pressure?
+
+**Follow-up.** [The simulated three-rule test is now complete](#can-the-winners-reveal-which-pressure-rule-we-used). The discussion below records the question as we posed it before seeing the results.
+
+**17 December 2026 · Decision for discussion with Alex.** [Two-page brief (PDF)](../../5-Manuscript/04_Model/notes/20261217_Ch4_Roster_Pressure_for_Alex.pdf) · [Editable brief (Word)](../../5-Manuscript/04_Model/notes/20261217_Ch4_Roster_Pressure_for_Alex.docx)
+
+**Where we stopped.** Keep shared roster pressure as the working Chapter 4 benchmark, with a safeguard against a decrease in one’s own score as performance improves. Compare it with pressure from the other members alone. Charles and Alex still need to decide whether the institution should determine who counts, and whether to run this comparison for the dissertation or the paper. We checked the algebra, the five-player example and the existing basketball test records. We have yet to fit the alternative rule.
+
+### How this question arose
+
+Alex’s comments on leave-one-out and the possibility of a falling score (AG-32 and AG-34) prompted a question in §4.5.2. Suppose the only standout on a team improves. **Should that player face more pressure as a result of getting better?**
+
+- With **shared pressure**, a positive penalty rises for everyone on the team, including the standout. This makes sense if the model represents how selectors treat a group as a whole.
+- With **leave-one-out (LOO) pressure**, only the standout’s teammates face a larger penalty. This makes sense if the relevant constraint is how many other people a candidate must outshine.
+- Charles suggested that the answer could vary by domain. An Army senior rater considering several captains together and a basketball scout looking for a player who stood out among teammates illustrate two plausible processes. Neither example establishes how selectors actually decide. Both rules still use the same overall selection pool and capacity.
+
+**Charles’s second question was whether fitting λ could absorb the difference.** Yes, exactly for a particular comparison. In our central comparison of equally strong people on equally sized teams, the pressure rules can disagree about *who feels the penalty* and still predict the very same difference between two scores.
+
+### What we checked in the Chapter 4 example
+
+Take the players in §4.4.3. Both have standardized performance 1.5. The other four performances are 0, 0, 0, 0 on Team 1 and 1.5, 1.5, −1.5, −1.5 on Team 2. Each team averages 0.30. At θ = 1 and γ = 2, Team 2 has two additional players above the contender threshold.
+
+| Pressure rule | λ | Team 1 focal score | Team 2 focal score | Difference |
+|---|---:|---:|---:|---:|
+| Shared | 1.00 | 1.2584 | 1.0587 | 0.1997 |
+| LOO | 1.00 | 1.3808 | 1.1311 | 0.2497 |
+| LOO with λ adjusted | 0.80 | 1.4046 | 1.2049 | 0.1997 |
+
+With λ unchanged, the LOO gap is 25% larger. Reducing λ to 0.80 reproduces the original gap exactly. **Now compare two players within Team 2.** The gap between a player at 1.5 and one at −1.5 is 3.0000 with shared pressure. It is 3.1449 under LOO with λ = 0.80. The same adjustment that worked perfectly across the two matched players fails for these teammates. That gives us a reason to look beyond the matched comparison.
+
+### Why the result holds
+
+Let $v_i$ be player $i$’s logistic contender weight, $n>1$ the roster size and $L_i$ the mean **contender weight** of the other players. This is the alternative in Appendix 4A.5, Eq. (4A.8). The peer mean in Eq. (4.11) averages performance before any such transformation. The two quantities answer different questions.
+
+$$
+C_j=\frac{n-1}{n}L_i+\frac{v_i}{n},\qquad S_i=A_i-\lambda C_j.
+$$
+
+For two people with identical performance, a common threshold and sharpness, and the same roster size, their own terms cancel in the score difference. Choosing $\lambda_{\mathrm{LOO}}=((n-1)/n)\lambda_{\mathrm{full}}$ therefore matches that difference. A single multiplier generally cannot align the entire population when performance or group size differs. The choice of who receives a place still depends on how SELECT compares the full field.
+
+**The safeguard in §4.5.2.** Hold everyone else’s performance, group membership and the parameters fixed. Under LOO, a 0.10 improvement adds 0.10 to one’s own score. Under shared pressure the smallest own-score slope is $1-\lambda\gamma/(4n)$ at the threshold. On the original pressure scale, $\lambda\gamma\leq 4n_{\min}$ guarantees a nondecreasing score across all eligible rosters. A strict inequality gives a positive slope everywhere. At equality the smallest group has a zero slope at the threshold. Above the bound, a score can fall locally even as the player gains ground on every teammate. Losing a place would also depend on competitors elsewhere. If a fitting routine standardizes pressure, convert its coefficient back to the original scale before applying the bound.
+
+### What the basketball files tell us so far
+
+- The [first prediction test](#first-held-out-test-on-recorded-nba-draft-outcomes) estimated a shared penalty of zero. The 4,961 players in the 2018–2020 test cohorts had 150 recorded selections. Comparing the saved probabilities for performance alone and performance plus shared pressure gave a largest absolute difference of zero and identical mean squared prediction errors of 0.02833. The earlier signed teammate comparison used mean performance. That first test left the LOO contender-weight question open.
+- We joined [candidate inputs](../VECTOR_work/new_VECTOR_work/jazz_night/Ch4-MODEL-01_fixed_rosters/20261214_lambda/candidate_inputs.csv.gz) to [saved predictions](../VECTOR_work/new_VECTOR_work/jazz_night/Ch4-MODEL-01_fixed_rosters/20261214_observed_holdout/heldout_predictions.csv.gz) by athlete, team and season. We used each candidate’s full eligible team size. Of the 4,961 test players, 4,518 (91.1%) belonged to rosters of 10–14. The median was 12 and the range was 9–19. For the entire 22,795-player sample, the smallest roster was 8.
+- Across sizes 10–14 the multiplier for matched comparisons ranges from 0.900 to 0.929. That narrow range suggests why distinguishing the rules may be hard. It tells us nothing conclusive about which one predicts better. At λ = 0 the two rules yield identical scores for every player.
+
+### Original plan for comparing the rules
+
+**Follow-up.** [Both steps are now complete](#does-leaving-the-player-out-improve-draft-predictions). The original proposal below explains why we tested the two rules.
+
+1. **Check whether we can tell the rules apart when we know the answer.** Use the same players, eligible rosters, contender definition, capacity and selection procedure. Simulate outcomes under M0 (own performance), M1 (constrained shared pressure) and M2 (LOO contender pressure). Include positive penalties under each pressure rule. Fit all three to each simulated selection list. Record how often we detect pressure when absent, how often we detect it when present and how often we identify the correct rule. A model can detect pressure yet fail to identify who contributes to it.
+2. **If informative, compare prediction on recorded outcomes.** Fix the splits, parameter ranges and evaluation criterion before refitting. Use the original 2009–2013 training cohorts, the training 90th percentile for θ and γ = 2. Estimate each model’s temperature and, where applicable, its own nonnegative λ. Compare probabilities and paired differences in mean squared probability error (Brier score) for the same 2018–2020 players, with uncertainty accounting for shared team-seasons. Keep 2021 separate. Label the comparison exploratory because we have already seen results on these cohorts.
+3. **Interpret a tie carefully.** If the recovery test struggles, comparable prediction errors may reflect limited information about the mechanism. Preserve both interpretations for Alex. Do not infer selectors’ motives from a predictive difference alone.
+
+**Future paper, beyond dissertation scope.** Let the focal player’s contribution vary continuously by domain. A normalized version is $C_i(w)=(\sum_{h\in j,\,h\ne i}v_h+w v_i)/(n-1+w)$, with $0\leq w\leq1$. At zero this gives LOO and at one it gives shared pressure. Before estimating an intermediate weight, test whether it can be recovered separately from λ. At λ = 0 the score carries no information about $w$. For the Army, first complete the [senior-rater pool checks](#planned-army-replication-on-vantage).
+
+## Can the winners reveal which pressure rule we used?
+
+**17 December 2026 · Completed synthetic recovery on the actual basketball rosters.** This completes step 1 of the [comparison proposed for Alex](#who-counts-toward-roster-pressure). [Step 2, fitting leave-one-out contender pressure to recorded selections, is complete](#does-leaving-the-player-out-improve-draft-predictions).
+
+**Bottom line.** Pressure can change who gets a scarce place and still leave us with very little evidence about who counted toward that pressure. We detected a penalty in **53.4%** of drafts generated under full-group pressure and **59.45%** under leave-one-out (LOO) pressure. Once we detected it, we chose the right pressure rule only **58.1%** and **55.9%** of the time, respectively. The surprise for our discussion with Alex was how much harder the two rules became to distinguish once we allowed the selection temperature to vary in the fit.
+
+### How the question changed
+
+The [first recovery experiment](#synthetic-recovery-before-fitting-basketball-outcomes) told the fitter who counted toward roster pressure. It asked whether a known kind of pressure could be detected at all. Alex’s question about LOO and Charles’s question about λ led to a harder test. **If we do not tell the fitter who counts, can it work that out from the list of people who advanced?**
+
+Imagine receiving the names of 615 selected players. You can see how each candidate performed and who played on his team. You have no draft order, no information about the random draws and no answer key. Could you reconstruct which of the following instructions we used to produce that list?
+
+1. **No pressure.** SCORE uses the player’s own performance.
+2. **Full group.** SCORE subtracts a penalty based on everyone on his eligible roster, including him. Every teammate on that roster faces the same penalty.
+3. **Leave-one-out.** SCORE subtracts a penalty based on the other eligible players on his team. When the standout improves, his teammates face more pressure while his own penalty stays fixed.
+
+For both pressure rules, we first converted **each player’s** standardized scoring rate into a contender weight. The weight increases smoothly from near zero to near one as the player crosses the performance threshold. We then averaged the included weights. The earlier teammate benchmark averaged scoring rates directly. That difference matters when comparing this result with the earlier test on recorded outcomes.
+
+### What happened in 6,000 attempts
+
+![Synthetic recovery of three rules on basketball rosters, with counts for every decision](../VECTOR_work/new_VECTOR_work/jazz_night/Ch4-MODEL-01_fixed_rosters/20261217_three_rule_recovery/three_rule_recovery.png)
+
+**Read the middle row first.** We used the full group to generate every one of those 2,000 drafts. In 932, we missed pressure altogether. In the remaining 1,068 we detected pressure, then favored the full group 621 times and LOO 447 times. The 621 correct answers are **58.1% of the detections** and **31.05% of all attempts**. Both numbers describe the same result. They answer different questions.
+
+**Now read the bottom row.** With LOO in force we missed pressure in 811 drafts. We detected it in 1,189, then favored LOO in 665 and the full group in 524. The 665 correct answers are **55.9% of detections** and **33.25% of all attempts**. The higher detection rate under LOO here does not tell us which rule describes real draft decisions. The same λ also allows the two pressure measures to produce different changes in scores.
+
+**The top row checks false alarms.** We flagged pressure in 101 of 2,000 drafts where only own performance entered SCORE. The false alarm rate of 5.05% was close to the 5% target. The high share of correct calls when pressure was absent reflects a deliberately conservative detection rule. When the test finds no signal in a given draft, pressure may still have affected the selections.
+
+| Rule used to generate the draft | Detected either pressure rule | Favored the right rule among detections | Detected and identified the right pressure rule in all attempts |
+|---|---:|---:|---:|
+| Full group | 53.4% (51.2–55.6%) | 58.1% (55.2–61.1%) | 31.05% (29.1–33.1%) |
+| LOO | 59.45% (57.3–61.6%) | 55.9% (53.1–58.7%) | 33.25% (31.2–35.3%) |
+
+The parentheses are 95% Wilson intervals for repeated simulation at this fixed cutoff. The false alarm interval was 4.2–6.1%. The intervals describe simulation precision for these inputs and settings. They cannot tell us the real prevalence of either rule in basketball.
+
+### Why this matters for scarcity of distinction
+
+Hold the players and the random draws fixed. Switching from own performance to either kind of pressure changed the recipients of **about 16 of the 615 places** on average. Switching directly between full-group and LOO pressure changed **9.19 places** on average. The middle 80% of those switches ranged from 7 to 12. Replacing one selected player with another counts once. About 606 names were common to the two lists. For a player on the margin the choice of rule can be decisive. For an investigator handed only one list, almost everyone on it could have appeared under either rule.
+
+The first simulated LOO draft illustrates the problem. Changing to the full-group rule with the same draws would have replaced nine winners. Fitting the models to the LOO winners nonetheless favored the full group. Across all detections, the better-fitting rule assigned the list less than twice the likelihood of its rival in 84.1% of full-group cases and 83.3% of LOO cases. Choosing the higher likelihood is a way to keep score in this exercise. It does not establish a statistically decisive difference between the two pressure rules.
+
+### Was λ absorbing the difference?
+
+**We did a follow-up check after seeing the main result.** For this check only, we gave the fitter a hint that pressure was present. We required a choice between the two pressure rules on **every** pressure-generated list, including those missed by the first test. We then changed which parameter values the fitter had to learn. The two generating rules count equally, and each tied fit gets half credit.
+
+![Accuracy when the fitter knows pressure is present and estimates either parameter, both or neither](../VECTOR_work/new_VECTOR_work/jazz_night/Ch4-MODEL-01_fixed_rosters/20261217_three_rule_recovery/temperature_diagnostic.png)
+
+| What the fitter had to estimate | Correct choice, both pressure rules weighted equally | 95% simulation interval |
+|---|---:|---:|
+| Neither parameter, both values supplied | 67.7% | 66.6–68.7% |
+| Penalty strength λ alone | 67.7% | 66.6–68.7% |
+| Selection temperature alone | 57.0% | 56.2–57.8% |
+| Both parameters | 56.1% | 55.3–56.8% |
+
+**Charles’s λ intuition holds for the matched pair.** Changing λ can exactly reproduce the score gap for two equally strong players on equally sized teams. In the entire basketball field, allowing λ alone to adjust changed identification accuracy by only +0.025 percentage points (paired 95% interval −0.30 to +0.35). Letting temperature adjust as well lowered it by **11.63 percentage points** (paired 95% interval 10.35 to 12.91 points lower). The simulations always used the same temperature, 0.70. Only what we told the fitter changed.
+
+**Why temperature matters.** SCORE determines the size of the gap between players. SELECT uses temperature to control how reliably that gap turns into a place. Suppose two teammates differ in performance. Shared pressure subtracts the same amount from both. Under LOO the weaker player counts the stronger player among his competitors, while the stronger player counts the weaker one. The gap between them widens. A higher temperature makes a wider gap less decisive. This gives the competing model a way to mimic part of the selection pattern.
+
+That explanation fits the direction of the estimates. When full-group pressure generated the drafts at 0.70, the competing LOO fit had a median temperature of **0.717**. When LOO generated them at 0.70, the competing full-group fit had a median temperature of **0.682**. Each correct specification returned a median near 0.700. These shifts help explain the overlap. Neither rule can generally reproduce every other player’s score or selection probability.
+
+**A second simulated draft confirmed how close the predictions were.** Each fit also predicted a fresh, independent set of 615 winners from the same population. The correct pressure rule beat the competing pressure rule about 55% of the time with ties split. Its mean advantage in log probability of the whole set was 0.054 under full-group pressure and 0.047 under LOO. Both alternatives improved on own performance on average when pressure was present. With no pressure, adding either penalty made fresh predictions slightly worse on average.
+
+### What we take forward
+
+- **Chapter 4.** Keep constrained full-group pressure as our working benchmark. Use the recovery test to explain why identifying a pressure effect and identifying its source require different evidence. A small predictive difference is weak grounds for choosing an institutional mechanism. Temperature should stay free in the primary fit unless independent evidence justifies fixing it.
+- **Follow-up on recorded outcomes.** The simulation above used generated winners exclusively. We subsequently [compared all three fits on the same held-out players](#does-leaving-the-player-out-improve-draft-predictions). Reusing those cohorts makes the comparison exploratory.
+- **Future paper.** Before estimating a continuous weight for one’s own contribution, establish that we can recover it separately from λ and temperature. For Army promotion, validate the rating groups and repeat the known-answer test using Army inputs. Basketball does not settle the institutional choice for other domains.
+
+### Design and verification
+
+- **Inputs.** We kept 22,795 final eligible players from 2009–2021. Roster construction used 54,582 player–team–season records across 4,534 team-seasons, of which 4,508 were represented by at least one final-season candidate. We checked every LOO value by averaging the other players directly. The largest discrepancy was below $2\times10^{-16}$. The two pressure measures correlated 0.929. Recorded draft outcomes played no role in generating, fitting or judging any winner list.
+- **Simulation.** Set the threshold at the original population’s 90th percentile (1.4380 standardized units), sharpness γ = 2 and temperature 0.70. Use λ = 0 or 1. SELECT draws exactly 615 distinct people without replacement using the original exponential race. There are 2,000 independent repetitions within each rule, paired across rules. The second draw is independent of the fit. This is one pooled selection design with 2.7% capacity, separate from forecasting annual cohorts.
+- **Estimation.** Use the previous unordered winner-set likelihood with temperature estimated in each model. Fit each penalty on the nonnegative scale. All full-group fits satisfied the §4.5.2 safeguard. The largest fitted full-group λ across calibration and evaluation was 2.854, well below the limit of 16 for a minimum roster size of eight and γ = 2. We checked the original likelihood against exact enumeration and checked the numerical integration at higher resolution.
+- **Decision.** Compare twice the best log likelihood improvement over own performance with a cutoff of 2.93662. The cutoff was the 3,800th ordered result from 3,999 separate no-pressure simulations at this design’s temperature. Calibrating the best of two alternatives accounts for looking in both places. Above the cutoff, report whichever rule fits better. There were no ties after detection. The secondary parameter check used paired simulation intervals based on 2,000 pairs. The pressure rules within each pair share the same random draws.
+- **Reproduction.** Under the earlier single-rule test, the first 200 draws reproduced 9 false alarms and 110 detections exactly. Across all 2,000 full-group drafts, the earlier test detected 1,078 (53.9%). Searching both rules with the new cutoff detected 1,068 (53.4%). The original 55% result and the new result are consistent. The first 200 draws overlap by design.
+
+[Analysis plan](../VECTOR_work/new_VECTOR_work/jazz_night/Ch4-MODEL-01_fixed_rosters/20261217_three_rule_recovery/design.md) · [Inputs, seeds and settings](../VECTOR_work/new_VECTOR_work/jazz_night/Ch4-MODEL-01_fixed_rosters/20261217_three_rule_recovery/settings.json) · [Verification](../VECTOR_work/new_VECTOR_work/jazz_night/Ch4-MODEL-01_fixed_rosters/20261217_three_rule_recovery/checks.json) · [Simulate and fit](../VECTOR_work/new_VECTOR_work/jazz_night/Ch4-MODEL-01_fixed_rosters/20261217_three_rule_recovery/run.py) · [Summarize](../VECTOR_work/new_VECTOR_work/jazz_night/Ch4-MODEL-01_fixed_rosters/20261217_three_rule_recovery/summarize.py) · [Isolate the two parameters](../VECTOR_work/new_VECTOR_work/jazz_night/Ch4-MODEL-01_fixed_rosters/20261217_three_rule_recovery/isolate.py) · [Paired comparisons](../VECTOR_work/new_VECTOR_work/jazz_night/Ch4-MODEL-01_fixed_rosters/20261217_three_rule_recovery/paired.py) · [Figure code](../VECTOR_work/new_VECTOR_work/jazz_night/Ch4-MODEL-01_fixed_rosters/20261217_three_rule_recovery/plot.py)
+
+[All fits](../VECTOR_work/new_VECTOR_work/jazz_night/Ch4-MODEL-01_fixed_rosters/20261217_three_rule_recovery/replays.csv) · [Null calibration](../VECTOR_work/new_VECTOR_work/jazz_night/Ch4-MODEL-01_fixed_rosters/20261217_three_rule_recovery/calibration.csv) · [Individual decisions](../VECTOR_work/new_VECTOR_work/jazz_night/Ch4-MODEL-01_fixed_rosters/20261217_three_rule_recovery/decisions.csv) · [Decision counts](../VECTOR_work/new_VECTOR_work/jazz_night/Ch4-MODEL-01_fixed_rosters/20261217_three_rule_recovery/confusion_counts.csv) · [Rates and intervals](../VECTOR_work/new_VECTOR_work/jazz_night/Ch4-MODEL-01_fixed_rosters/20261217_three_rule_recovery/recovery_rates.csv) · [Fit and replacement summaries](../VECTOR_work/new_VECTOR_work/jazz_night/Ch4-MODEL-01_fixed_rosters/20261217_three_rule_recovery/diagnostics.csv) · [Head-to-head predictions](../VECTOR_work/new_VECTOR_work/jazz_night/Ch4-MODEL-01_fixed_rosters/20261217_three_rule_recovery/head_to_head.csv) · [Parameter check](../VECTOR_work/new_VECTOR_work/jazz_night/Ch4-MODEL-01_fixed_rosters/20261217_three_rule_recovery/single_parameter_summary.csv) · [Paired differences](../VECTOR_work/new_VECTOR_work/jazz_night/Ch4-MODEL-01_fixed_rosters/20261217_three_rule_recovery/paired_changes.csv)
+
+## Does leaving the player out improve draft predictions?
+
+**17 December 2026 · Recorded draft outcomes · Step 2 complete.** Removing each player from his own measure of roster pressure changed the value for **all 4,961** held-out players. It changed the predicted draft probability for **none of them**. Both versions estimated a penalty of zero from the earlier seasons. Own performance alone therefore gave exactly the same forecast for each player.
+
+**Why we went back.** The first test counted the player among the contenders on his own team. Could that choice have hidden the cost of playing alongside other strong scorers? We had tried a simple average of teammates’ scoring rates. Here we changed only who contributes to the model’s measure of competitive relevance. That let us test the concern directly.
+
+### What changed for one real player
+
+Consider a 2020 player who scored 1.34 standard deviations above his season’s mean. He was the middle scorer among the 189 test players in the 1–2 standard deviation band on 12-player rosters. His own competitive relevance was 0.429 on the model’s zero-to-one scale. Including him gave his team an average of 0.138. Averaging just his 11 teammates lowered it to 0.112. [See the unrounded values](../VECTOR_work/new_VECTOR_work/jazz_night/Ch4-MODEL-01_fixed_rosters/20261217_observed_loo/worked_example.json).
+
+**Why did his draft forecast stay at 6.81%?** The penalty strength, $\lambda$, tells SCORE how much to subtract for a given level of pressure. With a penalty of one, leaving him out would raise his score by about 0.026. With the fitted penalty of zero, neither average costs him anything. Other players had different draft probabilities, but each received the same probability under all three fitted rules.
+
+![Training fit at different penalty strengths and held-out gains over individual scoring for the full roster and teammates alone](../VECTOR_work/new_VECTOR_work/jazz_night/Ch4-MODEL-01_fixed_rosters/20261217_observed_loo/observed_loo_comparison.png)
+
+### What we fitted and what we held fixed
+
+Each player contributed one observation from his final eligible season in the 2009–2021 college file. We used actual NBA draft selections recorded from that season’s year through four years later, using the lookup through 2025. We reproduced the earlier fit, then checked the player, team, season and outcome on every test row. No test player was in the training set.
+
+| Final observed season | Players | Recorded selections | Role |
+|---|---:|---:|---|
+| 2009–2013 | 7,423 | 235 | Fit the models. Follow-up ended by 2017. |
+| 2018–2020 | 4,961 | 150 | Compare forecasts on the original held-out players. |
+| 2021 | 4,272 | 123 | Check separately because the college file ends here. |
+
+**SCORE.** The starting value $A_i$ is season points per minute standardized within season. Every eligible member of the team in that season receives a contender weight $v_h$ that increases smoothly with performance. The midpoint $\theta$ was the 90th percentile of training performance (1.480), and sharpness $\gamma$ was 2. For a team of $n$ players, full pressure averages everyone’s weight. Leave-one-out (LOO) pressure averages the other $n-1$ weights. We calculated these averages before restricting the data to final-season observations.
+
+$$
+v_h=\frac{1}{1+\exp[-\gamma(A_h-\theta)]},\qquad
+C_j=\frac{\sum_{h\in j}v_h}{n},\qquad
+L_i=\frac{nC_j-v_i}{n-1}.
+$$
+
+**SELECT.** Temperature controls how reliably a higher score translates into selection. We estimated it separately for each model, using the probability of the set of players actually drafted in each training cohort, given how many were drafted. For later cohorts we allocated places using the training rate, rounded separately by cohort. That gave 157 forecast places across the three main test cohorts. The 150 observed selections entered the evaluation after prediction. Final-season cohorts group eventual outcomes across draft years.
+
+| Model | SCORE | Fitted penalty | Temperature | Held-out Brier score |
+|---|---|---:|---:|---:|
+| Own scoring alone | $A_i$ | — | 0.8103 | 0.02832853 |
+| Full roster | $A_i-\lambda C_j$ | 0 | 0.8103 | 0.02832853 |
+| Teammates only (LOO) | $A_i-\lambda L_i$ | 0 | 0.8103 | 0.02832853 |
+
+The Brier score averages the squared error in each player’s predicted probability. Lower is better. All three rules tied before rounding, including when we gave each rule the actual number of selections and scored the probability of the entire observed set. They also tied in 2021 (Brier score 0.02933815).
+
+### Why did both penalties stop at zero?
+
+**Read the left side of the figure first.** Zero is the smallest penalty the model allows. Moving right asks the model to reduce scores for stronger rosters. Every positive penalty we checked made the earlier selections less likely, even when we allowed temperature to adjust each time. At $\lambda=1$, the value used in the simulation, training log likelihood fell by 6.41 for the full roster and 6.30 for LOO. The full-roster safeguard in §4.5.2 allowed penalties up to 16. It had no bearing on the choice of zero.
+
+**What if the association runs the other way?** We let roster strength raise or lower a player’s score as a separate check. The peaks to the left of zero show that, at a given scoring rate, earlier draftees tended to come from stronger rosters under both definitions. Both fits assigned a bonus. That association could reflect differences in recruiting, roles or visibility. We cannot separate those explanations here.
+
+**Now read the right side.** The question is whether carrying the bonus forward helped us predict the later players. Both forecasts had slightly larger errors on average. Both intervals included zero, so the size and even the direction of any improvement remain uncertain.
+
+| Direction check | Fitted $\lambda$ | Temperature | Brier score | Gain over own scoring, 95% interval |
+|---|---:|---:|---:|---:|
+| Full roster, either sign | −7.795 | 0.925 | 0.028846 | −0.000518 (−0.001485 to +0.000347) |
+| Teammates only, either sign | −5.793 | 0.789 | 0.028904 | −0.000575 (−0.001462 to +0.000235) |
+
+Gain is the baseline error minus the alternative’s error. We resampled 354 schools 6,000 times, keeping players from the same school together across seasons and comparing the same players in each draw. These intervals condition on the fitted models. The two penalty models have zero paired differences in every resample because their forecasts coincide. That equality tells us nothing about the precision of a population estimate of the penalty.
+
+### What this means for scarcity of distinction
+
+- **What we resolved.** Including the player in his own pressure measure does not explain the earlier zero estimate in this comparison. Removing him did not reveal a predictive penalty for playing alongside strong scorers.
+- **What temperature tells us here.** In the simulations, different temperatures could partly compensate for different rules at positive pressure. Here both penalties went to zero and all three fits chose the same temperature. We can account for the tie without invoking temperature compensation.
+- **What remains open.** The simulations sometimes missed a penalty we deliberately put there. Those simulations used one pooled field and different settings, so their detection rates cannot be transferred directly to this historical test. The result leaves open whether teammates affect recognition, whether that differs across domains and where a real contender threshold might lie.
+- **Chapter 4 decision.** Keep own scoring as the predictive benchmark. Report the LOO result alongside the shared result as a sensitivity check. These are the same later players we already examined. A further comparison tuned on them would need a fresh test population for independent validation. The choice of which pressure definition best represents the institution remains a modeling decision.
+
+### Reproducing the comparison
+
+We verified both pressure measures by directly averaging eligible roster members for all 22,795 candidates. The largest discrepancy was below $2\times10^{-16}$. The two measures correlated 0.929 in the main test. The rerun reproduced the earlier probabilities exactly. We recomputed each model’s forecasts with the same random draws and checked each probability without rounding.
+
+[Design](../VECTOR_work/new_VECTOR_work/jazz_night/Ch4-MODEL-01_fixed_rosters/20261217_observed_loo/design.md) · [Settings and input hashes](../VECTOR_work/new_VECTOR_work/jazz_night/Ch4-MODEL-01_fixed_rosters/20261217_observed_loo/settings.json) · [Run the fit](../VECTOR_work/new_VECTOR_work/jazz_night/Ch4-MODEL-01_fixed_rosters/20261217_observed_loo/run.py) · [Check fixed penalties](../VECTOR_work/new_VECTOR_work/jazz_night/Ch4-MODEL-01_fixed_rosters/20261217_observed_loo/check_penalty.py) · [Verify the results](../VECTOR_work/new_VECTOR_work/jazz_night/Ch4-MODEL-01_fixed_rosters/20261217_observed_loo/verify.py) · [Draw the figure](../VECTOR_work/new_VECTOR_work/jazz_night/Ch4-MODEL-01_fixed_rosters/20261217_observed_loo/plot.py)
+
+[Coefficients](../VECTOR_work/new_VECTOR_work/jazz_night/Ch4-MODEL-01_fixed_rosters/20261217_observed_loo/fits.csv) · [Training curves](../VECTOR_work/new_VECTOR_work/jazz_night/Ch4-MODEL-01_fixed_rosters/20261217_observed_loo/training_profile.csv) · [Held-out scores](../VECTOR_work/new_VECTOR_work/jazz_night/Ch4-MODEL-01_fixed_rosters/20261217_observed_loo/heldout_scores.csv) · [Paired differences and intervals](../VECTOR_work/new_VECTOR_work/jazz_night/Ch4-MODEL-01_fixed_rosters/20261217_observed_loo/paired_scores.csv) · [Individual forecasts](../VECTOR_work/new_VECTOR_work/jazz_night/Ch4-MODEL-01_fixed_rosters/20261217_observed_loo/heldout_predictions.csv.gz) · [Season results](../VECTOR_work/new_VECTOR_work/jazz_night/Ch4-MODEL-01_fixed_rosters/20261217_observed_loo/cohort_scores.csv) · [Original bands and bins](../VECTOR_work/new_VECTOR_work/jazz_night/Ch4-MODEL-01_fixed_rosters/20261217_observed_loo/band_calibration.csv) · [Roster comparison](../VECTOR_work/new_VECTOR_work/jazz_night/Ch4-MODEL-01_fixed_rosters/20261217_observed_loo/roster_checks.csv) · [Verification results](../VECTOR_work/new_VECTOR_work/jazz_night/Ch4-MODEL-01_fixed_rosters/20261217_observed_loo/checks.json)
+
+<!-- BEGIN CH4 READING COPY -->
+## Now, let’s back way up
+
+**Chapter 4 in plain English**  
+Last updated 17 December 2026
+
+### Performance, recognition and advancement
+
+Our question started with two equally talented people in different surroundings. The basketball experiments have given us a reason to ask a second question. **When, exactly, does a person have to stand out?**
+
+### 1. What were we trying to discover?
+
+Imagine two equally talented basketball players. One plays alongside four exceptional teammates. The other plays alongside four fairly ordinary ones. Both score at about the same rate in the minutes they play. Could the first player have a harder time distinguishing himself sufficiently to advance?
+
+That is the idea behind **scarcity of distinction**. An individual’s ability to distinguish himself may depend on the opportunities he receives, what he accomplishes with those opportunities, how his accomplishments differentiate him from his peers, and whether those accomplishments are recognized. The people around him may influence every one of these processes.
+
+**In this experiment, however, we concentrate on a narrower part of the problem.** We take individual performance as given and investigate how the surrounding competitive environment influences an individual’s competitive standing and, ultimately, his chances of advancement.
+
+> **If I already know how well you performed, can I improve my prediction of whether you will advance by knowing how strong your surrounding competitors are?**
+
+Chapter 3 lets us compare people with similar measured performance in different peer environments. Chapter 4 asks how a proposed selection rule would produce those outcomes and how well it forecasts outcomes for people we left out of the fit.
+
+The records let us distinguish three events.
+
+| Stage | What happens? | What the records can show |
+|---|---|---|
+| **Performance** | What did the person do with the opportunity? | Basketball gives us minutes, points and scoring rate. Army ratings do not independently measure everything a captain accomplished. |
+| **Recognition** | How was that work judged or rewarded? | We can see a captain’s next rating. We have no equivalent assessment by a scout before the draft. |
+| **Advancement** | Did the person receive a scarce place? | We see an NBA draft pick or promotion to major in the Army’s active component. |
+
+Opportunity matters before any of these comparisons. Ten points in five minutes are a real accomplishment. We cannot tell from that appearance what the player would have done with thirty minutes. A stronger roster could change his minutes, his role, the shots he takes and the attention he receives. By the time we compare scoring rates, part of the story may already have happened.
+
+### 2. What did we build, and why?
+
+We built a model in which we could change one feature of selection at a time. First describe the group and measure who counts as a serious contender. **SCORE** then assigns a score to each individual. **SELECT** uses those scores to allocate a limited number of places. A change in score matters to advancement only if it changes who gets a place.
+
+| Quantity | The question it answers |
+|---|---|
+| Threshold $\theta$ | Around what level of performance does someone begin to count heavily as a contender? At the threshold the weight is one half. |
+| Sharpness $\gamma$ | How quickly does the weight rise as performance crosses that threshold? A larger value makes the transition more abrupt. |
+| Penalty $\lambda$ | How much does pressure subtract from the person’s own performance when we calculate a selection score? |
+| Capacity $K$ | How many people can advance in the modeled competition? |
+| Selection temperature | How reliably does a higher score translate into selection? Low temperature strongly favors the highest scores. Higher temperatures make a given score gap less decisive. |
+
+We used three rules. **M0** uses own performance alone. **M1** subtracts a penalty based on the whole team’s average contender weight, including the player. **M2** removes that player and averages only the other eligible teammates’ weights. This is leave-one-out, or LOO. Both pressure measures use the same definition of a contender. Neither is simply the teammates’ average scoring rate.
+
+For intuition, start with performance of 1.50 and pressure of 0.20. A penalty strength of one gives a score of 1.30. A penalty strength of zero leaves the score at 1.50 even on a very strong roster. Temperature now governs how heavily SELECT favors a higher score. It allows for variation in selection that our scores leave unexplained. It cannot tell us which considerations produced that variation.
+
+### 3. Can we detect something we know exists?
+
+We kept real scoring performances and real teammates because the way players cluster on actual teams affects how much we can learn. We manufactured the winners because that gave us something the actual draft cannot give us. **We knew which rule selected every list.** We could give the estimation procedure a list without revealing its rule and see whether it could recover the answer.
+
+We ran 2,000 drafts under each rule. Each draft awarded 615 places among the same 22,795 players, about 2.7%. Temperature was 0.70. The two pressure rules used a penalty of one. We used separate drafts with no penalty to set a standard for detection. This helped us avoid mistaking ordinary variation for evidence of pressure.
+
+| Draft rule | What we learned from the winners |
+|---|---|
+| No penalty | We correctly reported no detectable pressure in 1,899 of 2,000 drafts (94.95%). We raised 101 false alarms. |
+| Full-group pressure | We detected **some** pressure in 1,068 of 2,000 drafts (53.4%). We identified the full group in 621. |
+| Teammate-only pressure | We detected **some** pressure in 1,189 of 2,000 drafts (59.45%). We identified LOO in 665. |
+
+Detecting pressure and identifying who counted toward it were two different achievements. We missed pressure in more than four out of ten drafts under **each** rule that actually used it. These are detection rates for this particular experiment. They do not give the probability that a real draft contains a hidden penalty.
+
+Why was the signal so subtle? With players and random draws held fixed, adding either penalty changed who received about 16 of 615 places on average. Switching directly between the pressure rules changed about nine. Picture the player who lost the last place and the one who took it. Their outcomes changed completely. An investigator handed one list sees hundreds of names that would also have appeared under the other rule.
+
+[See the classification figure and the counts behind it](../Branch_Documents/Ch4-MODEL-01_fixed_rosters_and_selection.md#can-the-winners-reveal-which-pressure-rule-we-used).
+
+### 4. What surprised us about temperature?
+
+Could the model compensate for counting the wrong people by changing the penalty? We **told it a penalty was present** and asked it to choose between M1 and M2 for every such draft, even those it had missed. Each rule was equally common. Guessing would give 50% on average.
+
+| What the model had to estimate | Correct choice |
+|---|---:|
+| Neither value, both supplied | 67.7% |
+| Penalty strength alone | 67.7% |
+| Temperature alone | 57.0% |
+| Penalty strength and temperature together | 56.1% |
+
+Estimating the penalty alone barely changed the result. **Allowing temperature to adjust made the two rules much harder to tell apart.** The simulated drafts themselves stayed the same throughout this check.
+
+Consider two teammates. Full-group pressure subtracts the same amount from both, preserving their score gap. Under LOO the weaker scorer counts the stronger one among his rivals, while the stronger scorer counts the weaker one. That widens the gap. A higher temperature makes a wider gap less decisive. Two models can therefore assign similar chances of selection for different reasons.
+
+This is an **identifiability** problem. Given the winners, how confidently can we tell which rule produced them? We learned where our method struggles. How NBA selectors weigh teammates remains open. [Temperature comparison](../VECTOR_work/new_VECTOR_work/jazz_night/Ch4-MODEL-01_fixed_rosters/20261217_three_rule_recovery/temperature_diagnostic.png).
+
+### 5. What happened when we used actual draft outcomes?
+
+Here we let earlier players teach us the relationship and asked whether it helped with later players. We kept one final eligible college season per player from the original 2009–2021 college records. Scoring rate was total season points divided by total season minutes, standardized within season. We used the extended draft lookup through 2025 and counted recorded selections from the final season’s year through four years later.
+
+| Purpose | Final observed seasons | Players | Recorded selections |
+|---|---|---:|---:|
+| Fit on earlier players | 2009–2013 | 7,423 | 235 |
+| Evaluate later forecasts | 2018–2020 | 4,961 | 150 |
+| Check the file boundary | 2021 | 4,272 | 123 |
+
+Training follow-up ended in 2017. We treated 2021 separately because the file can end before a player’s college career does. The earlier draft rate implied 157 places across the main test cohorts. We observed 150. These are forecasts of eventual selections grouped by college season. The 615 places in the simulation came from the older, pooled sample.
+
+**Did the predictions mean anything?** Among the 932 later players above the training population’s 80th percentile in scoring rate, we forecast about 108 draft selections and observed 107. That is encouraging agreement for a group. Getting the total right leaves open whether we correctly distinguished the individuals who would be drafted.
+
+We also compared each player’s predicted probability with his eventual yes-or-no outcome. The Brier score averages the squared errors. A smaller value means better probability forecasts. Giving everybody the earlier draft rate of 3.17% produced a Brier score of 0.029324. Using own scoring gave 0.028329, about **3.4% less error** overall. It helped in 2019 and 2020 and hurt in 2018. The estimated gain was 0.000995, with a 95% interval from −0.000855 to +0.003002 when we resampled schools. That interval includes zero. The group result is encouraging, and the size of the broader forecasting advantage remains uncertain. [Additional baseline check](../VECTOR_work/new_VECTOR_work/jazz_night/Ch4-MODEL-01_fixed_rosters/20261217_observed_loo/baseline_check.json) · [Calculation](../VECTOR_work/new_VECTOR_work/jazz_night/Ch4-MODEL-01_fixed_rosters/20261217_observed_loo/baseline_check.py).
+
+**Did pressure improve the predictions?** No. Both penalty models chose zero and estimated the same temperature as M0 (0.8103). Leaving each player out changed **all 4,961 pressure values** and **none of the 4,961 predicted probabilities**. Different players still had different chances. For any one player, all three forecasts agreed. In the [actual 12-player example](../VECTOR_work/new_VECTOR_work/jazz_night/Ch4-MODEL-01_fixed_rosters/20261217_observed_loo/worked_example.json), pressure fell from 0.138 to 0.112 and his predicted chance stayed at 6.81%.
+
+The earlier data favored a bonus for stronger teammates at a given scoring rate. Zero was the smallest penalty allowed. Letting the model give a bonus made the later predictions slightly worse on average under both definitions, with both uncertainty intervals spanning a tie. The exact tie in the penalty models follows from multiplying pressure by zero. It requires no temperature compensation.
+
+We checked LOO on the same test players we had already examined. That makes it a sensitivity check. The [three-model record](../Branch_Documents/Ch4-MODEL-01_fixed_rosters_and_selection.md#does-leaving-the-player-out-improve-draft-predictions) includes the figure, uncertainty and separate 2021 results.
+
+### 6. What does zero leave open?
+
+- **There may be little or no additional disadvantage here.** Selectors may recognize strong players across a wide range of teams. We have to take the lack of predictive improvement seriously.
+- **There may be an effect we have difficulty detecting.** Our simulations show how that can happen. They cannot establish that it happened in this historical sample.
+- **We may be looking too late.** A crowded roster may already have shaped opportunities, performance and visibility. Knowing the resulting scoring rate may leave little additional information for a team average to contribute.
+
+The model did not establish a causal peer effect. Nor did it discover the threshold at which pressure begins. We set the threshold at the 90th percentile of training performance and fixed sharpness at two. Changing those settings until these same test players give a preferred answer would leave us needing a fresh test.
+
+### 7. Why the Army gives us a second question
+
+Imagine two captains entering company command with comparable prior evaluation histories. One joins an unusually strong group of captains. The other joins a more ordinary group. We predict that the captain among stronger peers is less likely to receive the highest assessment on his **next** Officer Evaluation Report. Separately, we predict he is less likely to **pin on major** within the follow-up period. Either prediction could be wrong.
+
+An evaluation is recognition of work already done. It then becomes part of the record available for an advancement decision. In basketball we observed a scoring rate and a draft decision. In the Army we may be able to observe that intervening act of recognition as well.
+
+Suppose pressure predicts the next rating and adds little to a later promotion forecast once the new rating is already in the record. That pattern would be consistent with competition shaping the record as it forms. To examine that possibility, first forecast both outcomes from the same earlier date. Only then ask, in a separate later forecast, how much information remains once the new rating is known. Comparing two estimates at different stages cannot by itself prove how the effect traveled.
+
+### 8. What belongs in Chapter 4?
+
+We have built a mechanism, traced how changing its parameters can cost someone a place, shown when recovering that mechanism is difficult, isolated the role of temperature and tested forecasts on real outcomes. Those results belong in the dissertation even though neither penalty improved the basketball forecasts. The empirical location of $\theta$ and the presence of a predictive pressure penalty remain open.
+
+**The question to carry forward is when distinction becomes scarce.** Is it when a person gets the chance to demonstrate performance, when someone recognizes it, or when a scarce advancement place is awarded? The [two Army predictions](../Branch_Documents/20261217_Ch4_Army_Predictions_MOD-13.md) address the second and third stages. The captain’s prior rating history remains a record of earlier recognition. It cannot independently measure every aspect of performance.
+<!-- END CH4 READING COPY -->
+
+## Two predictions for Army captains
+
+**17 December 2026 · MOD-13 · Written before running these two tests.** The observations to date include prior descriptive Army work. Neither new prediction has been tested. We will use a common information cutoff and compare captains with the same prior top-box count and number of qualifying captain reports.
+
+1. **R1 · Recognition.** Among captains with an observable next qualifying Officer Evaluation Report, stronger peers at the forecast date predict a lower probability of the highest senior-rater assessment on that report.
+2. **A1 · Advancement.** Among eligible captains at the same forecast date, stronger peers predict a lower probability of effective promotion to major in Component 1 within the follow-up window. A captain can contribute to this comparison without a subsequent qualifying report.
+
+**What would be especially informative?** If stronger peers predict lower recognition, examine whether that information is already reflected in the evaluation history used for a later promotion forecast. Keep that later comparison separate. Putting the next assessment into the original promotion forecast would use information the forecaster could not yet know.
+
+[Read the dated prediction plan and evaluation rules](20261217_Ch4_Army_Predictions_MOD-13.md). It distinguishes the two directional claims from the proposed timing and analysis defaults. It also identifies what would count against each prediction. [Original Vantage plan](#planned-army-replication-on-vantage) · [Chapter 4 checklist](../../5-Manuscript/04_Model/notes/Chapter_4_Open_Work_Checklist.md)
+
+**Where we paused.** Verify the observation windows and whether the correct captain groups can be reconstructed with information available at the forecast date. Keep future assessments and promotion outcomes masked. Simulate known cases on verified groups before evaluating either real outcome. Charles and Alex still decide the scope of the replication.
+
+**Version 1 record.** Saved on 17 December 2026. The SHA-256 fingerprint of the prediction plan is `926366992ae13af06ebfbb1474432979e0084459fba1b160f59827dc6b97e8cc`. Keep amendments dated and preserve the original.

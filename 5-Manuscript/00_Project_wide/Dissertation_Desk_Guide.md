@@ -1,14 +1,25 @@
 # Dissertation desk guide
 
-Updated 14 December 2026
+Updated 17 December 2026
 
-[Chapter filename conventions](../README.md#chapter-filenames) · [Previous and current paths](Chapter_File_Rename_Map_20261214.csv)
+[Chapter filename conventions](../README.md#chapter-filenames) · [STUF review list](#where-to-revisit-stuf) · [Previous and current paths](Chapter_File_Rename_Map_20261214.csv)
 
 **Where to pick up the writing.** Chapter 3 has a synopsis and four domain drafts. Basketball carries the reader through the comparison among players with similar scoring rates. Army, tenure and Romania each have a specific comparison left to finish. Chapter 4 already has a substantial model manuscript to resume. The group-formation work has a specification and saved simulations for the next writing session with LEO.
 
 For today’s Chapter 3 work, open the [Chapter 3 desk guide](../03_Data_and_Empirics/notes/Chapter_3_Desk_Guide.md) for the argument or the [Chapter 3 open-work checklist](../03_Data_and_Empirics/notes/Chapter_3_Open_Work_Checklist.md) for outstanding items.
 
-For Chapter 4, the [model desk guide](../04_Model/notes/Chapter_4_Desk_Guide.md) traces the argument from performance alone to roster pressure and selection. The [model open-work checklist](../04_Model/notes/Chapter_4_Open_Work_Checklist.md) locates each remaining task in the working draft. The §4.4 summary and the §4.6 six-player example are complete. Next, check how §4.4 and the figures distinguish teammate performance from roster pressure (MOD-03).
+For Chapter 4, the [model desk guide](../04_Model/notes/Chapter_4_Desk_Guide.md) traces the argument from performance alone to roster pressure and selection. The [model open-work checklist](../04_Model/notes/Chapter_4_Open_Work_Checklist.md) locates each remaining task in the working draft. The §4.4 summary and the §4.6 six-player example are complete. Begin the writing review at §4.1. The separate check of teammate performance and roster pressure in §4.4 and the figures remains under MOD-03.
+
+## Simple Terms Up Front (STUF)
+
+**State the main point in plain language before asking the reader to work through the details.** Apply this principle throughout the dissertation, especially when the question, method or kind of evidence changes.
+
+- Before the mathematics, state the question and why the answer matters. Explain an equation’s consequence in words.
+- Before an experiment, say what we want to learn, what we change and what stays fixed. Make clear when we move from observations to simulations or predictions.
+- Lead with the finding. Then explain its magnitude, uncertainty and limits. Say what remains unresolved and why it matters.
+- Repeat a central idea when it helps the reader take the next step. If a later sentence already makes the point plainly, move it forward. If the opening already does the job, leave it alone.
+
+**First-read check.** Could a reader explain why the next equation, figure or comparison is here? STUF is an editing principle. The chapter prose should do this work without a special label.
 
 ## The dissertation at a glance
 
@@ -28,6 +39,18 @@ The dissertation asks how advancement varies among people of comparable measured
 **Chapter order.** The numbered manuscript folders establish the working sequence through the model and give assignment a home. The placement of fitting, survival and synthesis remains provisional. The October work map and November conversation record how the plans developed. [dissertation work map](VECTOR_PD44_Dissertation_Work_Map_and_Model_Chapter_Outline.md) and [17 November discussion with Alex](../../transcripts/20261117_Paper_Dierections_54_otter_ai_transcript.docx).
 
 **Final assembly.** The dissertation template includes front matter, references and appendices. The model is already included in the LaTeX build. Other chapter slots still carry template titles. Use the chapter Word masters when assessing writing progress. [dissertation assembly file](../../dissertation/main.tex).
+
+## Where to revisit STUF
+
+Start with §4.1. These are writing decisions to revisit as each chapter comes up for review. They require no new experiments.
+
+- **Chapter 1 · Introduction — essential.** Introduce scarcity of distinction. Explain how peers might affect opportunities to perform, performance itself, standing out and receiving recognition. Identify the narrower question about competitive standing and selection for advancement.
+- **Chapter 2 · Executive summary and synthesis — important.** Bring forward the gap between what we know about how peers affect performance and what we know about advancement among people with comparable performance. End with the question Chapter 3 can examine.
+- **Chapter 3 · [Synopsis](../03_Data_and_Empirics/drafts/Ch3_chapter_synopsis_DRAFT.docx) — essential.** Move the question in the fourth paragraph into the opening. Among people with comparable measured performance, does advancement differ with the peers around them? Keep the later explanation of why the two overall comparisons alone cannot answer it.
+- **§4.1 · Individual performance and success in groups — start here.** Keep Alex’s point that strong peers can improve performance and make recognition harder. Explain how people who perform in local groups can compete for places across groups. With measured performance fixed, distinguish how the model assigns scores (SCORE) from how it awards places (SELECT).
+- **§4.5 · Mathematical behavior — retain.** The opening already explains why a score can change without changing who advances. Use §4.6 as another example. It asks what would happen if the same players had different teammates before describing how to reassign them.
+- **§4.8 · Estimation and prediction — essential.** Before introducing the fitting method, distinguish two tests. Can we detect a penalty deliberately built into simulated selections? Does including a penalty improve predictions for real players whose outcomes were withheld from fitting?
+- **Chapter 5 · Assignment and group formation — when drafting.** Open with how people came to have those peers in the first place. Explain why the way groups form matters for interpreting the comparisons in Chapter 4.
 
 ## How to use the guides as we finish each chapter
 
