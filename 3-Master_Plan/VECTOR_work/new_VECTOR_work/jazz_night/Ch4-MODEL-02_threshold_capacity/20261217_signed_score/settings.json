@@ -1,0 +1,17 @@
+{
+  "inputs": {
+    "jazz_night/Ch4-MODEL-01_fixed_rosters/20261214_lambda/candidate_inputs.csv.gz": "0d6a589f24ae72720b05d0900496e4caf8ea83670d74fbb438ab1eda4d9b50b8",
+    "manuscript_figures/section_4_5/roster_pressure_comparison/cache/all.pkl": "896037cb40bc1dd1c6743806a86484b092e9c1d8de206e767429876c3689f838"
+  },
+  "N": 22795,
+  "drafted": 615,
+  "full_roster_rows": 54582,
+  "theta": 0.0,
+  "theta_p90": 1.4380214456240026,
+  "gamma": 2.0,
+  "penalty": 1.0,
+  "LOO_values_changed": 482,
+  "capped_at_1_99": true,
+  "largest_algebra_error": 1.7763568394002505e-15,
+  "score": "A_i - lambda * (C_j - (A_i - C_LOO_raw))"
+}
